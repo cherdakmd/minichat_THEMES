@@ -78,6 +78,7 @@
 
 				/* Геометрия и цвета (см. manifest.json) */
 				style['--radius'] = (Number(this.BorderRadius) || 0) + 'px';
+				style['--borderw'] = (Number(this.BorderWidth) || 0) + 'px';
 				style['--maxw'] = (Number(this.MaxWidth) || 100) + '%';
 				style['--msgw'] = Number(this.MaxWidth) === 100 ? '100%' : 'auto';
 				style['--pad'] = (Number(this.Padding) || 0) + 'px';

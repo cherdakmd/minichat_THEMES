@@ -8,7 +8,7 @@
 
 **[🇬🇧 English](README.en.md)** · 🇷🇺 Русский
 
-![темы](https://img.shields.io/badge/темы-16-4F8CFF?style=for-the-badge)
+![темы](https://img.shields.io/badge/темы-26-4F8CFF?style=for-the-badge)
 ![эффекты](https://img.shields.io/badge/эффекты-ThemeFX-B967FF?style=for-the-badge)
 ![превью](https://img.shields.io/badge/превью-в_браузере-00C2CC?style=for-the-badge)
 ![кириллица](https://img.shields.io/badge/кириллица-да-43AA8B?style=for-the-badge)
@@ -38,6 +38,16 @@
 | <img src="NewYear/icon.svg" width="56"> | **Новый год** | 🎄 праздничный | гирлянда с мерцанием, снег по умолчанию, фейерверки на canvas, заголовок «С Новым годом!», шрифт Yeseva One |
 | <img src="Neubrutalism/icon.svg" width="56"> | **Neubrutalism** | модный жирный стиль | жёлтые карточки с чёрными рамками и жёсткими тенями, розовые акценты, настраиваемый размер тени |
 | <img src="Sakura/icon.svg" width="56"> | **Сакура** | 🌸 японская весна | лепестки сакуры на canvas, декоративная веточка, округлый шрифт Comfortaa, нежные розовые карточки |
+| <img src="Steampunk/icon.svg" width="56"> | **Стимпанк** | викторианская механика | латунные карточки с заклёпками, вращающиеся шестерёнки (скорость настраивается), шрифт Old Standard TT |
+| <img src="Ocean/icon.svg" width="56"> | **Океан** | 🐠 подводный мир | стеклянные карточки, всплывающие пузырьки, лучи света сверху, шрифт Nunito, звук «Пузырьки» |
+| <img src="Fantasy/icon.svg" width="56"> | **Фэнтези** | свиток мага | пергамент с деревянными валиками, сургучная печать на донатах, магические искры, шрифт Kurale |
+| <img src="Aurora/icon.svg" width="56"> | **Северное сияние** | полярная ночь | анимированные ленты сияния (яркость настраивается), звёздное небо, переливающаяся полоса на карточках, Exo 2 |
+| <img src="Notebook/icon.svg" width="56"> | **Тетрадь** | школьная тетрадка | листки в клетку / линейку, красные поля, скотч, маркер-выделение донатов, рукописный Caveat |
+| <img src="GameBoy/icon.svg" width="56"> | **Game Boy** | 8-bit карманная консоль | 5 палитр (DMG, Pocket, Light, Virtual, своя), RPG-диалоги с мигающей ▼, LCD-сетка, Pixelify Sans |
+| <img src="WildWest/icon.svg" width="56"> | **Дикий Запад** | 🤠 вестерн | деревянные таблички с гвоздями, постер «РАЗЫСКИВАЕТСЯ» для Live-событий, перекати-поле, пыль прерий |
+| <img src="Blueprint/icon.svg" width="56"> | **Чертёж** | инженерная калька | миллиметровая сетка, метки обреза, штамп чертежа с часами и своим названием, JetBrains Mono |
+| <img src="Messenger/icon.svg" width="56"> | **Мессенджер** | как в Telegram | пузыри с хвостиками, диалог по разные стороны, время и галочки ✓✓, сервисные плашки событий, Inter |
+| <img src="Lofi/icon.svg" width="56"> | **Lo-fi** | ☕ уютный стрим | дождь за окном, крутящаяся пластинка с подписью, плёночное зерно, Montserrat Alternates |
 | <img src="Dos/icon.svg" width="56"> | **DOS** | классика | оригинальная тема — эталон формата (FixedSys Excelsior, typed.js) |
 
 > У каждой темы **30+ настроек** прямо в Minichat: скругление краёв, тень текста
@@ -131,6 +141,16 @@ python3 preview/serve.py
 | Yeseva One + Play | Новый год | SIL OFL (@fontsource) |
 | Rubik | Neubrutalism | SIL OFL (@fontsource) |
 | Comfortaa | Сакура | SIL OFL (@fontsource) |
+| Old Standard TT | Стимпанк | SIL OFL (@fontsource) |
+| Nunito | Океан | SIL OFL (@fontsource) |
+| Kurale | Фэнтези | SIL OFL (@fontsource) |
+| Exo 2 | Северное сияние | SIL OFL (@fontsource) |
+| Caveat | Тетрадь | SIL OFL (@fontsource) |
+| Pixelify Sans | Game Boy | SIL OFL (@fontsource) |
+| Ruslan Display + Lora | Дикий Запад | SIL OFL (@fontsource) |
+| JetBrains Mono | Чертёж | SIL OFL (@fontsource) |
+| Inter | Мессенджер | SIL OFL (@fontsource) |
+| Montserrat Alternates | Lo-fi | SIL OFL (@fontsource) |
 | Monocraft | Minecraft | SIL OFL ([Monocraft](https://github.com/IdreesInc/Monocraft)) |
 
 Шрифты подключены через `@font-face` c `unicode-range` — кириллица поддерживается

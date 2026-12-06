@@ -441,6 +441,7 @@
 			var wantStars = vm.EnableStars !== false && vm.EnableStars !== undefined;
 			var wantSnow = vm.EnableSnow === true;
 			var wantBats = vm.EnableBats === true;
+			var wantPetals = vm.EnablePetals === true;
 			var nStars = wantStars ? Math.round((Number(vm.StarAmount) || 5) * 24) : 0;
 			var nSnow = wantSnow ? Math.round((Number(vm.SnowAmount) || 5) * 12) : 0;
 			var nBats = wantBats ? Math.round((Number(vm.BatAmount) || 4) * 2) : 0;

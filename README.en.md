@@ -6,7 +6,7 @@
 
 *Every theme is a self-contained folder: drop it into `Themes` → add a Browser Source in OBS → go live.*
 
-![themes](https://img.shields.io/badge/themes-16-4F8CFF?style=for-the-badge)
+![themes](https://img.shields.io/badge/themes-26-4F8CFF?style=for-the-badge)
 ![effects](https://img.shields.io/badge/ThemeFX-effects-B967FF?style=for-the-badge)
 ![cyrillic](https://img.shields.io/badge/cyrillic-yes-43AA8B?style=for-the-badge)
 ![license](https://img.shields.io/badge/license-MIT-F5A623?style=for-the-badge)
@@ -36,6 +36,16 @@
 | <img src="NewYear/icon.svg" width="56"> | **New Year** | 🎄 festive | blinking garland, snow on by default, canvas fireworks, "Happy New Year!" header, Yeseva One font |
 | <img src="Neubrutalism/icon.svg" width="56"> | **Neubrutalism** | bold trend | yellow cards with black borders and hard shadows, pink accents, adjustable shadow size |
 | <img src="Sakura/icon.svg" width="56"> | **Sakura** | 🌸 Japanese spring | canvas sakura petals, decorative branch, rounded Comfortaa font, soft pink cards |
+| <img src="Steampunk/icon.svg" width="56"> | **Steampunk** | Victorian machinery | brass cards with rivets, spinning gears (adjustable speed), Old Standard TT font |
+| <img src="Ocean/icon.svg" width="56"> | **Ocean** | 🐠 underwater | glass cards, rising bubbles, light rays from above, Nunito font, "Bubbles" sound scheme |
+| <img src="Fantasy/icon.svg" width="56"> | **Fantasy** | wizard's scroll | parchment with wooden rods, wax seal on donations, magic sparks, Kurale font |
+| <img src="Aurora/icon.svg" width="56"> | **Aurora** | polar night | animated aurora ribbons (adjustable brightness), star field, shimmering card stripe, Exo 2 |
+| <img src="Notebook/icon.svg" width="56"> | **Notebook** | school notebook | squared / ruled sheets, red margin, tape, highlighter for donations, handwritten Caveat |
+| <img src="GameBoy/icon.svg" width="56"> | **Game Boy** | 8-bit handheld | 5 palettes (DMG, Pocket, Light, Virtual, custom), RPG dialog boxes with blinking ▼, LCD grid, Pixelify Sans |
+| <img src="WildWest/icon.svg" width="56"> | **Wild West** | 🤠 western | wooden planks with nails, "WANTED" poster for Live events, tumbleweed, prairie dust |
+| <img src="Blueprint/icon.svg" width="56"> | **Blueprint** | engineering drawing | graph-paper grid, crop marks, title block with clock and custom caption, JetBrains Mono |
+| <img src="Messenger/icon.svg" width="56"> | **Messenger** | Telegram-like | bubbles with tails, dialog on alternating sides, time and ✓✓ ticks, service-style event pills, Inter |
+| <img src="Lofi/icon.svg" width="56"> | **Lo-fi** | ☕ cozy stream | rain outside, spinning vinyl with caption, film grain, Montserrat Alternates |
 | <img src="Dos/icon.svg" width="56"> | **DOS** | classic | the original theme — format reference (FixedSys Excelsior, typed.js) |
 
 > Every theme ships **30+ settings** right in Minichat: corner rounding, text shadows
