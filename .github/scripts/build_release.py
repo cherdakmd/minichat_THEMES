@@ -55,10 +55,20 @@ def main():
             add_folder(zf, t)
         zips.append(path)
 
+    # Chat RPG — отдельная интеграция (не тема), свой архив
+    has_rpg = os.path.exists(os.path.join(ROOT, 'ChatRPG', 'index.html'))
+    if has_rpg:
+        path = os.path.join(out, 'Minichat-ChatRPG.zip')
+        with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+            add_folder(zf, 'ChatRPG')
+        zips.append(path)
+
     all_path = os.path.join(out, 'Minichat-THEMES-all.zip')
     with zipfile.ZipFile(all_path, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         for t in themes:
             add_folder(zf, t)
+        if has_rpg:
+            add_folder(zf, 'ChatRPG')
         for extra in ('README.md', 'LICENSE', 'CHANGELOG.md'):
             p = os.path.join(ROOT, extra)
             if os.path.exists(p):
@@ -75,14 +85,22 @@ def main():
     rows = []
     for path in sorted(zips, key=os.path.basename):
         name = os.path.basename(path)
-        rows.append(f'| [`{name}`]({base}/{name}) | {"все темы + README" if "all" in name else name.replace("Minichat-Theme-", "").replace(".zip", "")} |')
+        if 'all' in name:
+            what = 'все темы + Chat RPG + README'
+        elif 'ChatRPG' in name:
+            what = '⚔ Chat RPG — текстовая RPG для чата (источник «Браузер» в OBS)'
+        else:
+            what = name.replace('Minichat-Theme-', '').replace('.zip', '')
+        rows.append(f'| [`{name}`]({base}/{name}) | {what} |')
     notes = (
         '## 📦 Скачать\n\n| Архив | Тема |\n|---|---|\n' + '\n'.join(rows) +
         '\n\nSHA-256 — в приложенном `SHA256SUMS.txt`.\n\n'
         '## 🚀 Установка\n\n'
         '1. Скачай ZIP нужной темы (или общий архив) и распакуй.\n'
         '2. Папку темы скопируй в каталог **Themes** программы Minichat.\n'
-        "3. Перезапусти Minichat → выбери тему в настройках оверлея → добавь Browser Source в OBS/Streamlabs.\n")
+        "3. Перезапусти Minichat → выбери тему в настройках оверлея → добавь Browser Source в OBS/Streamlabs.\n\n"
+        '**Chat RPG:** распакуй `Minichat-ChatRPG.zip`, в OBS добавь источник «Браузер» → «Локальный файл» → '
+        '`ChatRPG/index.html` (420×900). Подробности — `ChatRPG/README.md`.\n')
     with open(os.path.join(out, 'RELEASE_NOTES.md'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(notes)
 
