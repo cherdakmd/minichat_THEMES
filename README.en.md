@@ -6,7 +6,7 @@
 
 *Every theme is a self-contained folder: drop it into `Themes` → add a Browser Source in OBS → go live.*
 
-![themes](https://img.shields.io/badge/themes-26-4F8CFF?style=for-the-badge)
+![themes](https://img.shields.io/badge/themes-38-4F8CFF?style=for-the-badge)
 ![effects](https://img.shields.io/badge/ThemeFX-effects-B967FF?style=for-the-badge)
 ![cyrillic](https://img.shields.io/badge/cyrillic-yes-43AA8B?style=for-the-badge)
 ![license](https://img.shields.io/badge/license-MIT-F5A623?style=for-the-badge)
@@ -46,6 +46,18 @@
 | <img src="Blueprint/icon.svg" width="56"> | **Blueprint** | engineering drawing | graph-paper grid, crop marks, title block with clock and custom caption, JetBrains Mono |
 | <img src="Messenger/icon.svg" width="56"> | **Messenger** | Telegram-like | bubbles with tails, dialog on alternating sides, time and ✓✓ ticks, service-style event pills, Inter |
 | <img src="Lofi/icon.svg" width="56"> | **Lo-fi** | ☕ cozy stream | rain outside, spinning vinyl with caption, film grain, Montserrat Alternates |
+| <img src="Valentine/icon.svg" width="56"> | **Valentine** | 💌 romance | envelope cards with a flap, floating hearts (adjustable amount), beating heart by the name, Marck Script + Comfortaa |
+| <img src="Autumn/icon.svg" width="56"> | **Autumn** | 🍁 falling leaves | falling maple leaves, warm bottom glow, leaf in the card corner, Lobster + PT Sans |
+| <img src="Summer/icon.svg" width="56"> | **Summer** | 🏖 beach | sun with rays (optionally in sunglasses), sea waves at the bottom, bright cards, Unbounded |
+| <img src="Egypt/icon.svg" width="56"> | **Ancient Egypt** | 𓂀 pyramids | papyrus cards with a frieze ornament, winged sun disk, sand haze, Forum |
+| <img src="Manga/icon.svg" width="56"> | **Manga** | ✍️ b&w panels | tilted panels with screentone, name captions, SFX burst on donation (custom text), Pangolin |
+| <img src="Stadium/icon.svg" width="56"> | **Stadium** | ⚽ match day | live scoreboard: CHAT (messages) vs DONATIONS + match clock, pitch, "GOAL!" on donation, Oswald |
+| <img src="Casino/icon.svg" width="56"> | **Casino** | 🎰 Vegas | green felt with gold frame, card suit per viewer, poker-chip avatars, "JACKPOT!" on donation, Playfair Display |
+| <img src="Racing/icon.svg" width="56"> | **Racing** | 🏁 Formula | slanted cards with kerb stripe, P1/P2… positions, purple "fastest lap" donations, speed lines, Tektur |
+| <img src="Tactical/icon.svg" width="56"> | **Tactical HUD** | 🎯 special ops | sweeping radar with callsign, corner brackets, scanlines, hazard-striped events, Jura |
+| <img src="Newspaper/icon.svg" width="56"> | **Newspaper** | 📰 latest edition | masthead with name and date, drop cap, b&w newsprint photos, "BREAKING" label on donations, PT Serif + Playfair |
+| <img src="Noir/icon.svg" width="56"> | **Noir** | 🕵️ 40s detective | venetian blind shadows, slanted rain, cigarette smoke, film grain, the only color is a donation, Cousine |
+| <img src="Metro/icon.svg" width="56"> | **Metro** | 🚇 subway map | every viewer gets their own colored, numbered "line", station board with clock, Golos Text |
 | <img src="Dos/icon.svg" width="56"> | **DOS** | classic | the original theme — format reference (FixedSys Excelsior, typed.js) |
 
 > Every theme ships **30+ settings** right in Minichat: corner rounding, text shadows
