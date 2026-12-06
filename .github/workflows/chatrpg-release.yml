@@ -1,0 +1,41 @@
+name: Chat RPG release
+
+# Отдельная сборка игры Chat RPG — не смешивается с релизами тем.
+# Запуск: git tag chatrpg-v1.0.0 && git push origin chatrpg-v1.0.0
+
+on:
+  push:
+    tags:
+      - 'chatrpg-v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Сборка Chat RPG
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Тесты движка
+        run: node .github/scripts/test_chatrpg.js
+
+      - name: Архив
+        run: |
+          mkdir -p dist
+          zip -r -9 dist/Minichat-ChatRPG.zip ChatRPG
+          cd dist && sha256sum Minichat-ChatRPG.zip > SHA256SUMS.txt
+
+      - name: Публикация (pre-release, не «Latest»)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Chat RPG ${{ github.ref_name }} — игра для чата (отдельно от тем)
+          body_path: .github/chatrpg-release-notes.md
+          prerelease: true
+          make_latest: false
+          files: |
+            dist/Minichat-ChatRPG.zip
+            dist/SHA256SUMS.txt
+          fail_on_unmatched_files: true
