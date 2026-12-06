@@ -5,6 +5,42 @@
 
 ## [Unreleased]
 
+## [1.5.0] — 2026-12-06
+
+### Added
+- **10 новых тем** — в коллекции теперь 26:
+  - **Стимпанк** — латунь, заклёпки, вращающиеся шестерёнки (`ShowGears`, `GearSpeed`, `ShowRivets`);
+  - **Океан** — стеклянные карточки, пузырьки и лучи света (`ShowBubbles`, `BubbleAmount`, `ShowRays`);
+  - **Фэнтези** — свиток с валиками, сургучная печать на донатах, магические искры
+    (`ScrollEnds`, `ShowWaxSeal`, `ShowMagic`);
+  - **Северное сияние** — анимированные ленты сияния + звёзды ThemeFX
+    (`ShowAurora`, `AuroraIntensity`, `EnableStars`, `StarAmount`);
+  - **Тетрадь** — клетка / линейка / чистый лист, поля, скотч, наклон листков
+    (`PaperStyle`, `ShowMargin`, `ShowTape`, `TiltCards`);
+  - **Game Boy** — 5 палитр, RPG-окна с мигающей ▼, LCD-сетка (`Palette`, `ShowPixelGrid`, `ShowDialogArrow`);
+  - **Дикий Запад** — деревянные таблички, постер «РАЗЫСКИВАЕТСЯ» для Live-событий, перекати-поле, пыль
+    (`NailHeads`, `ShowTumbleweed`, `ShowDust`, `PosterTitle`);
+  - **Чертёж** — миллиметровка, метки обреза, штамп с часами (`ShowGrid`, `ShowCorners`, `ShowStamp`, `StampTitle`);
+  - **Мессенджер** — пузыри с хвостиками, диалог по сторонам, время и ✓✓
+    (`BubbleTail`, `AlternateSides`, `OwnBubbleColor`, `ShowTicks`);
+  - **Lo-fi** — дождь, крутящаяся пластинка с подписью, плёночное зерно
+    (`ShowRain`, `RainAmount`, `ShowVinyl`, `NowPlaying`, `FilmGrain`);
+- генератор баннера `.github/scripts/build_cover.py` (баннер на 26 тем в два ряда);
+- новые темы в галерее превью, README и таблице шрифтов.
+
+### Fixed
+- ThemeFX: в цикле фоновых эффектов не была объявлена переменная `wantPetals` —
+  из-за ReferenceError анимация снега / звёзд / мышей / лепестков / фейерверков
+  останавливалась почти сразу после старта (во всех темах);
+- настройка «Толщина рамки» (`BorderWidth`) теперь передаётся в CSS (`--borderw`) во всех темах;
+- Кастомные смайлики (VK Видео Live, Twitch, 7TV и др.) в 13 темах без typed.js
+  (CRT, Comic, Cyberpunk, Halloween, Minecraft, Neon, Neubrutalism, NewYear,
+  Sakura, Space, SplitFlap, Vaporwave, Windows95) выводились сырым HTML-кодом
+  (`src="https://…" /></picture>…`) вместо картинок: текст сообщения теперь
+  рендерится через `v-html`;
+- демо-лента превью показывает сообщения со смайликами, чтобы такие ошибки
+  было видно сразу.
+
 ## [1.4.0] — 2026-11-26
 
 ### Added

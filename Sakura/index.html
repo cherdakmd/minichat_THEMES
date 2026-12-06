@@ -33,7 +33,7 @@
                                     <img v-for="badge in message.badges" v-bind:key="badge" :src="badge.Image.Default" />
                                 </span>
                                 <span class="username" :style="NameStyle(message)">{{ message.UserName }}:</span>
-                                <span class="text-message" :style="{ color: Color }" :class="{ 'reply': message.Reply && !message.isDeleted, 'highlighted': message.Meta && message.Meta.Highlighted && !message.isDeleted, 'deleted': message.isDeleted }, 'no-image-in-message'">{{ FormattedMessage(message) }}</span>
+                                <span class="text-message" :style="{ color: Color }" :class="{ 'reply': message.Reply && !message.isDeleted, 'highlighted': message.Meta && message.Meta.Highlighted && !message.isDeleted, 'deleted': message.isDeleted }, 'no-image-in-message'" v-html="FormattedMessage(message)"></span>
                             </div>
                         </div>
                 </transition-group>
