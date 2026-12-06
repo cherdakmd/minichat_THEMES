@@ -34,7 +34,7 @@
                             </span>
                             <span class="timestamp" v-if="ShowTimestamps">{{ MessageTime(message) }}</span>
                             <span class="username" :class="{ 'grad-name': !UseColorUserName && !AutoNameColor }" :style="NameStyle(message)">{{ message.UserName }}:</span>
-                            <span class="text-message" :style="{ color: Color }" :class="{ 'reply': message.Reply && !message.isDeleted, 'highlighted': message.Meta && message.Meta.Highlighted && !message.isDeleted, 'deleted': message.isDeleted }, 'no-image-in-message'">{{ FormattedMessage(message) }}</span>
+                            <span class="text-message" :style="{ color: Color }" :class="{ 'reply': message.Reply && !message.isDeleted, 'highlighted': message.Meta && message.Meta.Highlighted && !message.isDeleted, 'deleted': message.isDeleted }, 'no-image-in-message'" v-html="FormattedMessage(message)"></span>
                         </div>
                     </div>
                 </transition-group>

@@ -5,6 +5,15 @@
 
 ## [Unreleased]
 
+### Fixed
+- Кастомные смайлики (VK Видео Live, Twitch, 7TV и др.) в 13 темах без typed.js
+  (CRT, Comic, Cyberpunk, Halloween, Minecraft, Neon, Neubrutalism, NewYear,
+  Sakura, Space, SplitFlap, Vaporwave, Windows95) выводились сырым HTML-кодом
+  (`src="https://…" /></picture>…`) вместо картинок: текст сообщения теперь
+  рендерится через `v-html`;
+- демо-лента превью показывает сообщения со смайликами, чтобы такие ошибки
+  было видно сразу.
+
 ## [1.4.0] — 2026-11-26
 
 ### Added

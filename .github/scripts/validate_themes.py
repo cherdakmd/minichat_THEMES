@@ -72,6 +72,10 @@ for t in theme_dirs:
                 errors.append(f'{t}/index.html: не подключен {ref}')
         if 'v-for' not in html or 'Messages' not in html:
             errors.append(f'{t}/index.html: не похоже на шаблон чата (v-for/Messages)')
+        # FormattedMessage — это HTML (смайлики): {{ }} выведет его сырым кодом
+        if re.search(r'\{\{\s*FormattedMessage\(\s*message\s*\)\s*\}\}', html):
+            errors.append(f'{t}/index.html: текст сообщения выводится через {{{{ }}}} — '
+                          f'смайлики покажутся HTML-кодом, используйте v-html="FormattedMessage(message)"')
 
     # JS-синтаксис
     for js in ['template.js', 'effects.js']:

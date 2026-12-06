@@ -168,6 +168,39 @@
 		'Это же лучшая тема из всех!',
 	];
 
+	/* Кастомные смайлики: реальный Minichat отдаёт их в FormattedText как HTML
+	   (<picture>/<img class="emoticon">, как у VK Видео Live / Twitch / 7TV).
+	   Демо-лента показывает их, чтобы ловить темы, которые выводят HTML текстом. */
+	var EMOTES = [
+		{ bg: '#FFB703', face: '😹' },
+		{ bg: '#8338EC', face: '🚀' },
+		{ bg: '#06D6A0', face: '🐸' },
+		{ bg: '#EF476F', face: '❤' },
+	];
+
+	function makeEmote(i) {
+		var e = EMOTES[i % EMOTES.length];
+		var src = svgURI(
+			'<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56">' +
+			'<rect width="56" height="56" rx="12" fill="' + e.bg + '"/>' +
+			'<text x="28" y="39" font-size="30" text-anchor="middle">' + e.face + '</text>' +
+			'</svg>');
+		return '<picture><source srcset="' + src + '" /><img class="emoticon" loading="lazy" src="' + src + '" /></picture>';
+	}
+
+	function escapeHTML(s) {
+		return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+	}
+
+	function makeEmoteText() {
+		var n = 1 + Math.floor(Math.random() * 4);
+		var first = Math.floor(Math.random() * EMOTES.length);
+		var html = '';
+		for (var i = 0; i < n; i++) html += makeEmote(first + i);
+		var words = ['', 'ахах ', 'GG ', 'го '];
+		return escapeHTML(words[Math.floor(Math.random() * words.length)]) + html;
+	}
+
 	var LIVE_EVENTS = [
 		'⚡ ProstoMax оформил(а) подписку на канал!',
 		'🌟 Мария продлила подписку — 3 месяца подряд!',
@@ -254,7 +287,7 @@
 			var u = USERS[idx];
 			var badges = [];
 			if (Math.random() < 0.45) badges.push({ Image: { Default: makeBadge(BADGES[Math.floor(Math.random() * BADGES.length)]) } });
-			return {
+			var msg = {
 				GUID: nextGUID(),
 				Time: new Date().toISOString(),
 				Service: SERVICES[Math.floor(Math.random() * SERVICES.length)],
@@ -267,6 +300,11 @@
 				isDeleted: false,
 				Text: TEXTS[Math.floor(Math.random() * TEXTS.length)],
 			};
+			if (Math.random() < 0.25) {
+				msg.FormattedText = makeEmoteText();
+				msg.Text = msg.FormattedText.replace(/<[^>]*>/g, '').trim() || ':emote:';
+			}
+			return msg;
 		},
 
 		pushMessage: function (m) {

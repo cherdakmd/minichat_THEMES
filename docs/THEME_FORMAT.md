@@ -182,7 +182,10 @@ if (typeof ThemeFX !== 'undefined')
   - `Reply` — ответ на сообщение; `Meta.Highlighted` — выделенное (донат и т.п.);
   - `isDeleted` — сообщение удалено (показывать `DeleteMessageText`);
   - `type: "Live"` — служебное событие (показывать при `ShowLive`);
-  - текст — через `FormattedMessage(message)`.
+  - текст — через `FormattedMessage(message)`. Это **HTML** (кастомные смайлики
+    приходят как `<picture>`/`<img class="emoticon">`), поэтому выводить его нужно
+    через `v-html="FormattedMessage(message)"` (или typed.js с `contentType: 'html'`),
+    а не через `{{ … }}` — иначе вместо смайликов на оверлее будет сырой HTML-код.
 - `NoAvatar(message)` — true, если аватара нет (скрыть элемент `.avatar`);
 - `HasSettings` — подключены ли свойства темы;
 - значения всех свойств из `manifest.json`.
