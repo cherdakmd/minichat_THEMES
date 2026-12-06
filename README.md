@@ -8,7 +8,7 @@
 
 **[🇬🇧 English](README.en.md)** · 🇷🇺 Русский
 
-![темы](https://img.shields.io/badge/темы-26-4F8CFF?style=for-the-badge)
+![темы](https://img.shields.io/badge/темы-38-4F8CFF?style=for-the-badge)
 ![эффекты](https://img.shields.io/badge/эффекты-ThemeFX-B967FF?style=for-the-badge)
 ![превью](https://img.shields.io/badge/превью-в_браузере-00C2CC?style=for-the-badge)
 ![кириллица](https://img.shields.io/badge/кириллица-да-43AA8B?style=for-the-badge)
@@ -48,6 +48,18 @@
 | <img src="Blueprint/icon.svg" width="56"> | **Чертёж** | инженерная калька | миллиметровая сетка, метки обреза, штамп чертежа с часами и своим названием, JetBrains Mono |
 | <img src="Messenger/icon.svg" width="56"> | **Мессенджер** | как в Telegram | пузыри с хвостиками, диалог по разные стороны, время и галочки ✓✓, сервисные плашки событий, Inter |
 | <img src="Lofi/icon.svg" width="56"> | **Lo-fi** | ☕ уютный стрим | дождь за окном, крутящаяся пластинка с подписью, плёночное зерно, Montserrat Alternates |
+| <img src="Valentine/icon.svg" width="56"> | **День влюблённых** | 💌 романтика | карточки-конверты с клапаном, летящие сердечки (количество настраивается), бьющееся сердце у ника, Marck Script + Comfortaa |
+| <img src="Autumn/icon.svg" width="56"> | **Осень** | 🍁 листопад | падающие кленовые листья, тёплое свечение снизу, листок в углу карточки, Lobster + PT Sans |
+| <img src="Summer/icon.svg" width="56"> | **Лето** | 🏖 пляж | солнце с лучами (можно в тёмных очках), морские волны снизу, яркие карточки, Unbounded |
+| <img src="Egypt/icon.svg" width="56"> | **Древний Египет** | 𓂀 пирамиды | папирус с орнаментом-фризом, крылатый солнечный диск, песчаная дымка, Forum |
+| <img src="Manga/icon.svg" width="56"> | **Манга** | ✍️ чёрно-белые панели | наклонные панели со скринтоном, плашки-имена, взрыв-звукоподражание «ДОН!» на донат (текст свой), Pangolin |
+| <img src="Stadium/icon.svg" width="56"> | **Стадион** | ⚽ матч | живое табло: ЧАТ (сообщения) против ДОНАТОВ + время матча, газон, надпись «ГОЛ!» на донат, Oswald |
+| <img src="Casino/icon.svg" width="56"> | **Казино** | 🎰 Вегас | зелёное сукно с золотой рамкой, карта-масть у каждого ника, аватары-фишки, «ДЖЕКПОТ!» на донат, Playfair Display |
+| <img src="Racing/icon.svg" width="56"> | **Гонки** | 🏁 Формула | скошенные карточки с поребриком, позиции P1/P2…, «быстрейший круг» для донатов, линии скорости, Tektur |
+| <img src="Tactical/icon.svg" width="56"> | **Тактический HUD** | 🎯 спецоперация | радар с развёрткой и позывным, угловые скобы прицела, сканлайны, предупреждающие полосы событий, Jura |
+| <img src="Newspaper/icon.svg" width="56"> | **Газета** | 📰 свежий выпуск | шапка с названием и датой, буквица, газетные ч/б фото, плашка «МОЛНИЯ» на донатах, PT Serif + Playfair |
+| <img src="Noir/icon.svg" width="56"> | **Нуар** | 🕵️ детектив 40-х | тени жалюзи, косой дождь, сигаретный дым, плёночное зерно, единственный цвет — донат, Cousine |
+| <img src="Metro/icon.svg" width="56"> | **Метро** | 🚇 схема линий | у каждого зрителя своя «линия» с цветом и номером, табло станции с часами, Golos Text |
 | <img src="Dos/icon.svg" width="56"> | **DOS** | классика | оригинальная тема — эталон формата (FixedSys Excelsior, typed.js) |
 
 > У каждой темы **30+ настроек** прямо в Minichat: скругление краёв, тень текста
@@ -151,6 +163,18 @@ python3 preview/serve.py
 | JetBrains Mono | Чертёж | SIL OFL (@fontsource) |
 | Inter | Мессенджер | SIL OFL (@fontsource) |
 | Montserrat Alternates | Lo-fi | SIL OFL (@fontsource) |
+| Marck Script + Comfortaa | День влюблённых | SIL OFL (@fontsource) |
+| Lobster + PT Sans | Осень | SIL OFL (@fontsource) |
+| Unbounded | Лето | SIL OFL (@fontsource) |
+| Forum | Древний Египет | SIL OFL (@fontsource) |
+| Pangolin | Манга | SIL OFL (@fontsource) |
+| Oswald | Стадион | SIL OFL (@fontsource) |
+| Playfair Display | Казино, Газета | SIL OFL (@fontsource) |
+| Tektur | Гонки | SIL OFL (@fontsource) |
+| Jura | Тактический HUD | SIL OFL (@fontsource) |
+| PT Serif | Газета | SIL OFL (@fontsource) |
+| Cousine | Нуар | SIL OFL (@fontsource) |
+| Golos Text | Метро | SIL OFL (@fontsource) |
 | Monocraft | Minecraft | SIL OFL ([Monocraft](https://github.com/IdreesInc/Monocraft)) |
 
 Шрифты подключены через `@font-face` c `unicode-range` — кириллица поддерживается

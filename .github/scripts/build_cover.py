@@ -21,13 +21,17 @@ THEMES = [
     ('NewYear', 'НГ'), ('Neubrutalism', 'Брутал'), ('Sakura', 'Сакура'), ('Steampunk', 'Стимпанк'),
     ('Ocean', 'Океан'), ('Fantasy', 'Фэнтези'), ('Aurora', 'Сияние'), ('Notebook', 'Тетрадь'),
     ('GameBoy', 'Game Boy'), ('WildWest', 'Запад'), ('Blueprint', 'Чертёж'), ('Messenger', 'Чат'),
-    ('Lofi', 'Lo-fi'), ('Dos', 'DOS'),
+    ('Lofi', 'Lo-fi'), ('Valentine', 'Валентин'),
+    ('Autumn', 'Осень'), ('Summer', 'Лето'), ('Egypt', 'Египет'), ('Manga', 'Манга'),
+    ('Stadium', 'Стадион'), ('Casino', 'Казино'), ('Racing', 'Гонки'), ('Tactical', 'HUD'),
+    ('Newspaper', 'Газета'), ('Noir', 'Нуар'), ('Metro', 'Метро'), ('Dos', 'DOS'),
 ]
 
-W, H = 1200, 470
 TILE = 66
 PER_ROW = 13
-ROW_Y = (212, 330)
+ROW_Y0, ROW_STEP = 212, 118          # верх первого ряда и шаг между рядами
+ROWS = int(math.ceil(len(THEMES) / float(PER_ROW)))
+W, H = 1200, ROW_Y0 + ROWS * ROW_STEP + 22   # 2 ряда → 470, 3 ряда → 588
 FONT = "Arial, 'Segoe UI', sans-serif"
 
 
@@ -52,7 +56,7 @@ def tile(idx, theme, label):
     step = (W - 40) / PER_ROW
     x0 = (W - step * n_in_row) / 2 + (step - TILE) / 2
     x = x0 + col * step
-    y = ROW_Y[row]
+    y = ROW_Y0 + row * ROW_STEP
     vb, inner = icon_inner(theme)
     scale = TILE / max(vb[2], vb[3])
     tx, ty = x - vb[0] * scale, y - vb[1] * scale
@@ -91,13 +95,13 @@ def main():
   </defs>
   <rect width="{W}" height="{H}" fill="#0B0E14"/>
   <ellipse cx="170" cy="70" rx="230" ry="120" fill="#7B2FF7" opacity="0.28" filter="url(#blurBig)"/>
-  <ellipse cx="1040" cy="420" rx="250" ry="130" fill="#00C2CC" opacity="0.20" filter="url(#blurBig)"/>
-  <ellipse cx="620" cy="480" rx="260" ry="110" fill="#FF3EF0" opacity="0.10" filter="url(#blurBig)"/>
+  <ellipse cx="1040" cy="{H1}" rx="250" ry="130" fill="#00C2CC" opacity="0.20" filter="url(#blurBig)"/>
+  <ellipse cx="620" cy="{H2}" rx="260" ry="110" fill="#FF3EF0" opacity="0.10" filter="url(#blurBig)"/>
   <path d="{grid}" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1" fill="none"/>
   <text x="600" y="100" text-anchor="middle" font-family="{F}" font-size="58" font-weight="800" letter-spacing="7" fill="#FFFFFF" filter="url(#glowT)"><tspan>MINICHAT </tspan><tspan fill="url(#tg)">THEMES</tspan></text>
   <text x="600" y="145" text-anchor="middle" font-family="{F}" font-size="20" fill="#8b949e">{N} тем-оверлеев для чата стрима</text>
   <rect x="390" y="168" width="420" height="2.5" rx="1.25" fill="url(#lg)"/>
-'''.format(W=W, H=H, grid=grid, F=FONT, N=len(THEMES))
+'''.format(W=W, H=H, H1=H - 50, H2=H + 10, grid=grid, F=FONT, N=len(THEMES))
     body = ''.join(tile(i, t, l) for i, (t, l) in enumerate(THEMES))
     with open(OUT, 'w', encoding='utf-8', newline='\n') as f:
         f.write(head + body + '</svg>\n')

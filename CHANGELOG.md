@@ -5,6 +5,32 @@
 
 ## [Unreleased]
 
+## [1.6.0] — 2026-12-06
+
+### Added
+- **12 новых тематических тем** — в коллекции теперь 38:
+  - **День влюблённых** — карточки-конверты, летящие сердечки, бьющееся сердце у ника
+    (`ShowHearts`, `HeartAmount`, `EnvelopeFlap`, `NameHeart`);
+  - **Осень** — листопад, тёплое свечение, кленовый лист на карточках (`ShowLeaves`, `LeafAmount`, `WarmGlow`, `LeafCorner`);
+  - **Лето** — солнце в очках, морские волны (`ShowSun`, `SunGlasses`, `ShowWaves`);
+  - **Древний Египет** — папирус с фризом, крылатое солнце, песчаная дымка (`ShowFrieze`, `ShowWingedSun`, `ShowSand`);
+  - **Манга** — панели со скринтоном, звукоподражание на донат (`Screentone`, `PanelTilt`, `ShowSfx`, `SfxText`);
+  - **Стадион** — табло «ЧАТ : ДОНАТЫ» со временем матча, «ГОЛ!» на донат
+    (`ShowScoreboard`, `HomeTeam`, `AwayTeam`, `GoalFlash`);
+  - **Казино** — сукно, масти у ников, фишки-аватары, «ДЖЕКПОТ!» (`ShowSuits`, `ChipAvatars`, `ShowJackpot`, `JackpotText`);
+  - **Гонки** — поребрик, скошенные карточки, позиции P1…, линии скорости
+    (`KerbStripe`, `Slanted`, `ShowPositions`, `SpeedLines`);
+  - **Тактический HUD** — радар с позывным, скобы прицела, сканлайны (`ShowRadar`, `RadarSpeed`, `Callsign`, `Scanlines`);
+  - **Газета** — шапка с датой, буквица, ч/б фото, плашка «МОЛНИЯ»
+    (`ShowMasthead`, `MastheadTitle`, `DropCap`, `HalftonePhotos`, `BreakingLabel`);
+  - **Нуар** — жалюзи, дождь, дым, зерно, ч/б аватары (`ShowBlinds`, `ShowRain`, `ShowSmoke`, `Monochrome`);
+  - **Метро** — цвет и номер «линии» у каждого зрителя, табло станции
+    (`LineByName`, `ShowLineBadge`, `ShowBoard`, `StationName`);
+- новые темы в галерее превью, README и таблице шрифтов.
+
+### Changed
+- `build_cover.py` сам считает число рядов и высоту баннера (сейчас 38 тем в три ряда).
+
 ## [1.5.0] — 2026-12-06
 
 ### Added
