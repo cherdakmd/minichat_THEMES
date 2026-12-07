@@ -1,23 +1,27 @@
 <div align="center">
 
-<img src="docs/cover.svg" alt="Minichat THEMES" width="100%">
+<img src="docs/cover.svg" alt="Minichat THEMES — 38 тем-оверлеев для чата стрима" width="100%">
 
-**Темы-оверлеи для чата программы [Minichat](https://minichat.pro)** — от терминала «Матрицы» до вейпорвейва.
+### Темы-оверлеи для чата [Minichat](https://minichat.pro) — 38 стилей для OBS
 
-*Каждая тема — самодостаточная папка: скопировал в `Themes` → включил в OBS → стримишь.*
+От терминала «Матрицы» и Game Boy до табло аэропорта и газеты.<br>
+Каждая тема — готовая папка: **скопировал → выбрал в Minichat → стримишь.**
 
-**[🇬🇧 English](README.en.md)** · 🇷🇺 Русский
+<h3>
+<a href="https://cherdakmd.github.io/minichat_THEMES/">🖥 Онлайн-галерея</a> ·
+<a href="https://github.com/cherdakmd/minichat_THEMES/releases/latest">⬇️ Скачать</a> ·
+<a href="#-установка">🚀 Установка</a> ·
+<a href="#-своя-тема">🛠 Своя тема</a> ·
+<a href="README.en.md">🇬🇧 English</a>
+</h3>
 
-### [🖥 Смотреть все темы онлайн →](https://cherdakmd.github.io/minichat_THEMES/)
-
-![темы](https://img.shields.io/badge/темы-38-4F8CFF?style=for-the-badge)
-![эффекты](https://img.shields.io/badge/эффекты-ThemeFX-B967FF?style=for-the-badge)
-![превью](https://img.shields.io/badge/превью-в_браузере-00C2CC?style=for-the-badge)
+[![релиз](https://img.shields.io/github/v/release/cherdakmd/minichat_THEMES?style=for-the-badge&label=релиз&color=4F8CFF)](https://github.com/cherdakmd/minichat_THEMES/releases/latest)
+![темы](https://img.shields.io/badge/темы-38-B967FF?style=for-the-badge)
 ![кириллица](https://img.shields.io/badge/кириллица-да-43AA8B?style=for-the-badge)
-![CI](https://github.com/cherdakmd/minichat_THEMES/actions/workflows/ci.yml/badge.svg)
+[![CI](https://img.shields.io/github/actions/workflow/status/cherdakmd/minichat_THEMES/ci.yml?style=for-the-badge&label=CI)](https://github.com/cherdakmd/minichat_THEMES/actions/workflows/ci.yml)
 ![лицензия](https://img.shields.io/badge/лицензия-MIT-F5A623?style=for-the-badge)
 
-[![Донат](https://img.shields.io/badge/💜_донат-dalink-F57D07?style=for-the-badge)](https://dalink.to/dedworkshop)
+[![Донат](https://img.shields.io/badge/💜_Донат-dalink-F57D07?style=for-the-badge)](https://dalink.to/dedworkshop)
 [![Twitch](https://img.shields.io/badge/Twitch-dedworkshop-9146FF?style=for-the-badge&logo=twitch&logoColor=white)](https://www.twitch.tv/dedworkshop)
 [![Telegram](https://img.shields.io/badge/Telegram-cherdakmd-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/cherdakmd)
 [![Chat RPG](https://img.shields.io/badge/⚔_Chat_RPG-игра_для_чата-E5484D?style=for-the-badge)](https://github.com/cherdakmd/CHRDK_minichat_RPG)
@@ -26,105 +30,162 @@
 
 ---
 
-## 🎨 Темы
+## 🎨 Галерея
+
+> **Нажми на картинку** — тема откроется в онлайн-превью с живой лентой чата, донатами и редактором настроек.
+
+<table>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Matrix"><img src="docs/screens/Matrix.jpg" alt="Матрица"></a><br><img src="Matrix/icon.svg" width="16" height="16"> <b>Матрица</b><br><sub>зелёный терминал</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Arcade"><img src="docs/screens/Arcade.jpg" alt="Аркада"></a><br><img src="Arcade/icon.svg" width="16" height="16"> <b>Аркада</b><br><sub>игровой автомат 80-х</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Windows95"><img src="docs/screens/Windows95.jpg" alt="Windows 95"></a><br><img src="Windows95/icon.svg" width="16" height="16"> <b>Windows 95</b><br><sub>ретро-ПК</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Neon"><img src="docs/screens/Neon.jpg" alt="Неон"></a><br><img src="Neon/icon.svg" width="16" height="16"> <b>Неон</b><br><sub>ночной город</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Vaporwave"><img src="docs/screens/Vaporwave.jpg" alt="Вейпорвейв"></a><br><img src="Vaporwave/icon.svg" width="16" height="16"> <b>Вейпорвейв</b><br><sub>ｆａｅｓｔｈｅｔｉｃｓ</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Comic"><img src="docs/screens/Comic.jpg" alt="Комикс"></a><br><img src="Comic/icon.svg" width="16" height="16"> <b>Комикс</b><br><sub>POW!</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Minecraft"><img src="docs/screens/Minecraft.jpg" alt="Minecraft"></a><br><img src="Minecraft/icon.svg" width="16" height="16"> <b>Minecraft</b><br><sub>ванильный чат</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=CRT"><img src="docs/screens/CRT.jpg" alt="CRT ТВ"></a><br><img src="CRT/icon.svg" width="16" height="16"> <b>CRT ТВ</b><br><sub>телетекст</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=SplitFlap"><img src="docs/screens/SplitFlap.jpg" alt="Split-flap"></a><br><img src="SplitFlap/icon.svg" width="16" height="16"> <b>Split-flap</b><br><sub>табло аэропорта</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Space"><img src="docs/screens/Space.jpg" alt="Космос"></a><br><img src="Space/icon.svg" width="16" height="16"> <b>Космос</b><br><sub>миссия NASA</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Cyberpunk"><img src="docs/screens/Cyberpunk.jpg" alt="Cyberpunk"></a><br><img src="Cyberpunk/icon.svg" width="16" height="16"> <b>Cyberpunk</b><br><sub>Найт-Сити</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Halloween"><img src="docs/screens/Halloween.jpg" alt="Хэллоуин"></a><br><img src="Halloween/icon.svg" width="16" height="16"> <b>Хэллоуин</b><br><sub>🎃 тыквенный стрим</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=NewYear"><img src="docs/screens/NewYear.jpg" alt="Новый год"></a><br><img src="NewYear/icon.svg" width="16" height="16"> <b>Новый год</b><br><sub>🎄 праздничный</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Neubrutalism"><img src="docs/screens/Neubrutalism.jpg" alt="Neubrutalism"></a><br><img src="Neubrutalism/icon.svg" width="16" height="16"> <b>Neubrutalism</b><br><sub>модный жирный стиль</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Sakura"><img src="docs/screens/Sakura.jpg" alt="Сакура"></a><br><img src="Sakura/icon.svg" width="16" height="16"> <b>Сакура</b><br><sub>🌸 японская весна</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Steampunk"><img src="docs/screens/Steampunk.jpg" alt="Стимпанк"></a><br><img src="Steampunk/icon.svg" width="16" height="16"> <b>Стимпанк</b><br><sub>викторианская механика</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Ocean"><img src="docs/screens/Ocean.jpg" alt="Океан"></a><br><img src="Ocean/icon.svg" width="16" height="16"> <b>Океан</b><br><sub>🐠 подводный мир</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Fantasy"><img src="docs/screens/Fantasy.jpg" alt="Фэнтези"></a><br><img src="Fantasy/icon.svg" width="16" height="16"> <b>Фэнтези</b><br><sub>свиток мага</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Aurora"><img src="docs/screens/Aurora.jpg" alt="Северное сияние"></a><br><img src="Aurora/icon.svg" width="16" height="16"> <b>Северное сияние</b><br><sub>полярная ночь</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Notebook"><img src="docs/screens/Notebook.jpg" alt="Тетрадь"></a><br><img src="Notebook/icon.svg" width="16" height="16"> <b>Тетрадь</b><br><sub>школьная тетрадка</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=GameBoy"><img src="docs/screens/GameBoy.jpg" alt="Game Boy"></a><br><img src="GameBoy/icon.svg" width="16" height="16"> <b>Game Boy</b><br><sub>8-bit карманная консоль</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=WildWest"><img src="docs/screens/WildWest.jpg" alt="Дикий Запад"></a><br><img src="WildWest/icon.svg" width="16" height="16"> <b>Дикий Запад</b><br><sub>🤠 вестерн</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Blueprint"><img src="docs/screens/Blueprint.jpg" alt="Чертёж"></a><br><img src="Blueprint/icon.svg" width="16" height="16"> <b>Чертёж</b><br><sub>инженерная калька</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Messenger"><img src="docs/screens/Messenger.jpg" alt="Мессенджер"></a><br><img src="Messenger/icon.svg" width="16" height="16"> <b>Мессенджер</b><br><sub>как в Telegram</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Lofi"><img src="docs/screens/Lofi.jpg" alt="Lo-fi"></a><br><img src="Lofi/icon.svg" width="16" height="16"> <b>Lo-fi</b><br><sub>☕ уютный стрим</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Valentine"><img src="docs/screens/Valentine.jpg" alt="День влюблённых"></a><br><img src="Valentine/icon.svg" width="16" height="16"> <b>День влюблённых</b><br><sub>💌 романтика</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Autumn"><img src="docs/screens/Autumn.jpg" alt="Осень"></a><br><img src="Autumn/icon.svg" width="16" height="16"> <b>Осень</b><br><sub>🍁 листопад</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Summer"><img src="docs/screens/Summer.jpg" alt="Лето"></a><br><img src="Summer/icon.svg" width="16" height="16"> <b>Лето</b><br><sub>🏖 пляж</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Egypt"><img src="docs/screens/Egypt.jpg" alt="Древний Египет"></a><br><img src="Egypt/icon.svg" width="16" height="16"> <b>Древний Египет</b><br><sub>𓂀 пирамиды</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Manga"><img src="docs/screens/Manga.jpg" alt="Манга"></a><br><img src="Manga/icon.svg" width="16" height="16"> <b>Манга</b><br><sub>✍️ чёрно-белые панели</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Stadium"><img src="docs/screens/Stadium.jpg" alt="Стадион"></a><br><img src="Stadium/icon.svg" width="16" height="16"> <b>Стадион</b><br><sub>⚽ матч</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Casino"><img src="docs/screens/Casino.jpg" alt="Казино"></a><br><img src="Casino/icon.svg" width="16" height="16"> <b>Казино</b><br><sub>🎰 Вегас</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Racing"><img src="docs/screens/Racing.jpg" alt="Гонки"></a><br><img src="Racing/icon.svg" width="16" height="16"> <b>Гонки</b><br><sub>🏁 Формула</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Tactical"><img src="docs/screens/Tactical.jpg" alt="Тактический HUD"></a><br><img src="Tactical/icon.svg" width="16" height="16"> <b>Тактический HUD</b><br><sub>🎯 спецоперация</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Newspaper"><img src="docs/screens/Newspaper.jpg" alt="Газета"></a><br><img src="Newspaper/icon.svg" width="16" height="16"> <b>Газета</b><br><sub>📰 свежий выпуск</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Noir"><img src="docs/screens/Noir.jpg" alt="Нуар"></a><br><img src="Noir/icon.svg" width="16" height="16"> <b>Нуар</b><br><sub>🕵️ детектив 40-х</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Metro"><img src="docs/screens/Metro.jpg" alt="Метро"></a><br><img src="Metro/icon.svg" width="16" height="16"> <b>Метро</b><br><sub>🚇 схема линий</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Dos"><img src="docs/screens/Dos.jpg" alt="DOS"></a><br><img src="Dos/icon.svg" width="16" height="16"> <b>DOS</b><br><sub>классика</sub></td>
+</tr>
+</table>
+
+<details>
+<summary><b>📋 Все темы и их фишки — таблицей</b></summary>
 
 | | Тема | Вайб | Фишки |
 |---|---|---|---|
-| <img src="Matrix/icon.svg" width="56"> | **Матрица** | зелёный терминал | эффект печатной машинки (typed.js), анимированный «цифровой дождь» на фоне, свечение текста, курсор консоли |
-| <img src="Arcade/icon.svg" width="56"> | **Аркада** | игровой автомат 80-х | шрифт Press Start 2P, score-бар «1UP / HI-SCORE», мигающий `INSERT COIN`, жёсткие пиксельные рамки |
-| <img src="Windows95/icon.svg" width="56"> | **Windows 95** | ретро-ПК | настоящее окно с бевелями, настраиваемый заголовок, часы в трее, мгновенные эффекты |
-| <img src="Neon/icon.svg" width="56"> | **Неон** | ночной город | карточки на выбор: *стекло / неоновая рамка / минимализм*, градиентные имена, ползунок свечения |
-| <img src="Vaporwave/icon.svg" width="56"> | **Вейпорвейв** | ｆａｅｓｔｈｅｔｉｃｓ | перспективная неоновая сетка, ретро-солнце, розово-циановые градиенты |
-| <img src="Comic/icon.svg" width="56"> | **Комикс** | POW! | речевые пузыри с хвостиком, настраиваемые цвет и толщина обводки, точки-растр, волнистое зачёркивание |
-| <img src="Minecraft/icon.svg" width="56"> | **Minecraft** | ванильный чат | шрифт Monocraft с кириллицей, полупрозрачные строки, пиксельная тень текста |
-| <img src="CRT/icon.svg" width="56"> | **CRT ТВ** | телетекст | линии развёртки, мерцание люмиофора, выпуклость экрана, OSD «CH 01» с часами, помехи при донате |
-| <img src="SplitFlap/icon.svg" width="56"> | **Split-flap** | табло аэропорта | механическое перелистывание «лепестков» (flipInX), заголовок табло, перегородки плиток |
-| <img src="Space/icon.svg" width="56"> | **Космос** | миссия NASA | параллакс-звёзды и метеоры (canvas), туманность, HUD-рамка с миссионным таймером «T+» |
-| <img src="Cyberpunk/icon.svg" width="56"> | **Cyberpunk** | Найт-Сити | глитч-заголовок с RGB-разъездом, срезанные углы карточек, сканлайн-полоса, наклон строк |
-| <img src="Halloween/icon.svg" width="56"> | **Хэллоуин** | 🎃 тыквенный стрим | летучие мыши на фоне (canvas), мистический туман, шрифт Neucha, тыквенные Live-события |
-| <img src="NewYear/icon.svg" width="56"> | **Новый год** | 🎄 праздничный | гирлянда с мерцанием, снег по умолчанию, фейерверки на canvas, заголовок «С Новым годом!», шрифт Yeseva One |
-| <img src="Neubrutalism/icon.svg" width="56"> | **Neubrutalism** | модный жирный стиль | жёлтые карточки с чёрными рамками и жёсткими тенями, розовые акценты, настраиваемый размер тени |
-| <img src="Sakura/icon.svg" width="56"> | **Сакура** | 🌸 японская весна | лепестки сакуры на canvas, декоративная веточка, округлый шрифт Comfortaa, нежные розовые карточки |
-| <img src="Steampunk/icon.svg" width="56"> | **Стимпанк** | викторианская механика | латунные карточки с заклёпками, вращающиеся шестерёнки (скорость настраивается), шрифт Old Standard TT |
-| <img src="Ocean/icon.svg" width="56"> | **Океан** | 🐠 подводный мир | стеклянные карточки, всплывающие пузырьки, лучи света сверху, шрифт Nunito, звук «Пузырьки» |
-| <img src="Fantasy/icon.svg" width="56"> | **Фэнтези** | свиток мага | пергамент с деревянными валиками, сургучная печать на донатах, магические искры, шрифт Kurale |
-| <img src="Aurora/icon.svg" width="56"> | **Северное сияние** | полярная ночь | анимированные ленты сияния (яркость настраивается), звёздное небо, переливающаяся полоса на карточках, Exo 2 |
-| <img src="Notebook/icon.svg" width="56"> | **Тетрадь** | школьная тетрадка | листки в клетку / линейку, красные поля, скотч, маркер-выделение донатов, рукописный Caveat |
-| <img src="GameBoy/icon.svg" width="56"> | **Game Boy** | 8-bit карманная консоль | 5 палитр (DMG, Pocket, Light, Virtual, своя), RPG-диалоги с мигающей ▼, LCD-сетка, Pixelify Sans |
-| <img src="WildWest/icon.svg" width="56"> | **Дикий Запад** | 🤠 вестерн | деревянные таблички с гвоздями, постер «РАЗЫСКИВАЕТСЯ» для Live-событий, перекати-поле, пыль прерий |
-| <img src="Blueprint/icon.svg" width="56"> | **Чертёж** | инженерная калька | миллиметровая сетка, метки обреза, штамп чертежа с часами и своим названием, JetBrains Mono |
-| <img src="Messenger/icon.svg" width="56"> | **Мессенджер** | как в Telegram | пузыри с хвостиками, диалог по разные стороны, время и галочки ✓✓, сервисные плашки событий, Inter |
-| <img src="Lofi/icon.svg" width="56"> | **Lo-fi** | ☕ уютный стрим | дождь за окном, крутящаяся пластинка с подписью, плёночное зерно, Montserrat Alternates |
-| <img src="Valentine/icon.svg" width="56"> | **День влюблённых** | 💌 романтика | карточки-конверты с клапаном, летящие сердечки (количество настраивается), бьющееся сердце у ника, Marck Script + Comfortaa |
-| <img src="Autumn/icon.svg" width="56"> | **Осень** | 🍁 листопад | падающие кленовые листья, тёплое свечение снизу, листок в углу карточки, Lobster + PT Sans |
-| <img src="Summer/icon.svg" width="56"> | **Лето** | 🏖 пляж | солнце с лучами (можно в тёмных очках), морские волны снизу, яркие карточки, Unbounded |
-| <img src="Egypt/icon.svg" width="56"> | **Древний Египет** | 𓂀 пирамиды | папирус с орнаментом-фризом, крылатый солнечный диск, песчаная дымка, Forum |
-| <img src="Manga/icon.svg" width="56"> | **Манга** | ✍️ чёрно-белые панели | наклонные панели со скринтоном, плашки-имена, взрыв-звукоподражание «ДОН!» на донат (текст свой), Pangolin |
-| <img src="Stadium/icon.svg" width="56"> | **Стадион** | ⚽ матч | живое табло: ЧАТ (сообщения) против ДОНАТОВ + время матча, газон, надпись «ГОЛ!» на донат, Oswald |
-| <img src="Casino/icon.svg" width="56"> | **Казино** | 🎰 Вегас | зелёное сукно с золотой рамкой, карта-масть у каждого ника, аватары-фишки, «ДЖЕКПОТ!» на донат, Playfair Display |
-| <img src="Racing/icon.svg" width="56"> | **Гонки** | 🏁 Формула | скошенные карточки с поребриком, позиции P1/P2…, «быстрейший круг» для донатов, линии скорости, Tektur |
-| <img src="Tactical/icon.svg" width="56"> | **Тактический HUD** | 🎯 спецоперация | радар с развёрткой и позывным, угловые скобы прицела, сканлайны, предупреждающие полосы событий, Jura |
-| <img src="Newspaper/icon.svg" width="56"> | **Газета** | 📰 свежий выпуск | шапка с названием и датой, буквица, газетные ч/б фото, плашка «МОЛНИЯ» на донатах, PT Serif + Playfair |
-| <img src="Noir/icon.svg" width="56"> | **Нуар** | 🕵️ детектив 40-х | тени жалюзи, косой дождь, сигаретный дым, плёночное зерно, единственный цвет — донат, Cousine |
-| <img src="Metro/icon.svg" width="56"> | **Метро** | 🚇 схема линий | у каждого зрителя своя «линия» с цветом и номером, табло станции с часами, Golos Text |
-| <img src="Dos/icon.svg" width="56"> | **DOS** | классика | оригинальная тема — эталон формата (FixedSys Excelsior, typed.js) |
+| <img src="Matrix/icon.svg" width="40"> | **Матрица** | зелёный терминал | эффект печатной машинки (typed.js), анимированный «цифровой дождь» на фоне, свечение текста, курсор консоли |
+| <img src="Arcade/icon.svg" width="40"> | **Аркада** | игровой автомат 80-х | шрифт Press Start 2P, score-бар «1UP / HI-SCORE», мигающий `INSERT COIN`, жёсткие пиксельные рамки |
+| <img src="Windows95/icon.svg" width="40"> | **Windows 95** | ретро-ПК | настоящее окно с бевелями, настраиваемый заголовок, часы в трее, мгновенные эффекты |
+| <img src="Neon/icon.svg" width="40"> | **Неон** | ночной город | карточки на выбор: *стекло / неоновая рамка / минимализм*, градиентные имена, ползунок свечения |
+| <img src="Vaporwave/icon.svg" width="40"> | **Вейпорвейв** | ｆａｅｓｔｈｅｔｉｃｓ | перспективная неоновая сетка, ретро-солнце, розово-циановые градиенты |
+| <img src="Comic/icon.svg" width="40"> | **Комикс** | POW! | речевые пузыри с хвостиком, настраиваемые цвет и толщина обводки, точки-растр, волнистое зачёркивание |
+| <img src="Minecraft/icon.svg" width="40"> | **Minecraft** | ванильный чат | шрифт Monocraft с кириллицей, полупрозрачные строки, пиксельная тень текста |
+| <img src="CRT/icon.svg" width="40"> | **CRT ТВ** | телетекст | линии развёртки, мерцание люмиофора, выпуклость экрана, OSD «CH 01» с часами, помехи при донате |
+| <img src="SplitFlap/icon.svg" width="40"> | **Split-flap** | табло аэропорта | механическое перелистывание «лепестков» (flipInX), заголовок табло, перегородки плиток |
+| <img src="Space/icon.svg" width="40"> | **Космос** | миссия NASA | параллакс-звёзды и метеоры (canvas), туманность, HUD-рамка с миссионным таймером «T+» |
+| <img src="Cyberpunk/icon.svg" width="40"> | **Cyberpunk** | Найт-Сити | глитч-заголовок с RGB-разъездом, срезанные углы карточек, сканлайн-полоса, наклон строк |
+| <img src="Halloween/icon.svg" width="40"> | **Хэллоуин** | 🎃 тыквенный стрим | летучие мыши на фоне (canvas), мистический туман, шрифт Neucha, тыквенные Live-события |
+| <img src="NewYear/icon.svg" width="40"> | **Новый год** | 🎄 праздничный | гирлянда с мерцанием, снег по умолчанию, фейерверки на canvas, заголовок «С Новым годом!», шрифт Yeseva One |
+| <img src="Neubrutalism/icon.svg" width="40"> | **Neubrutalism** | модный жирный стиль | жёлтые карточки с чёрными рамками и жёсткими тенями, розовые акценты, настраиваемый размер тени |
+| <img src="Sakura/icon.svg" width="40"> | **Сакура** | 🌸 японская весна | лепестки сакуры на canvas, декоративная веточка, округлый шрифт Comfortaa, нежные розовые карточки |
+| <img src="Steampunk/icon.svg" width="40"> | **Стимпанк** | викторианская механика | латунные карточки с заклёпками, вращающиеся шестерёнки (скорость настраивается), шрифт Old Standard TT |
+| <img src="Ocean/icon.svg" width="40"> | **Океан** | 🐠 подводный мир | стеклянные карточки, всплывающие пузырьки, лучи света сверху, шрифт Nunito, звук «Пузырьки» |
+| <img src="Fantasy/icon.svg" width="40"> | **Фэнтези** | свиток мага | пергамент с деревянными валиками, сургучная печать на донатах, магические искры, шрифт Kurale |
+| <img src="Aurora/icon.svg" width="40"> | **Северное сияние** | полярная ночь | анимированные ленты сияния (яркость настраивается), звёздное небо, переливающаяся полоса на карточках, Exo 2 |
+| <img src="Notebook/icon.svg" width="40"> | **Тетрадь** | школьная тетрадка | листки в клетку / линейку, красные поля, скотч, маркер-выделение донатов, рукописный Caveat |
+| <img src="GameBoy/icon.svg" width="40"> | **Game Boy** | 8-bit карманная консоль | 5 палитр (DMG, Pocket, Light, Virtual, своя), RPG-диалоги с мигающей ▼, LCD-сетка, Pixelify Sans |
+| <img src="WildWest/icon.svg" width="40"> | **Дикий Запад** | 🤠 вестерн | деревянные таблички с гвоздями, постер «РАЗЫСКИВАЕТСЯ» для Live-событий, перекати-поле, пыль прерий |
+| <img src="Blueprint/icon.svg" width="40"> | **Чертёж** | инженерная калька | миллиметровая сетка, метки обреза, штамп чертежа с часами и своим названием, JetBrains Mono |
+| <img src="Messenger/icon.svg" width="40"> | **Мессенджер** | как в Telegram | пузыри с хвостиками, диалог по разные стороны, время и галочки ✓✓, сервисные плашки событий, Inter |
+| <img src="Lofi/icon.svg" width="40"> | **Lo-fi** | ☕ уютный стрим | дождь за окном, крутящаяся пластинка с подписью, плёночное зерно, Montserrat Alternates |
+| <img src="Valentine/icon.svg" width="40"> | **День влюблённых** | 💌 романтика | карточки-конверты с клапаном, летящие сердечки (количество настраивается), бьющееся сердце у ника, Marck Script + Comfortaa |
+| <img src="Autumn/icon.svg" width="40"> | **Осень** | 🍁 листопад | падающие кленовые листья, тёплое свечение снизу, листок в углу карточки, Lobster + PT Sans |
+| <img src="Summer/icon.svg" width="40"> | **Лето** | 🏖 пляж | солнце с лучами (можно в тёмных очках), морские волны снизу, яркие карточки, Unbounded |
+| <img src="Egypt/icon.svg" width="40"> | **Древний Египет** | 𓂀 пирамиды | папирус с орнаментом-фризом, крылатый солнечный диск, песчаная дымка, Forum |
+| <img src="Manga/icon.svg" width="40"> | **Манга** | ✍️ чёрно-белые панели | наклонные панели со скринтоном, плашки-имена, взрыв-звукоподражание «ДОН!» на донат (текст свой), Pangolin |
+| <img src="Stadium/icon.svg" width="40"> | **Стадион** | ⚽ матч | живое табло: ЧАТ (сообщения) против ДОНАТОВ + время матча, газон, надпись «ГОЛ!» на донат, Oswald |
+| <img src="Casino/icon.svg" width="40"> | **Казино** | 🎰 Вегас | зелёное сукно с золотой рамкой, карта-масть у каждого ника, аватары-фишки, «ДЖЕКПОТ!» на донат, Playfair Display |
+| <img src="Racing/icon.svg" width="40"> | **Гонки** | 🏁 Формула | скошенные карточки с поребриком, позиции P1/P2…, «быстрейший круг» для донатов, линии скорости, Tektur |
+| <img src="Tactical/icon.svg" width="40"> | **Тактический HUD** | 🎯 спецоперация | радар с развёрткой и позывным, угловые скобы прицела, сканлайны, предупреждающие полосы событий, Jura |
+| <img src="Newspaper/icon.svg" width="40"> | **Газета** | 📰 свежий выпуск | шапка с названием и датой, буквица, газетные ч/б фото, плашка «МОЛНИЯ» на донатах, PT Serif + Playfair |
+| <img src="Noir/icon.svg" width="40"> | **Нуар** | 🕵️ детектив 40-х | тени жалюзи, косой дождь, сигаретный дым, плёночное зерно, единственный цвет — донат, Cousine |
+| <img src="Metro/icon.svg" width="40"> | **Метро** | 🚇 схема линий | у каждого зрителя своя «линия» с цветом и номером, табло станции с часами, Golos Text |
+| <img src="Dos/icon.svg" width="40"> | **DOS** | классика | оригинальная тема — эталон формата (FixedSys Excelsior, typed.js) |
 
-> У каждой темы **30+ настроек** прямо в Minichat: скругление краёв, тень текста
-> (5 видов + цвет), подложка с прозрачностью, акцентный цвет, время сообщений,
-> форма и размер аватаров, скорость анимаций, межбуквенный интервал, лимит и
-> время жизни сообщений, эффекты появления/исчезновения — всё на русском.
-
-## ⚔ Chat RPG — игра для чата
-
-Текстовая RPG прямо в чате стрима через API MiniChat: герои, походы, дуэли, рейд-боссы,
-урон от донатов и события с голосованием — бот отвечает зрителям в чат.
-Живёт в отдельном репозитории: **[https://github.com/cherdakmd/CHRDK_minichat_RPG](https://github.com/cherdakmd/CHRDK_minichat_RPG)**
-
-## ✨ Эффекты ThemeFX (v1.2)
-
-Общая библиотека эффектов, встроенная во все темы:
-
-- 💥 **Глитч донатов** — RGB-расщепление и дрожание строки доната
-- 🎉 **Конфетти** — canvas-залп при каждом донате
-- 🔊 **Звук** — донаты и события озвучиваются WebAudio-синтезом (без аудиофайлов; в OBS browser source работает, в настройках темы включается тумблером)
-- 🌈 **Автоцвет ника** — детерминированный цвет по хешу имени (как в Twitch)
-- ❄️ **Снегопад** — canvas-фон в любой теме
-- 🦇 **Летучие мыши** и 🎆 **фейерверки** — сезонные canvas-эффекты
-- 🌸 **Лепестки сакуры** — медленно кружатся в любой теме
-- 🫨 **Тряска экрана** при донате (включается тумблером)
-- 🎵 **5 звуковых схем** — Классика, Ретро (8-bit), Пузырьки, Кристалл, Хоррор
-- Плюс фирменные: звёзды и метеоры в Космосе, помехи в CRT, глитч-заголовок в Cyberpunk
-
-## ⬇️ Скачать
-
-Готовые ZIP-архивы — в [**Releases**](https://github.com/cherdakmd/minichat_THEMES/releases/latest):
-отдельная тема (`Minichat-Theme-Neon.zip`) или общий архив со всеми темами (`Minichat-THEMES-all.zip`).
-Релизы собираются автоматически: тег → CI валидирует темы → ZIP'ы прикладываются к релизу.
+</details>
 
 ## 🚀 Установка
 
-1. Скачай тему из [Releases](https://github.com/cherdakmd/minichat_THEMES/releases/latest) или забери папку прямо из репозитория.
-2. Скопируй её в каталог **`Themes`** программы Minichat.
-3. Перезапусти Minichat → выбери тему в настройках оверлея → добавь Browser Source в OBS/Streamlabs.
+1. **Скачай** архив из [Releases](https://github.com/cherdakmd/minichat_THEMES/releases/latest): все темы разом — `Minichat-THEMES-all.zip`, или одну — например, `Minichat-Theme-Neon.zip`.
+2. **Распакуй** и скопируй папку темы в каталог **`Themes`** программы Minichat.
+3. **Перезапусти** Minichat → выбери тему в настройках оверлея → добавь источник «Браузер» в OBS / Streamlabs.
 
-Никаких зависимостей ставить не нужно: шрифты и всё остальное лежат внутри темы.
+Ставить ничего не нужно: шрифты, эффекты и звуки лежат внутри темы и работают без интернета.
 
-## 🖥 Живое превью и 🎛 конструктор тем
+## ⚙️ Что умеют темы
 
-**Онлайн, без установки: [https://cherdakmd.github.io/minichat_THEMES/](https://cherdakmd.github.io/minichat_THEMES/)** — та же галерея и конструктор прямо в браузере.
+**30+ настроек в каждой теме** — прямо в Minichat и на русском: скругление краёв, тень текста (5 видов + цвет),
+подложка с прозрачностью, акцентный цвет, время сообщений, форма и размер аватаров, скорость анимаций,
+межбуквенный интервал, лимит и время жизни сообщений, эффекты появления и исчезновения.
 
-В репозитории есть страница-галерея с имитацией чата — демо-лента, донаты,
-Live-события, пауза/скорость и смена фона (тёмный / «игра» / прозрачность) для проверки читаемости.
+**Эффекты ThemeFX** — общая библиотека, встроенная во все темы:
 
-А ещё — **конструктор тем**: кнопка «🎛 Редактор» открывает панель со всеми настройками темы:
+| | | |
+|---|---|---|
+| 💥 **Глитч донатов** — RGB-расщепление строки | 🎉 **Конфетти** при каждом донате | 🫨 **Тряска экрана** при донате |
+| 🔊 **Звук** донатов и событий — WebAudio, без файлов | 🎵 **5 звуковых схем** — Классика, Ретро, Пузырьки, Кристалл, Хоррор | 🌈 **Автоцвет ника** по хешу имени, как в Twitch |
+| ❄️ **Снегопад** в любой теме | 🌸 **Лепестки сакуры** в любой теме | 🦇 **Летучие мыши** и 🎆 **фейерверки** |
+
+Плюс фирменные эффекты: звёзды и метеоры в «Космосе», помехи в CRT, табло «ЧАТ vs ДОНАТЫ» на «Стадионе», радар в «Тактическом HUD»…
+
+## 🖥 Онлайн-превью и 🎛 конструктор
+
+**[https://cherdakmd.github.io/minichat_THEMES/](https://cherdakmd.github.io/minichat_THEMES/)** — все темы в браузере, без установки: имитация чата, донаты, Live-события,
+пауза и скорость ленты, смена фона (тёмный / «игра» / прозрачность) для проверки читаемости.
+
+Кнопка **«🎛 Редактор»** открывает панель со всеми настройками темы:
 
 - крути слайдеры, цвета, тени, снег — изменения применяются **на лету**;
 - **🎲 Рандом** — случайный стиль за один клик;
-- **⬇️ manifest.json** — скачивает файл с твоими значениями: положи его в папку
-  темы вместо старого, и Minichat подхватит настройки;
-- **📥 Импорт** — загрузи существующий manifest.json (кнопкой или drag&drop в
-  панель) и продолжь правку в браузере;
-- **🔗 Ссылка-пресет** — настройки кодируются в URL, удобно делиться конфигом.
+- **⬇️ manifest.json** — скачай файл со своими значениями и положи в папку темы вместо старого — Minichat подхватит настройки;
+- **📥 Импорт** — загрузи существующий manifest.json (кнопкой или drag&drop) и продолжи правку;
+- **🔗 Ссылка-пресет** — настройки кодируются в адрес страницы, удобно делиться.
+
+<details>
+<summary>Запустить превью локально</summary>
 
 ```bash
 git clone https://github.com/cherdakmd/minichat_THEMES.git
@@ -133,12 +194,24 @@ python3 preview/serve.py
 # → http://localhost:8123/preview/index.html
 ```
 
-> `preview/stubs/` — это заглушки **только для превью** (имитация сообщений чата).
-> В самом Minichat используются его собственные `Additions/*` — копировать заглушки никуда не нужно.
+`preview/stubs/` — заглушки **только для превью** (имитация сообщений). В Minichat используются его собственные `Additions/*`.
 
-## 🧩 Формат темы
+</details>
 
-Хочешь сделать свою тему? Структура простая:
+## ⚔ Chat RPG — игра для чата
+
+<table><tr><td>
+
+**Текстовая RPG прямо в чате стрима** через API MiniChat: герои и классы, походы, дуэли на ставку,
+рейд-боссы, урон от донатов и сюжетные события с голосованием. Бот отвечает зрителям в чат на всех платформах.
+
+👉 **[https://github.com/cherdakmd/CHRDK_minichat_RPG](https://github.com/cherdakmd/CHRDK_minichat_RPG)**
+
+</td></tr></table>
+
+## 🛠 Своя тема
+
+Структура темы простая:
 
 ```
 ИмяТемы/
@@ -148,13 +221,15 @@ python3 preview/serve.py
 ├── style.css            # стили
 ├── icon.svg             # иконка в списке тем
 ├── template.js          # логика темы (mixin: computed, эффекты)
+├── effects.js / .css    # общая библиотека ThemeFX
 └── fonts/               # шрифты + fonts.css
 ```
 
-Полная документация — **[docs/THEME_FORMAT.md](docs/THEME_FORMAT.md)**:
-контракт `widget.js`, все типы свойств манифеста, локализация, подключение шрифтов и чек-лист новой темы.
+Полная документация — **[docs/THEME_FORMAT.md](docs/THEME_FORMAT.md)**: контракт `widget.js`, все типы свойств манифеста,
+локализация, подключение шрифтов и чек-лист новой темы. Скриншот для галереи снимает `node .github/scripts/screenshots.js ИмяТемы`.
 
-## ✍️ Шрифты (все свободные)
+<details>
+<summary><b>✍️ Шрифты — все свободные</b></summary>
 
 | Шрифт | Тема | Лицензия |
 |---|---|---|
@@ -195,6 +270,8 @@ python3 preview/serve.py
 Шрифты подключены через `@font-face` c `unicode-range` — кириллица поддерживается
 (кроме W95FA: для неё латиница — W95FA, кириллица — Pixelify Sans).
 
+</details>
+
 ## 💜 Автор и поддержка
 
 - Донат — [**https://dalink.to/dedworkshop**](https://dalink.to/dedworkshop)
@@ -204,8 +281,8 @@ python3 preview/serve.py
 
 ## 🤝 Контрибуция
 
-Нашёл баг или хочешь добавить тему — заводи issue или PR.
-Перед PR проверь тему локально (`python3 preview/serve.py`) и сохрани структуру манифеста — см. [docs/THEME_FORMAT.md](docs/THEME_FORMAT.md).
+Нашёл баг или хочешь добавить тему — заводи [issue](https://github.com/cherdakmd/minichat_THEMES/issues) или PR.
+Перед PR проверь тему локально (`python3 preview/serve.py`) и сохрани структуру манифеста — CI проверит каждую тему и сам соберёт релиз.
 
 ---
 
@@ -213,6 +290,6 @@ python3 preview/serve.py
 
 **MIT** © cherdakmd · сделано с ☕ и 💜
 
-↑ звезда репозиторию, если темы пригодились
+⭐ Поставь звезду репозиторию, если темы пригодились
 
 </div>
