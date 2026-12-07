@@ -154,6 +154,10 @@
     border-top: 1px solid var(--border);
   }
   footer b { color: var(--text); }
+  footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  footer a:hover { text-decoration: underline; }
+  footer .links { float: right; }
+  footer .links a + a::before { content: '·'; color: var(--muted, #888); margin: 0 7px; font-weight: 400; }
 </style>
 </head>
 <body>
@@ -213,8 +217,11 @@
 </main>
 
 <footer>
+  <span class="links">
+    <a href="https://github.com/cherdakmd/minichat_THEMES/releases/latest" target="_blank" rel="noopener">⬇️ Скачать темы</a><a href="https://github.com/cherdakmd/minichat_THEMES" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/cherdakmd/CHRDK_minichat_RPG" target="_blank" rel="noopener">⚔ Chat RPG</a><a href="https://dalink.to/dedworkshop" target="_blank" rel="noopener">💜 Донат</a><a href="https://www.twitch.tv/dedworkshop" target="_blank" rel="noopener">Twitch</a><a href="https://t.me/cherdakmd" target="_blank" rel="noopener">Telegram</a>
+  </span>
   Превью работает на заглушке <b>preview/stubs/Additions/widget.js</b> (имитация чата).
-  В реальном Minichat темы используют свой <b>Additions/widget.js</b>. Запуск: <b>python3 preview/serve.py</b>
+  В реальном Minichat темы используют свой <b>Additions/widget.js</b>.
 </footer>
 
 <script>
@@ -276,7 +283,7 @@
     btn.className = 'theme-btn';
     btn.dataset.id = t.id;
     btn.innerHTML =
-      '<img src="/themes/' + t.id + '/icon.svg" alt="">' +
+      '<img src="../themes/' + t.id + '/icon.svg" alt="">' +
       '<span class="t-name">' + t.name +
       '<span class="t-desc">' + t.desc + '</span></span>';
     btn.addEventListener('click', function () { selectTheme(t.id); });
@@ -319,7 +326,7 @@
     Array.prototype.forEach.call(list.children, function (b) {
       b.classList.toggle('active', b.dataset.id === id);
     });
-    var src = '/themes/' + id + '/index.html?t=' + Date.now();
+    var src = '../themes/' + id + '/index.html?t=' + Date.now();
     frame.src = src;
     frame.onload = function () {
       postToFrame({ cmd: 'rate', value: parseFloat(document.getElementById('rate').value) });
@@ -345,7 +352,7 @@
 
   function fetchManifest(id) {
     if (manifestCache[id]) return Promise.resolve(manifestCache[id]);
-    return fetch('/themes/' + id + '/manifest.json', { cache: 'no-store' })
+    return fetch('../themes/' + id + '/manifest.json', { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (m) { manifestCache[id] = m; return m; })
       .catch(function () { return null; });
