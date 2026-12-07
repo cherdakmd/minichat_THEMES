@@ -59,3 +59,126 @@
 body.fx-shaking {
   animation: fx-shake-anim 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }
+
+/* ============================================================
+   Режимы раскладки (настройка Layout, класс на <html>)
+   ============================================================ */
+
+/* Карточка сообщения в разных темах: .div_message, .bubble (Комикс)
+   или сам .display_message (Win95) — правила ниже учитывают все три. */
+
+/* ---------- Вертикальная: Shorts / TikTok / Reels ----------
+   Чат поднят над нижним интерфейсом площадки (VerticalOffset),
+   справа место под колонку кнопок, высота ограничена (VerticalHeight),
+   старые сообщения плавно уходят вверх. */
+html.fx-layout-vertical #widget {
+  /* крупнее на широком вертикальном холсте (1080×1920), но не мельче обычного */
+  font-size: clamp(1.655em, 3.3vw, 3em);
+  bottom: var(--fx-v-bottom, 20vh);
+  padding-right: max(15vw, 8px);
+}
+
+html.fx-layout-vertical .messages {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  max-height: var(--fx-v-height, 45vh);
+  overflow: hidden;
+  padding: 0 8px 10px;
+  margin: 0 -8px -10px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 3em);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 3em);
+}
+
+html.fx-layout-vertical .display_message {
+  flex: 0 0 auto;
+}
+
+/* ---------- Лента внизу: сообщения в одну строку ----------
+   Новые появляются справа и сдвигают старые влево, где те тают.
+   Длинный текст обрезается многоточием. */
+html.fx-layout-ticker #widget {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+html.fx-layout-ticker .messages {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  justify-content: flex-end;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 1.6em 8px 12px;
+  margin-bottom: -6px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%);
+  mask-image: linear-gradient(to right, transparent 0, #000 14%);
+}
+
+html.fx-layout-ticker .display_message {
+  flex: 0 0 auto;
+  width: auto;
+  max-width: 78vw;
+  margin-left: 0.5em;
+  text-align: left;
+}
+
+/* карточка — строка из гибких частей: ник и значки не сжимаются,
+   текст ужимается до многоточия, и карточка не вылезает за край */
+html.fx-layout-ticker .div_message,
+html.fx-layout-ticker .bubble {
+  display: flex;
+  align-items: center;
+  width: auto;
+  max-width: 78vw;
+  margin-left: 0;
+  margin-right: 0;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+html.fx-layout-ticker .div_message > *,
+html.fx-layout-ticker .bubble > *,
+html.fx-layout-ticker .display_message > span {
+  flex: 0 0 auto;
+}
+
+html.fx-layout-ticker .messages .text-message {
+  display: inline-block;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: min(30em, 56vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+html.fx-layout-ticker .text-message .message-image {
+  display: none !important;
+}
+
+html.fx-layout-ticker .live-events {
+  padding: 0 8px;
+}
+
+/* ---------- Компактная: плотнее и мельче ---------- */
+html.fx-layout-compact #widget {
+  font-size: 1.4em;
+  padding: 0 4px 4px;
+}
+
+html.fx-layout-compact .messages {
+  --pad: 0.38em !important;
+}
+
+html.fx-layout-compact .div_message,
+html.fx-layout-compact .bubble {
+  width: auto;
+  margin-top: 4px;
+}
+
+html.fx-layout-compact .live_event {
+  margin-top: 4px;
+}

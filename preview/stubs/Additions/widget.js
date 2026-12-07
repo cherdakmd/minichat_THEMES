@@ -82,6 +82,8 @@
 				if (v && v.Value !== undefined) state[k] = v.Value;
 			});
 		}
+		// настройки, пришедшие из галереи до загрузки манифеста, важнее значений по умолчанию
+		Object.keys(pendingValues).forEach(function (k) { state[k] = pendingValues[k]; });
 		domReady(function () {
 			vm = app.mount('#widget');
 		});
@@ -98,7 +100,14 @@
 	window.GetAction = GetAction;
 
 	/* ---------- Управление из галереи (postMessage) ---------- */
+	var pendingValues = {};
+
 	function applyValue(key, value) {
+		if (!vm) {
+			pendingValues[key] = value;
+			state[key] = value;
+			return;
+		}
 		var t = R();
 		if (t.$data && !(key in t.$data))
 			t.$data[key] = value;

@@ -1,8 +1,10 @@
 /* ============================================================
-   ThemeFX v1.3 — общая библиотека эффектов тем Minichat
+   ThemeFX v1.4 — общая библиотека эффектов тем Minichat
    Конфетти, глитч, ЗВУКОВЫЕ СХЕМЫ (WebAudio, без файлов),
    погода на фоне: снег / звёзды / метеоры / летучие мыши /
-   фейерверки, авто-цвет ника по хешу имени.
+   фейерверки, авто-цвет ника по хешу имени,
+   РЕЖИМЫ РАСКЛАДКИ (Layout): обычная / вертикальная (Shorts,
+   TikTok) / лента в одну строку / компактная.
    Подключается в index.html перед template.js:
      <link href="effects.css" rel="stylesheet">
      <script src="effects.js"></script>
@@ -628,10 +630,53 @@
 		}
 	}
 
+	/* ---------- Режимы раскладки (настройка Layout) ----------
+	   Вешает на <html> класс fx-layout-<режим>, сами правила — в effects.css.
+	   standard  — обычный столбик снизу (как раньше);
+	   vertical  — для вертикальных трансляций: чат поднят над интерфейсом
+	               площадки, справа отступ под кнопки, высота ограничена;
+	   ticker    — лента внизу: сообщения в одну строку, новые справа;
+	   compact   — плотнее: меньше отступы и шрифт. */
+
+	var LAYOUTS = ['standard', 'vertical', 'ticker', 'compact'];
+
+	function clampNum(v, def, min, max) {
+		v = Number(v);
+		if (v !== v || v === null || v === undefined) v = def;
+		return Math.max(min, Math.min(max, v));
+	}
+
+	function applyLayout() {
+		var vm = fx.vm;
+		if (!vm) return;
+		var mode = LAYOUTS.indexOf(vm.Layout) >= 0 ? vm.Layout : 'standard';
+		var root = document.documentElement;
+		for (var i = 0; i < LAYOUTS.length; i++)
+			root.classList.toggle('fx-layout-' + LAYOUTS[i], LAYOUTS[i] === mode);
+		var off = vm.VerticalOffset === undefined ? 20 : vm.VerticalOffset;
+		root.style.setProperty('--fx-v-bottom', clampNum(off, 20, 0, 60) + 'vh');
+		root.style.setProperty('--fx-v-height', clampNum(vm.VerticalHeight, 45, 15, 90) + 'vh');
+	}
+
+	function watchLayout(vm) {
+		applyLayout();
+		if (vm && typeof vm.$watch === 'function') {
+			vm.$watch(function () {
+				return [vm.Layout, vm.VerticalOffset, vm.VerticalHeight].join('|');
+			}, applyLayout);
+		}
+	}
+
 	/* ---------- Инициализация ---------- */
 
 	function init(vm) {
+		// app.mixin вызывает mounted у КАЖДОГО компонента (например, typed-js
+		// в Аркаде, DOS и Матрице) — привязываемся только к корневому,
+		// иначе настройки читались бы из дочернего компонента, где их нет
+		if (vm && vm.$root && vm.$root !== vm) return;
+		if (fx.vm && fx.vm === vm) return;
 		fx.vm = vm;
+		try { watchLayout(vm); } catch (e) {}
 		var w = ensureWeather();
 		if (w) {
 			fitCanvas(w.canvas);
@@ -646,6 +691,8 @@
 		burst: burst,
 		playSound: playSound,
 		HashColor: hashColor,
+		applyLayout: applyLayout,
+		Layouts: LAYOUTS,
 		Schemes: SCHEMES,
 		_glue: fx,
 	};

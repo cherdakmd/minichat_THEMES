@@ -75,6 +75,15 @@
   .stage-wrap { flex: 1; display: flex; flex-direction: column; min-width: 0; }
   .stage { flex: 1; margin: 14px; border-radius: 12px; border: 1px solid var(--border); overflow: hidden; position: relative; min-height: 0; }
   .stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  /* Вертикальная раскладка: холст 1080×1920, уменьшенный до высоты сцены */
+  .stage.portrait iframe {
+    inset: 0 auto auto 50%;
+    width: 1080px;
+    height: 1920px;
+    transform-origin: 0 0;
+    transform: scale(var(--k, 0.35)) translateX(-50%);
+    outline: 3px dashed rgba(255, 255, 255, 0.28);
+  }
   .stage.dark { background: #0b0f14; }
   .stage.bright { background: #e9edf2; }
   .stage.checker {
@@ -170,6 +179,14 @@
         <option value="game">Игра (яркий)</option>
         <option value="bright">Светлый</option>
         <option value="checker">Прозрачность</option>
+      </select>
+    </label>
+    <label title="Режим раскладки чата (настройка «Раскладка чата» темы)">Раскладка
+      <select id="layout">
+        <option value="standard">Обычная</option>
+        <option value="vertical">Вертикальная 9:16</option>
+        <option value="ticker">Лента внизу</option>
+        <option value="compact">Компактная</option>
       </select>
     </label>
     <label>Скорость
@@ -338,6 +355,8 @@
       buildEditor();
     };
     updateHash();
+    syncLayout();
+    fetchManifest(id).then(syncLayout);
   }
 
   function postToFrame(msg) {
@@ -370,7 +389,36 @@
     editedByTheme[current][key] = value;
     postToFrame({ cmd: 'set', key: key, value: value });
     updateHash();
+    if (key === 'Layout') syncLayout();
   }
+
+  /* ---------- Раскладка (обычная / вертикальная / лента / компактная) ---------- */
+  var layoutSel = document.getElementById('layout');
+
+  function currentLayout() {
+    var edited = editedByTheme[current] || {};
+    if (edited.Layout) return edited.Layout;
+    var m = manifestCache[current];
+    return (m && m.Properties && m.Properties.Layout && m.Properties.Layout.Value) || 'standard';
+  }
+
+  function fitPortrait() {
+    var k = Math.min(stage.clientHeight / 1920, stage.clientWidth / 1080);
+    stage.style.setProperty('--k', String(k || 0.35));
+  }
+
+  function syncLayout() {
+    var lay = currentLayout();
+    layoutSel.value = lay;
+    stage.classList.toggle('portrait', lay === 'vertical');
+    fitPortrait();
+  }
+
+  layoutSel.addEventListener('change', function () {
+    setProp('Layout', layoutSel.value);
+    buildEditor();
+  });
+  window.addEventListener('resize', fitPortrait);
 
   function fmtVal(v) {
     if (typeof v === 'boolean') return v ? 'вкл' : 'выкл';
@@ -557,6 +605,7 @@
       postToFrame({ cmd: 'applyMany', values: editedByTheme[current] });
       buildEditor();
       updateHash();
+      syncLayout();
       alert('Импортировано настроек: ' + applied);
     });
   }
@@ -592,6 +641,7 @@
   /* ---------- Панель управления ---------- */
   document.getElementById('backdrop').addEventListener('change', function (e) {
     stage.className = 'stage ' + e.target.value;
+    syncLayout();
   });
 
   var rateInput = document.getElementById('rate');

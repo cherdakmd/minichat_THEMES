@@ -163,6 +163,18 @@ Nothing else to install: fonts, effects and sounds live inside the theme and wor
 translucent backdrop, accent color, timestamps, avatar size and shape, animation speed,
 letter spacing, message limit and lifetime, entry and exit effects.
 
+**📐 4 layouts** — the "Chat layout" setting in every theme: standard (column at the bottom) plus three more.
+
+<table>
+<tr>
+<td rowspan="2" align="center" width="30%"><img src="docs/layouts/vertical.jpg" width="220" alt="Vertical layout"><br><b>Vertical</b><br><sub>Shorts · TikTok · Reels: chat sits above the platform UI, room for the buttons on the right, adjustable height and offset</sub></td>
+<td align="center"><img src="docs/layouts/ticker.jpg" alt="Bottom ticker"><br><b>Bottom ticker</b><br><sub>messages in a single line, new ones appear on the right, old ones fade out on the left</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/layouts/compact.jpg" width="440" alt="Compact layout"><br><b>Compact</b><br><sub>denser and smaller — for when the chat only gets a small corner</sub></td>
+</tr>
+</table>
+
 **ThemeFX effects** — a shared engine built into every theme:
 
 | | | |
