@@ -11,7 +11,14 @@
 ![cyrillic](https://img.shields.io/badge/cyrillic-yes-43AA8B?style=for-the-badge)
 ![license](https://img.shields.io/badge/license-MIT-F5A623?style=for-the-badge)
 
+[![Donate](https://img.shields.io/badge/💜_donate-dalink-F57D07?style=for-the-badge)](https://dalink.to/dedworkshop)
+[![Twitch](https://img.shields.io/badge/Twitch-dedworkshop-9146FF?style=for-the-badge&logo=twitch&logoColor=white)](https://www.twitch.tv/dedworkshop)
+[![Telegram](https://img.shields.io/badge/Telegram-cherdakmd-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/cherdakmd)
+[![Chat RPG](https://img.shields.io/badge/⚔_Chat_RPG-chat_game-E5484D?style=for-the-badge)](https://github.com/cherdakmd/CHRDK_minichat_RPG)
+
 [🇷🇺 Русская версия](README.md) · **English**
+
+### [🖥 Browse all themes online →](https://cherdakmd.github.io/minichat_THEMES/)
 
 </div>
 
@@ -65,6 +72,12 @@
 > avatar size/shape, animation duration, letter spacing, message limits, entry/exit
 > effects and more.
 
+## ⚔ Chat RPG — a game for your chat
+
+A text RPG right in the stream chat via the MiniChat API: heroes, quests, duels, raid bosses,
+donation damage and voting events — the bot replies to viewers in chat.
+It lives in a separate repository: **[https://github.com/cherdakmd/CHRDK_minichat_RPG](https://github.com/cherdakmd/CHRDK_minichat_RPG)**
+
 ## ✨ ThemeFX effects (v1.2)
 
 A shared effects engine built into every theme:
@@ -93,6 +106,8 @@ Releases are built automatically by GitHub Actions.
 3. Restart Minichat → pick the theme in the overlay settings → add a Browser Source in OBS/Streamlabs.
 
 ## 🖥 Live preview & theme builder
+
+**Online, nothing to install: [https://cherdakmd.github.io/minichat_THEMES/](https://cherdakmd.github.io/minichat_THEMES/)** — the same gallery and editor right in your browser.
 
 The repo includes a gallery with a fake chat feed **and a live theme editor**:
 
@@ -126,6 +141,13 @@ ThemeName/
 ```
 
 Full spec — **[docs/THEME_FORMAT.md](docs/THEME_FORMAT.md)** (in Russian).
+
+## 💜 Author & support
+
+- Donate — [**https://dalink.to/dedworkshop**](https://dalink.to/dedworkshop)
+- Twitch — [**https://www.twitch.tv/dedworkshop**](https://www.twitch.tv/dedworkshop)
+- Telegram — [**https://t.me/cherdakmd**](https://t.me/cherdakmd)
+- Chat RPG game — [**https://github.com/cherdakmd/CHRDK_minichat_RPG**](https://github.com/cherdakmd/CHRDK_minichat_RPG)
 
 ## 🤝 Contributing
 

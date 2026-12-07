@@ -14,3 +14,6 @@ Thumbs.db
 # Временные архивы (`.txt`-переименования и т.п.)
 *.rar.txt
 *.zip.txt
+
+# Сборка GitHub Pages
+_site/

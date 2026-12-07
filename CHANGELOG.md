@@ -5,6 +5,14 @@
 
 ## [Unreleased]
 
+### Added
+- **Онлайн-галерея на GitHub Pages**: https://cherdakmd.github.io/minichat_THEMES/ — все темы, имитация чата и конструктор в браузере, без установки
+  (`.github/workflows/pages.yml`, сборка `.github/scripts/build_pages.py`).
+- README и галерея: ссылки автора (донат, Twitch, Telegram) и на игру для чата [Chat RPG](https://github.com/cherdakmd/CHRDK_minichat_RPG).
+
+### Changed
+- Галерея `preview/index.html` использует относительные пути `../themes/…` — работает и через `serve.py`, и на Pages.
+
 ## [1.6.0] — 2026-12-06
 
 ### Added

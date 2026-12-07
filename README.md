@@ -8,12 +8,19 @@
 
 **[🇬🇧 English](README.en.md)** · 🇷🇺 Русский
 
+### [🖥 Смотреть все темы онлайн →](https://cherdakmd.github.io/minichat_THEMES/)
+
 ![темы](https://img.shields.io/badge/темы-38-4F8CFF?style=for-the-badge)
 ![эффекты](https://img.shields.io/badge/эффекты-ThemeFX-B967FF?style=for-the-badge)
 ![превью](https://img.shields.io/badge/превью-в_браузере-00C2CC?style=for-the-badge)
 ![кириллица](https://img.shields.io/badge/кириллица-да-43AA8B?style=for-the-badge)
 ![CI](https://github.com/cherdakmd/minichat_THEMES/actions/workflows/ci.yml/badge.svg)
 ![лицензия](https://img.shields.io/badge/лицензия-MIT-F5A623?style=for-the-badge)
+
+[![Донат](https://img.shields.io/badge/💜_донат-dalink-F57D07?style=for-the-badge)](https://dalink.to/dedworkshop)
+[![Twitch](https://img.shields.io/badge/Twitch-dedworkshop-9146FF?style=for-the-badge&logo=twitch&logoColor=white)](https://www.twitch.tv/dedworkshop)
+[![Telegram](https://img.shields.io/badge/Telegram-cherdakmd-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/cherdakmd)
+[![Chat RPG](https://img.shields.io/badge/⚔_Chat_RPG-игра_для_чата-E5484D?style=for-the-badge)](https://github.com/cherdakmd/CHRDK_minichat_RPG)
 
 </div>
 
@@ -67,6 +74,12 @@
 > форма и размер аватаров, скорость анимаций, межбуквенный интервал, лимит и
 > время жизни сообщений, эффекты появления/исчезновения — всё на русском.
 
+## ⚔ Chat RPG — игра для чата
+
+Текстовая RPG прямо в чате стрима через API MiniChat: герои, походы, дуэли, рейд-боссы,
+урон от донатов и события с голосованием — бот отвечает зрителям в чат.
+Живёт в отдельном репозитории: **[https://github.com/cherdakmd/CHRDK_minichat_RPG](https://github.com/cherdakmd/CHRDK_minichat_RPG)**
+
 ## ✨ Эффекты ThemeFX (v1.2)
 
 Общая библиотека эффектов, встроенная во все темы:
@@ -97,6 +110,8 @@
 Никаких зависимостей ставить не нужно: шрифты и всё остальное лежат внутри темы.
 
 ## 🖥 Живое превью и 🎛 конструктор тем
+
+**Онлайн, без установки: [https://cherdakmd.github.io/minichat_THEMES/](https://cherdakmd.github.io/minichat_THEMES/)** — та же галерея и конструктор прямо в браузере.
 
 В репозитории есть страница-галерея с имитацией чата — демо-лента, донаты,
 Live-события, пауза/скорость и смена фона (тёмный / «игра» / прозрачность) для проверки читаемости.
@@ -179,6 +194,13 @@ python3 preview/serve.py
 
 Шрифты подключены через `@font-face` c `unicode-range` — кириллица поддерживается
 (кроме W95FA: для неё латиница — W95FA, кириллица — Pixelify Sans).
+
+## 💜 Автор и поддержка
+
+- Донат — [**https://dalink.to/dedworkshop**](https://dalink.to/dedworkshop)
+- Твич — [**https://www.twitch.tv/dedworkshop**](https://www.twitch.tv/dedworkshop)
+- Телеграм — [**https://t.me/cherdakmd**](https://t.me/cherdakmd)
+- Игра для чата Chat RPG — [**https://github.com/cherdakmd/CHRDK_minichat_RPG**](https://github.com/cherdakmd/CHRDK_minichat_RPG)
 
 ## 🤝 Контрибуция
 
