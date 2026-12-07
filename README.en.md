@@ -182,8 +182,16 @@ letter spacing, message limit and lifetime, entry and exit effects.
 | 💥 **Donation glitch** — RGB-split row | 🎉 **Confetti** on every donation | 🫨 **Screen shake** on donations |
 | 🔊 **Sound** for donations and events — WebAudio, no files | 🎵 **5 sound schemes** — Classic, Retro, Bubbles, Crystal, Spooky | 🌈 **Name color** by nickname hash, like Twitch |
 | ❄️ **Snowfall** in any theme | 🌸 **Sakura petals** in any theme | 🦇 **Bats** and 🎆 **fireworks** |
+| 🎞 **FPS cap** for effects — 60 / 30 / 20 / 15 | 🐢 **Light mode** for weak PCs — background animations paused | 💤 **Quiet-chat prompt** — "The chat is empty — say something!" |
 
 Plus signature effects: stars and meteors in Space, static in CRT, a CHAT vs DONATIONS scoreboard in Stadium, a radar in Tactical HUD…
+
+**💤 Quiet-chat prompt** — when nobody has written for N minutes, the theme shows a plate styled like its Live events:
+"The chat is empty — say something!", "Say hi to the streamer!", "Welcome to the streamer's chat system…".
+Your own phrases, separated by `|`, shown in turn; the plate disappears with the first new message. Enable it in the theme settings.
+
+**🐢 Weak PC?** Turn on "Light mode": endless background animations (leaves, Matrix rain, static, flicker) are paused,
+snow and confetti are halved and capped at 20 frames per second. "Effects frame rate" defaults to 30 — looks the same, half the CPU.
 
 ## 🖥 Online preview & 🎛 theme editor
 

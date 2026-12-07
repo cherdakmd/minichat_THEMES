@@ -182,3 +182,46 @@ html.fx-layout-compact .bubble {
 html.fx-layout-compact .live_event {
   margin-top: 4px;
 }
+
+/* ============================================================
+   Лёгкий режим (LightMode) — для слабых ПК
+   ThemeFX ставит html.fx-lite и ставит на паузу все бесконечные
+   CSS-анимации темы (падающие листья, мерцания, дождь, шум).
+   Здесь — то, что дешевле выключить стилями.
+   ============================================================ */
+html.fx-lite .fx-deco,
+html.fx-lite .fx-deco * {
+  animation-play-state: paused !important;
+  will-change: auto !important;
+}
+
+/* «стекло» пересчитывается при каждом движении под ним */
+html.fx-lite * {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* бегущие полосы и шум — чистая анимация, без неё они не нужны */
+html.fx-lite .scanline-sweep,
+html.fx-lite .crt-noise {
+  display: none !important;
+}
+
+/* ============================================================
+   Подсказка в тишине (IdlePrompt)
+   Плашка выглядит как Live-событие темы (.live_event),
+   поэтому в каждой теме она в своём стиле.
+   ============================================================ */
+.fx-idle-box {
+  pointer-events: none;
+}
+
+.fx-idle-box .live_event {
+  white-space: normal;
+}
+
+html.fx-layout-ticker .fx-idle-box .live_event {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

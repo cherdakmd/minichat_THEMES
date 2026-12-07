@@ -197,6 +197,7 @@
     <button id="clear">🗑</button>
     <button id="donate">💰 Донат</button>
     <button id="live">⚡ Событие</button>
+    <button id="idle" title="Показать подсказку «в чате тихо» (лента встанет на паузу)">💤 Тишина</button>
     <button id="sound">🔊 Звук</button>
     <button id="editor-toggle">🎛 Редактор</button>
   </div>
@@ -661,6 +662,11 @@
   document.getElementById('clear').addEventListener('click', function () { postToFrame({ cmd: 'clear' }); });
   document.getElementById('donate').addEventListener('click', function () { postToFrame({ cmd: 'trigger', kind: 'donation' }); });
   document.getElementById('live').addEventListener('click', function () { postToFrame({ cmd: 'trigger', kind: 'live' }); });
+  document.getElementById('idle').addEventListener('click', function () {
+    // новое сообщение сразу убирает подсказку — останавливаем демо-ленту
+    if (!paused) pauseBtn.click();
+    postToFrame({ cmd: 'idle' });
+  });
   document.getElementById('sound').addEventListener('click', function () { postToFrame({ cmd: 'sound' }); });
 
   document.getElementById('editor-toggle').addEventListener('click', function () {

@@ -122,6 +122,9 @@
 			case 'rate': Demo.rate = Number(d.value) || 1; break;
 			case 'clear': R().Messages.splice(0); break;
 			case 'trigger': Demo.trigger(d.kind); break;
+			case 'idle':
+				if (typeof ThemeFX !== 'undefined' && ThemeFX.showIdle) ThemeFX.showIdle();
+				break;
 			case 'set': applyValue(d.key, d.value); break;
 			case 'applyMany':
 				var values = d.values || {};
