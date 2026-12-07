@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/cover.svg" alt="Minichat THEMES — 38 chat overlay themes" width="100%">
+<img src="docs/cover.svg" alt="Minichat THEMES — 39 chat overlay themes" width="100%">
 
-### Chat overlay themes for [Minichat](https://minichat.pro) — 38 styles for OBS
+### Chat overlay themes for [Minichat](https://minichat.pro) — 39 styles for OBS
 
 From a Matrix terminal and Game Boy to airport split-flap boards and a newspaper.<br>
 Every theme is a ready folder: **copy it → pick it in Minichat → go live.**
@@ -16,7 +16,7 @@ Every theme is a ready folder: **copy it → pick it in Minichat → go live.**
 </h3>
 
 [![release](https://img.shields.io/github/v/release/cherdakmd/minichat_THEMES?style=for-the-badge&label=release&color=4F8CFF)](https://github.com/cherdakmd/minichat_THEMES/releases/latest)
-![themes](https://img.shields.io/badge/themes-38-B967FF?style=for-the-badge)
+![themes](https://img.shields.io/badge/themes-39-B967FF?style=for-the-badge)
 ![cyrillic](https://img.shields.io/badge/cyrillic-yes-43AA8B?style=for-the-badge)
 [![CI](https://img.shields.io/github/actions/workflow/status/cherdakmd/minichat_THEMES/ci.yml?style=for-the-badge&label=CI)](https://github.com/cherdakmd/minichat_THEMES/actions/workflows/ci.yml)
 ![license](https://img.shields.io/badge/license-MIT-F5A623?style=for-the-badge)
@@ -97,6 +97,7 @@ Every theme is a ready folder: **copy it → pick it in Minichat → go live.**
 </tr>
 <tr>
 <td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Metro"><img src="docs/screens/Metro.jpg" alt="Metro"></a><br><img src="Metro/icon.svg" width="16" height="16"> <b>Metro</b><br><sub>🚇 subway map</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Winter"><img src="docs/screens/Winter.jpg" alt="Winter"></a><br><img src="Winter/icon.svg" width="16" height="16"> <b>Winter</b><br><sub>❄️ frosty evening</sub></td>
 <td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Dos"><img src="docs/screens/Dos.jpg" alt="DOS"></a><br><img src="Dos/icon.svg" width="16" height="16"> <b>DOS</b><br><sub>classic</sub></td>
 </tr>
 </table>
@@ -143,6 +144,7 @@ Every theme is a ready folder: **copy it → pick it in Minichat → go live.**
 | <img src="Newspaper/icon.svg" width="40"> | **Newspaper** | 📰 latest edition | masthead with name and date, drop cap, b&w newsprint photos, "BREAKING" label on donations, PT Serif + Playfair |
 | <img src="Noir/icon.svg" width="40"> | **Noir** | 🕵️ 40s detective | venetian blind shadows, slanted rain, cigarette smoke, film grain, the only color is a donation, Cousine |
 | <img src="Metro/icon.svg" width="40"> | **Metro** | 🚇 subway map | every viewer gets their own colored, numbered "line", station board with clock, Golos Text |
+| <img src="Winter/icon.svg" width="40"> | **Winter** | ❄️ frosty evening | snowfall with adjustable wind (strength and direction), "ice glass" cards with snow caps and icicles, moon, frost patterns in the corners, snowdrifts, frost flash on donations, Philosopher + Manrope |
 | <img src="Dos/icon.svg" width="40"> | **DOS** | classic | the original theme — format reference (FixedSys Excelsior, typed.js) |
 
 </details>
