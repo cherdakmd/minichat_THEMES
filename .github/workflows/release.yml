@@ -29,9 +29,6 @@ jobs:
       - name: Валидация тем
         run: python3 .github/scripts/validate_themes.py
 
-      - name: Тесты Chat RPG
-        run: node .github/scripts/test_chatrpg.js
-
       - name: Сборка ZIP-архивов
         run: python3 .github/scripts/build_release.py --out dist
 

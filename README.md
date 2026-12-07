@@ -11,7 +11,6 @@
 ![темы](https://img.shields.io/badge/темы-38-4F8CFF?style=for-the-badge)
 ![эффекты](https://img.shields.io/badge/эффекты-ThemeFX-B967FF?style=for-the-badge)
 ![превью](https://img.shields.io/badge/превью-в_браузере-00C2CC?style=for-the-badge)
-![Chat RPG](https://img.shields.io/badge/Chat_RPG-игра_в_чате-E5484D?style=for-the-badge)
 ![кириллица](https://img.shields.io/badge/кириллица-да-43AA8B?style=for-the-badge)
 ![CI](https://github.com/cherdakmd/minichat_THEMES/actions/workflows/ci.yml/badge.svg)
 ![лицензия](https://img.shields.io/badge/лицензия-MIT-F5A623?style=for-the-badge)
@@ -68,20 +67,11 @@
 > форма и размер аватаров, скорость анимаций, межбуквенный интервал, лимит и
 > время жизни сообщений, эффекты появления/исчезновения — всё на русском.
 
-## ⚔ Chat RPG — текстовая игра прямо в чате
+## ⚔ Chat RPG — игра для чата
 
-Не тема, а **интеграция**: бот-игра, который читает чат через локальный API MiniChat
-и **отвечает в тот же чат** на всех подключённых платформах (Twitch, VK Play Live, YouTube, Trovo, Kick…).
-
-- 🧙 **Личные герои** — 4 класса, уровни, золото, походы с монстрами и находками, магазин, дуэли на ставку, таблица лидеров;
-- 🐉 **Рейд-боссы** — весь чат бьёт босса `!удар` / `!навык`, донаты наносят урон, награда по вкладу;
-- 📜 **События с голосованием** — сюжетные развилки `!1` / `!2` / `!3`, итог влияет на героев или призывает босса;
-- 📺 **Панель для OBS** — HP босса со всплывающим уроном, голосование, летопись, топ героев;
-- ⚡ крупные моменты приходят **Live-событиями** — их покажет любая тема из этого репозитория.
-
-Это одна HTML-страница: OBS → источник «Браузер» → `ChatRPG/index.html`. Ничего ставить не нужно.
-Команды, настройки и установка — в **[ChatRPG/README.md](ChatRPG/README.md)**.
-Попробовать без MiniChat: `ChatRPG/index.html?demo=1` (демо-чат с ботами-зрителями).
+Текстовая RPG прямо в чате стрима через API MiniChat: герои, походы, дуэли, рейд-боссы,
+урон от донатов и события с голосованием. Бот отвечает зрителям в чат.
+Живёт в отдельном репозитории: **[CHRDK_minichat_RPG](https://github.com/cherdakmd/CHRDK_minichat_RPG)**.
 
 ## ✨ Эффекты ThemeFX (v1.2)
 
@@ -101,7 +91,7 @@
 ## ⬇️ Скачать
 
 Готовые ZIP-архивы — в [**Releases**](https://github.com/cherdakmd/minichat_THEMES/releases/latest):
-отдельная тема (`Minichat-Theme-Neon.zip`), игра `Minichat-ChatRPG.zip` или общий архив со всеми темами (`Minichat-THEMES-all.zip`).
+отдельная тема (`Minichat-Theme-Neon.zip`) или общий архив со всеми темами (`Minichat-THEMES-all.zip`).
 Релизы собираются автоматически: тег → CI валидирует темы → ZIP'ы прикладываются к релизу.
 
 ## 🚀 Установка

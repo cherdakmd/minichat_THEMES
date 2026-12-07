@@ -65,20 +65,11 @@
 > avatar size/shape, animation duration, letter spacing, message limits, entry/exit
 > effects and more.
 
-## ⚔ Chat RPG — a text game right in your chat
+## ⚔ Chat RPG — a game for your chat
 
-Not a theme but an **integration**: a game bot that reads chat through MiniChat's local API
-and **replies in the same chat** on every connected platform (Twitch, VK Play Live, YouTube, Trovo, Kick…).
-
-- 🧙 **Personal heroes** — 4 classes, levels, gold, quests with monsters and loot, a shop, duels with stakes, a leaderboard;
-- 🐉 **Raid bosses** — the whole chat hits the boss with `!удар` / `!навык` (`!hit` / `!skill`), donations deal damage, rewards by contribution;
-- 📜 **Voting events** — story choices `!1` / `!2` / `!3` that affect heroes or summon a boss;
-- 📺 **OBS panel** — boss HP with floating damage, live voting, chronicle, top heroes;
-- ⚡ big moments are sent as **Live events**, so any theme from this repo shows them.
-
-It's a single HTML page: OBS → Browser source → `ChatRPG/index.html`. Nothing to install.
-Commands, settings and setup (in Russian): **[ChatRPG/README.md](ChatRPG/README.md)**.
-Try it without MiniChat: `ChatRPG/index.html?demo=1` (demo chat with bot viewers).
+A text RPG right in the stream chat via the MiniChat API: heroes, quests, duels, raid bosses,
+donation damage and voting events. The bot replies to viewers in chat.
+It lives in a separate repository: **[CHRDK_minichat_RPG](https://github.com/cherdakmd/CHRDK_minichat_RPG)**.
 
 ## ✨ ThemeFX effects (v1.2)
 
