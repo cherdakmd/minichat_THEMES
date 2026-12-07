@@ -279,7 +279,7 @@
 			else if (r < 0.15) this.trigger('donation');
 			else this.pushMessage(this.makeChatMessage());
 			// Иногда "удаляем" случайное сообщение
-			if (Math.random() < 0.18) this.simulateDeletion();
+			if (!window.__previewNoDeletion && Math.random() < 0.18) this.simulateDeletion(); // флаг ставит screenshots.js
 		},
 
 		makeChatMessage: function () {

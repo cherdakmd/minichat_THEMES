@@ -8,9 +8,14 @@
 ### Added
 - **Онлайн-галерея на GitHub Pages**: https://cherdakmd.github.io/minichat_THEMES/ — все темы, имитация чата и конструктор в браузере, без установки
   (`.github/workflows/pages.yml`, сборка `.github/scripts/build_pages.py`).
+- **Новая главная README** (RU/EN): галерея настоящих скриншотов всех 38 тем (клик открывает тему в онлайн-превью),
+  быстрая навигация, установка в 3 шага, ThemeFX таблицей, блок Chat RPG; длинные таблицы свёрнуты в `<details>`.
+- `docs/screens/*.jpg` — скриншоты тем и скрипт `.github/scripts/screenshots.js` для их пересъёмки;
+  `docs/social-preview.png` — картинка-превью репозитория для соцсетей (1280×640).
 - README и галерея: ссылки автора (донат, Twitch, Telegram) и на игру для чата [Chat RPG](https://github.com/cherdakmd/CHRDK_minichat_RPG).
 
 ### Changed
+- Заглушка превью: флаг `window.__previewNoDeletion` отключает имитацию удалённых сообщений (для скриншотов).
 - Галерея `preview/index.html` использует относительные пути `../themes/…` — работает и через `serve.py`, и на Pages.
 
 ## [1.6.0] — 2026-12-06

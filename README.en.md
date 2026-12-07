@@ -1,115 +1,191 @@
 <div align="center">
 
-<img src="docs/cover.svg" alt="Minichat THEMES" width="100%">
+<img src="docs/cover.svg" alt="Minichat THEMES — 38 chat overlay themes" width="100%">
 
-**Chat overlay themes for [Minichat](https://minichat.pro)** — from a Matrix-style terminal to split-flap airport boards.
+### Chat overlay themes for [Minichat](https://minichat.pro) — 38 styles for OBS
 
-*Every theme is a self-contained folder: drop it into `Themes` → add a Browser Source in OBS → go live.*
+From a Matrix terminal and Game Boy to airport split-flap boards and a newspaper.<br>
+Every theme is a ready folder: **copy it → pick it in Minichat → go live.**
 
-![themes](https://img.shields.io/badge/themes-38-4F8CFF?style=for-the-badge)
-![effects](https://img.shields.io/badge/ThemeFX-effects-B967FF?style=for-the-badge)
+<h3>
+<a href="https://cherdakmd.github.io/minichat_THEMES/">🖥 Online gallery</a> ·
+<a href="https://github.com/cherdakmd/minichat_THEMES/releases/latest">⬇️ Download</a> ·
+<a href="#-install">🚀 Install</a> ·
+<a href="#-make-your-own">🛠 Make your own</a> ·
+<a href="README.md">🇷🇺 Русский</a>
+</h3>
+
+[![release](https://img.shields.io/github/v/release/cherdakmd/minichat_THEMES?style=for-the-badge&label=release&color=4F8CFF)](https://github.com/cherdakmd/minichat_THEMES/releases/latest)
+![themes](https://img.shields.io/badge/themes-38-B967FF?style=for-the-badge)
 ![cyrillic](https://img.shields.io/badge/cyrillic-yes-43AA8B?style=for-the-badge)
+[![CI](https://img.shields.io/github/actions/workflow/status/cherdakmd/minichat_THEMES/ci.yml?style=for-the-badge&label=CI)](https://github.com/cherdakmd/minichat_THEMES/actions/workflows/ci.yml)
 ![license](https://img.shields.io/badge/license-MIT-F5A623?style=for-the-badge)
 
-[![Donate](https://img.shields.io/badge/💜_donate-dalink-F57D07?style=for-the-badge)](https://dalink.to/dedworkshop)
+[![Donate](https://img.shields.io/badge/💜_Donate-dalink-F57D07?style=for-the-badge)](https://dalink.to/dedworkshop)
 [![Twitch](https://img.shields.io/badge/Twitch-dedworkshop-9146FF?style=for-the-badge&logo=twitch&logoColor=white)](https://www.twitch.tv/dedworkshop)
 [![Telegram](https://img.shields.io/badge/Telegram-cherdakmd-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/cherdakmd)
 [![Chat RPG](https://img.shields.io/badge/⚔_Chat_RPG-chat_game-E5484D?style=for-the-badge)](https://github.com/cherdakmd/CHRDK_minichat_RPG)
-
-[🇷🇺 Русская версия](README.md) · **English**
-
-### [🖥 Browse all themes online →](https://cherdakmd.github.io/minichat_THEMES/)
 
 </div>
 
 ---
 
-## 🎨 Themes
+## 🎨 Gallery
+
+> **Click a picture** to open the theme in the online preview with a live chat feed, donations and the settings editor.
+
+<table>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Matrix"><img src="docs/screens/Matrix.jpg" alt="Matrix"></a><br><img src="Matrix/icon.svg" width="16" height="16"> <b>Matrix</b><br><sub>green terminal</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Arcade"><img src="docs/screens/Arcade.jpg" alt="Arcade"></a><br><img src="Arcade/icon.svg" width="16" height="16"> <b>Arcade</b><br><sub>80s arcade</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Windows95"><img src="docs/screens/Windows95.jpg" alt="Windows 95"></a><br><img src="Windows95/icon.svg" width="16" height="16"> <b>Windows 95</b><br><sub>retro PC</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Neon"><img src="docs/screens/Neon.jpg" alt="Neon"></a><br><img src="Neon/icon.svg" width="16" height="16"> <b>Neon</b><br><sub>night city</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Vaporwave"><img src="docs/screens/Vaporwave.jpg" alt="Vaporwave"></a><br><img src="Vaporwave/icon.svg" width="16" height="16"> <b>Vaporwave</b><br><sub>ａｅｓｔｈｅｔｉｃｓ</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Comic"><img src="docs/screens/Comic.jpg" alt="Comic"></a><br><img src="Comic/icon.svg" width="16" height="16"> <b>Comic</b><br><sub>POW!</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Minecraft"><img src="docs/screens/Minecraft.jpg" alt="Minecraft"></a><br><img src="Minecraft/icon.svg" width="16" height="16"> <b>Minecraft</b><br><sub>vanilla chat</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=CRT"><img src="docs/screens/CRT.jpg" alt="CRT TV"></a><br><img src="CRT/icon.svg" width="16" height="16"> <b>CRT TV</b><br><sub>teletext</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=SplitFlap"><img src="docs/screens/SplitFlap.jpg" alt="Split-flap"></a><br><img src="SplitFlap/icon.svg" width="16" height="16"> <b>Split-flap</b><br><sub>airport board</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Space"><img src="docs/screens/Space.jpg" alt="Space Mission"></a><br><img src="Space/icon.svg" width="16" height="16"> <b>Space Mission</b><br><sub>NASA telemetry</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Cyberpunk"><img src="docs/screens/Cyberpunk.jpg" alt="Cyberpunk"></a><br><img src="Cyberpunk/icon.svg" width="16" height="16"> <b>Cyberpunk</b><br><sub>Night City</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Halloween"><img src="docs/screens/Halloween.jpg" alt="Halloween"></a><br><img src="Halloween/icon.svg" width="16" height="16"> <b>Halloween</b><br><sub>🎃 spooky season</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=NewYear"><img src="docs/screens/NewYear.jpg" alt="New Year"></a><br><img src="NewYear/icon.svg" width="16" height="16"> <b>New Year</b><br><sub>🎄 festive</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Neubrutalism"><img src="docs/screens/Neubrutalism.jpg" alt="Neubrutalism"></a><br><img src="Neubrutalism/icon.svg" width="16" height="16"> <b>Neubrutalism</b><br><sub>bold trend</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Sakura"><img src="docs/screens/Sakura.jpg" alt="Sakura"></a><br><img src="Sakura/icon.svg" width="16" height="16"> <b>Sakura</b><br><sub>🌸 Japanese spring</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Steampunk"><img src="docs/screens/Steampunk.jpg" alt="Steampunk"></a><br><img src="Steampunk/icon.svg" width="16" height="16"> <b>Steampunk</b><br><sub>Victorian machinery</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Ocean"><img src="docs/screens/Ocean.jpg" alt="Ocean"></a><br><img src="Ocean/icon.svg" width="16" height="16"> <b>Ocean</b><br><sub>🐠 underwater</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Fantasy"><img src="docs/screens/Fantasy.jpg" alt="Fantasy"></a><br><img src="Fantasy/icon.svg" width="16" height="16"> <b>Fantasy</b><br><sub>wizard's scroll</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Aurora"><img src="docs/screens/Aurora.jpg" alt="Aurora"></a><br><img src="Aurora/icon.svg" width="16" height="16"> <b>Aurora</b><br><sub>polar night</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Notebook"><img src="docs/screens/Notebook.jpg" alt="Notebook"></a><br><img src="Notebook/icon.svg" width="16" height="16"> <b>Notebook</b><br><sub>school notebook</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=GameBoy"><img src="docs/screens/GameBoy.jpg" alt="Game Boy"></a><br><img src="GameBoy/icon.svg" width="16" height="16"> <b>Game Boy</b><br><sub>8-bit handheld</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=WildWest"><img src="docs/screens/WildWest.jpg" alt="Wild West"></a><br><img src="WildWest/icon.svg" width="16" height="16"> <b>Wild West</b><br><sub>🤠 western</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Blueprint"><img src="docs/screens/Blueprint.jpg" alt="Blueprint"></a><br><img src="Blueprint/icon.svg" width="16" height="16"> <b>Blueprint</b><br><sub>engineering drawing</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Messenger"><img src="docs/screens/Messenger.jpg" alt="Messenger"></a><br><img src="Messenger/icon.svg" width="16" height="16"> <b>Messenger</b><br><sub>Telegram-like</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Lofi"><img src="docs/screens/Lofi.jpg" alt="Lo-fi"></a><br><img src="Lofi/icon.svg" width="16" height="16"> <b>Lo-fi</b><br><sub>☕ cozy stream</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Valentine"><img src="docs/screens/Valentine.jpg" alt="Valentine"></a><br><img src="Valentine/icon.svg" width="16" height="16"> <b>Valentine</b><br><sub>💌 romance</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Autumn"><img src="docs/screens/Autumn.jpg" alt="Autumn"></a><br><img src="Autumn/icon.svg" width="16" height="16"> <b>Autumn</b><br><sub>🍁 falling leaves</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Summer"><img src="docs/screens/Summer.jpg" alt="Summer"></a><br><img src="Summer/icon.svg" width="16" height="16"> <b>Summer</b><br><sub>🏖 beach</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Egypt"><img src="docs/screens/Egypt.jpg" alt="Ancient Egypt"></a><br><img src="Egypt/icon.svg" width="16" height="16"> <b>Ancient Egypt</b><br><sub>𓂀 pyramids</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Manga"><img src="docs/screens/Manga.jpg" alt="Manga"></a><br><img src="Manga/icon.svg" width="16" height="16"> <b>Manga</b><br><sub>✍️ b&w panels</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Stadium"><img src="docs/screens/Stadium.jpg" alt="Stadium"></a><br><img src="Stadium/icon.svg" width="16" height="16"> <b>Stadium</b><br><sub>⚽ match day</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Casino"><img src="docs/screens/Casino.jpg" alt="Casino"></a><br><img src="Casino/icon.svg" width="16" height="16"> <b>Casino</b><br><sub>🎰 Vegas</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Racing"><img src="docs/screens/Racing.jpg" alt="Racing"></a><br><img src="Racing/icon.svg" width="16" height="16"> <b>Racing</b><br><sub>🏁 Formula</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Tactical"><img src="docs/screens/Tactical.jpg" alt="Tactical HUD"></a><br><img src="Tactical/icon.svg" width="16" height="16"> <b>Tactical HUD</b><br><sub>🎯 special ops</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Newspaper"><img src="docs/screens/Newspaper.jpg" alt="Newspaper"></a><br><img src="Newspaper/icon.svg" width="16" height="16"> <b>Newspaper</b><br><sub>📰 latest edition</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Noir"><img src="docs/screens/Noir.jpg" alt="Noir"></a><br><img src="Noir/icon.svg" width="16" height="16"> <b>Noir</b><br><sub>🕵️ 40s detective</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Metro"><img src="docs/screens/Metro.jpg" alt="Metro"></a><br><img src="Metro/icon.svg" width="16" height="16"> <b>Metro</b><br><sub>🚇 subway map</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Dos"><img src="docs/screens/Dos.jpg" alt="DOS"></a><br><img src="Dos/icon.svg" width="16" height="16"> <b>DOS</b><br><sub>classic</sub></td>
+</tr>
+</table>
+
+<details>
+<summary><b>📋 All themes and features — as a table</b></summary>
 
 | | Theme | Vibe | Features |
 |---|---|---|---|
-| <img src="Matrix/icon.svg" width="56"> | **Matrix** | green terminal | typewriter effect (typed.js), animated digital rain, glowing text, console cursor |
-| <img src="Arcade/icon.svg" width="56"> | **Arcade** | 80s arcade | Press Start 2P, 1UP / HI-SCORE bar, blinking `INSERT COIN`, chunky pixel frames |
-| <img src="Windows95/icon.svg" width="56"> | **Windows 95** | retro PC | real beveled window, custom title bar, tray clock, instant animations |
-| <img src="Neon/icon.svg" width="56"> | **Neon** | night city | card styles: *glass / neon border / minimal*, gradient names, glow slider |
-| <img src="Vaporwave/icon.svg" width="56"> | **Vaporwave** | ａｅｓｔｈｅｔｉｃｓ | perspective neon grid, retro sun, pink-cyan gradients |
-| <img src="Comic/icon.svg" width="56"> | **Comic** | POW! | speech bubbles with tails, adjustable color/outline, halftone dots, wavy strikethrough |
-| <img src="Minecraft/icon.svg" width="56"> | **Minecraft** | vanilla chat | Monocraft font with Cyrillic, translucent rows, pixel text shadow |
-| <img src="CRT/icon.svg" width="56"> | **CRT TV** | teletext | scanlines, phosphor flicker, screen curve, "CH 01" OSD with clock, static noise on donations |
-| <img src="SplitFlap/icon.svg" width="56"> | **Split-flap** | airport board | flap-style rows (flipInX), board header with clock, tile seams |
-| <img src="Space/icon.svg" width="56"> | **Space Mission** | NASA telemetry | canvas star field with meteors, nebula, HUD frame with "T+" mission timer |
-| <img src="Cyberpunk/icon.svg" width="56"> | **Cyberpunk** | Night City | RGB glitch title, cut-corner cards, scanline sweep, skewed rows |
-| <img src="Halloween/icon.svg" width="56"> | **Halloween** | 🎃 spooky season | canvas bats on the background, mystic fog, Neucha font, pumpkin live events |
-| <img src="NewYear/icon.svg" width="56"> | **New Year** | 🎄 festive | blinking garland, snow on by default, canvas fireworks, "Happy New Year!" header, Yeseva One font |
-| <img src="Neubrutalism/icon.svg" width="56"> | **Neubrutalism** | bold trend | yellow cards with black borders and hard shadows, pink accents, adjustable shadow size |
-| <img src="Sakura/icon.svg" width="56"> | **Sakura** | 🌸 Japanese spring | canvas sakura petals, decorative branch, rounded Comfortaa font, soft pink cards |
-| <img src="Steampunk/icon.svg" width="56"> | **Steampunk** | Victorian machinery | brass cards with rivets, spinning gears (adjustable speed), Old Standard TT font |
-| <img src="Ocean/icon.svg" width="56"> | **Ocean** | 🐠 underwater | glass cards, rising bubbles, light rays from above, Nunito font, "Bubbles" sound scheme |
-| <img src="Fantasy/icon.svg" width="56"> | **Fantasy** | wizard's scroll | parchment with wooden rods, wax seal on donations, magic sparks, Kurale font |
-| <img src="Aurora/icon.svg" width="56"> | **Aurora** | polar night | animated aurora ribbons (adjustable brightness), star field, shimmering card stripe, Exo 2 |
-| <img src="Notebook/icon.svg" width="56"> | **Notebook** | school notebook | squared / ruled sheets, red margin, tape, highlighter for donations, handwritten Caveat |
-| <img src="GameBoy/icon.svg" width="56"> | **Game Boy** | 8-bit handheld | 5 palettes (DMG, Pocket, Light, Virtual, custom), RPG dialog boxes with blinking ▼, LCD grid, Pixelify Sans |
-| <img src="WildWest/icon.svg" width="56"> | **Wild West** | 🤠 western | wooden planks with nails, "WANTED" poster for Live events, tumbleweed, prairie dust |
-| <img src="Blueprint/icon.svg" width="56"> | **Blueprint** | engineering drawing | graph-paper grid, crop marks, title block with clock and custom caption, JetBrains Mono |
-| <img src="Messenger/icon.svg" width="56"> | **Messenger** | Telegram-like | bubbles with tails, dialog on alternating sides, time and ✓✓ ticks, service-style event pills, Inter |
-| <img src="Lofi/icon.svg" width="56"> | **Lo-fi** | ☕ cozy stream | rain outside, spinning vinyl with caption, film grain, Montserrat Alternates |
-| <img src="Valentine/icon.svg" width="56"> | **Valentine** | 💌 romance | envelope cards with a flap, floating hearts (adjustable amount), beating heart by the name, Marck Script + Comfortaa |
-| <img src="Autumn/icon.svg" width="56"> | **Autumn** | 🍁 falling leaves | falling maple leaves, warm bottom glow, leaf in the card corner, Lobster + PT Sans |
-| <img src="Summer/icon.svg" width="56"> | **Summer** | 🏖 beach | sun with rays (optionally in sunglasses), sea waves at the bottom, bright cards, Unbounded |
-| <img src="Egypt/icon.svg" width="56"> | **Ancient Egypt** | 𓂀 pyramids | papyrus cards with a frieze ornament, winged sun disk, sand haze, Forum |
-| <img src="Manga/icon.svg" width="56"> | **Manga** | ✍️ b&w panels | tilted panels with screentone, name captions, SFX burst on donation (custom text), Pangolin |
-| <img src="Stadium/icon.svg" width="56"> | **Stadium** | ⚽ match day | live scoreboard: CHAT (messages) vs DONATIONS + match clock, pitch, "GOAL!" on donation, Oswald |
-| <img src="Casino/icon.svg" width="56"> | **Casino** | 🎰 Vegas | green felt with gold frame, card suit per viewer, poker-chip avatars, "JACKPOT!" on donation, Playfair Display |
-| <img src="Racing/icon.svg" width="56"> | **Racing** | 🏁 Formula | slanted cards with kerb stripe, P1/P2… positions, purple "fastest lap" donations, speed lines, Tektur |
-| <img src="Tactical/icon.svg" width="56"> | **Tactical HUD** | 🎯 special ops | sweeping radar with callsign, corner brackets, scanlines, hazard-striped events, Jura |
-| <img src="Newspaper/icon.svg" width="56"> | **Newspaper** | 📰 latest edition | masthead with name and date, drop cap, b&w newsprint photos, "BREAKING" label on donations, PT Serif + Playfair |
-| <img src="Noir/icon.svg" width="56"> | **Noir** | 🕵️ 40s detective | venetian blind shadows, slanted rain, cigarette smoke, film grain, the only color is a donation, Cousine |
-| <img src="Metro/icon.svg" width="56"> | **Metro** | 🚇 subway map | every viewer gets their own colored, numbered "line", station board with clock, Golos Text |
-| <img src="Dos/icon.svg" width="56"> | **DOS** | classic | the original theme — format reference (FixedSys Excelsior, typed.js) |
+| <img src="Matrix/icon.svg" width="40"> | **Matrix** | green terminal | typewriter effect (typed.js), animated digital rain, glowing text, console cursor |
+| <img src="Arcade/icon.svg" width="40"> | **Arcade** | 80s arcade | Press Start 2P, 1UP / HI-SCORE bar, blinking `INSERT COIN`, chunky pixel frames |
+| <img src="Windows95/icon.svg" width="40"> | **Windows 95** | retro PC | real beveled window, custom title bar, tray clock, instant animations |
+| <img src="Neon/icon.svg" width="40"> | **Neon** | night city | card styles: *glass / neon border / minimal*, gradient names, glow slider |
+| <img src="Vaporwave/icon.svg" width="40"> | **Vaporwave** | ａｅｓｔｈｅｔｉｃｓ | perspective neon grid, retro sun, pink-cyan gradients |
+| <img src="Comic/icon.svg" width="40"> | **Comic** | POW! | speech bubbles with tails, adjustable color/outline, halftone dots, wavy strikethrough |
+| <img src="Minecraft/icon.svg" width="40"> | **Minecraft** | vanilla chat | Monocraft font with Cyrillic, translucent rows, pixel text shadow |
+| <img src="CRT/icon.svg" width="40"> | **CRT TV** | teletext | scanlines, phosphor flicker, screen curve, "CH 01" OSD with clock, static noise on donations |
+| <img src="SplitFlap/icon.svg" width="40"> | **Split-flap** | airport board | flap-style rows (flipInX), board header with clock, tile seams |
+| <img src="Space/icon.svg" width="40"> | **Space Mission** | NASA telemetry | canvas star field with meteors, nebula, HUD frame with "T+" mission timer |
+| <img src="Cyberpunk/icon.svg" width="40"> | **Cyberpunk** | Night City | RGB glitch title, cut-corner cards, scanline sweep, skewed rows |
+| <img src="Halloween/icon.svg" width="40"> | **Halloween** | 🎃 spooky season | canvas bats on the background, mystic fog, Neucha font, pumpkin live events |
+| <img src="NewYear/icon.svg" width="40"> | **New Year** | 🎄 festive | blinking garland, snow on by default, canvas fireworks, "Happy New Year!" header, Yeseva One font |
+| <img src="Neubrutalism/icon.svg" width="40"> | **Neubrutalism** | bold trend | yellow cards with black borders and hard shadows, pink accents, adjustable shadow size |
+| <img src="Sakura/icon.svg" width="40"> | **Sakura** | 🌸 Japanese spring | canvas sakura petals, decorative branch, rounded Comfortaa font, soft pink cards |
+| <img src="Steampunk/icon.svg" width="40"> | **Steampunk** | Victorian machinery | brass cards with rivets, spinning gears (adjustable speed), Old Standard TT font |
+| <img src="Ocean/icon.svg" width="40"> | **Ocean** | 🐠 underwater | glass cards, rising bubbles, light rays from above, Nunito font, "Bubbles" sound scheme |
+| <img src="Fantasy/icon.svg" width="40"> | **Fantasy** | wizard's scroll | parchment with wooden rods, wax seal on donations, magic sparks, Kurale font |
+| <img src="Aurora/icon.svg" width="40"> | **Aurora** | polar night | animated aurora ribbons (adjustable brightness), star field, shimmering card stripe, Exo 2 |
+| <img src="Notebook/icon.svg" width="40"> | **Notebook** | school notebook | squared / ruled sheets, red margin, tape, highlighter for donations, handwritten Caveat |
+| <img src="GameBoy/icon.svg" width="40"> | **Game Boy** | 8-bit handheld | 5 palettes (DMG, Pocket, Light, Virtual, custom), RPG dialog boxes with blinking ▼, LCD grid, Pixelify Sans |
+| <img src="WildWest/icon.svg" width="40"> | **Wild West** | 🤠 western | wooden planks with nails, "WANTED" poster for Live events, tumbleweed, prairie dust |
+| <img src="Blueprint/icon.svg" width="40"> | **Blueprint** | engineering drawing | graph-paper grid, crop marks, title block with clock and custom caption, JetBrains Mono |
+| <img src="Messenger/icon.svg" width="40"> | **Messenger** | Telegram-like | bubbles with tails, dialog on alternating sides, time and ✓✓ ticks, service-style event pills, Inter |
+| <img src="Lofi/icon.svg" width="40"> | **Lo-fi** | ☕ cozy stream | rain outside, spinning vinyl with caption, film grain, Montserrat Alternates |
+| <img src="Valentine/icon.svg" width="40"> | **Valentine** | 💌 romance | envelope cards with a flap, floating hearts (adjustable amount), beating heart by the name, Marck Script + Comfortaa |
+| <img src="Autumn/icon.svg" width="40"> | **Autumn** | 🍁 falling leaves | falling maple leaves, warm bottom glow, leaf in the card corner, Lobster + PT Sans |
+| <img src="Summer/icon.svg" width="40"> | **Summer** | 🏖 beach | sun with rays (optionally in sunglasses), sea waves at the bottom, bright cards, Unbounded |
+| <img src="Egypt/icon.svg" width="40"> | **Ancient Egypt** | 𓂀 pyramids | papyrus cards with a frieze ornament, winged sun disk, sand haze, Forum |
+| <img src="Manga/icon.svg" width="40"> | **Manga** | ✍️ b&w panels | tilted panels with screentone, name captions, SFX burst on donation (custom text), Pangolin |
+| <img src="Stadium/icon.svg" width="40"> | **Stadium** | ⚽ match day | live scoreboard: CHAT (messages) vs DONATIONS + match clock, pitch, "GOAL!" on donation, Oswald |
+| <img src="Casino/icon.svg" width="40"> | **Casino** | 🎰 Vegas | green felt with gold frame, card suit per viewer, poker-chip avatars, "JACKPOT!" on donation, Playfair Display |
+| <img src="Racing/icon.svg" width="40"> | **Racing** | 🏁 Formula | slanted cards with kerb stripe, P1/P2… positions, purple "fastest lap" donations, speed lines, Tektur |
+| <img src="Tactical/icon.svg" width="40"> | **Tactical HUD** | 🎯 special ops | sweeping radar with callsign, corner brackets, scanlines, hazard-striped events, Jura |
+| <img src="Newspaper/icon.svg" width="40"> | **Newspaper** | 📰 latest edition | masthead with name and date, drop cap, b&w newsprint photos, "BREAKING" label on donations, PT Serif + Playfair |
+| <img src="Noir/icon.svg" width="40"> | **Noir** | 🕵️ 40s detective | venetian blind shadows, slanted rain, cigarette smoke, film grain, the only color is a donation, Cousine |
+| <img src="Metro/icon.svg" width="40"> | **Metro** | 🚇 subway map | every viewer gets their own colored, numbered "line", station board with clock, Golos Text |
+| <img src="Dos/icon.svg" width="40"> | **DOS** | classic | the original theme — format reference (FixedSys Excelsior, typed.js) |
 
-> Every theme ships **30+ settings** right in Minichat: corner rounding, text shadows
-> (5 styles + color), translucent card backdrop, accent color, message timestamps,
-> avatar size/shape, animation duration, letter spacing, message limits, entry/exit
-> effects and more.
-
-## ⚔ Chat RPG — a game for your chat
-
-A text RPG right in the stream chat via the MiniChat API: heroes, quests, duels, raid bosses,
-donation damage and voting events — the bot replies to viewers in chat.
-It lives in a separate repository: **[https://github.com/cherdakmd/CHRDK_minichat_RPG](https://github.com/cherdakmd/CHRDK_minichat_RPG)**
-
-## ✨ ThemeFX effects (v1.2)
-
-A shared effects engine built into every theme:
-
-- 💥 **Donation glitch** — RGB-split shake on highlighted rows
-- 🎉 **Confetti** — canvas particle burst on every donation
-- 🔊 **Sound** — donations and events synthesized with WebAudio (no audio files)
-- 🌈 **Name hash color** — deterministic per-nickname color, like Twitch
-- ❄️ **Snowfall** — canvas background for any theme
-- 🦇 **Bats** and 🎆 **fireworks** — seasonal canvas effects
-- 🌸 **Sakura petals** — slowly drifting in any theme
-- 🫨 **Screen shake** on donations (toggle)
-- 🎵 **5 sound schemes** — Classic, Retro (8-bit), Bubbles, Crystal, Spooky
-- Plus theme-specific: stars & meteors in Space, static noise in CRT, glitch title in Cyberpunk
-
-## ⬇️ Download
-
-Grab ready-made ZIP archives from [**Releases**](https://github.com/cherdakmd/minichat_THEMES/releases/latest) —
-a single theme (`Minichat-Theme-Neon.zip`) or everything at once (`Minichat-THEMES-all.zip`).
-Releases are built automatically by GitHub Actions.
+</details>
 
 ## 🚀 Install
 
-1. Download a theme ZIP and unpack it.
-2. Copy the theme folder into the **`Themes`** directory of Minichat.
-3. Restart Minichat → pick the theme in the overlay settings → add a Browser Source in OBS/Streamlabs.
+1. **Download** from [Releases](https://github.com/cherdakmd/minichat_THEMES/releases/latest): everything at once — `Minichat-THEMES-all.zip`, or a single theme like `Minichat-Theme-Neon.zip`.
+2. **Unpack** and copy the theme folder into the **`Themes`** directory of Minichat.
+3. **Restart** Minichat → pick the theme in the overlay settings → add a Browser Source in OBS / Streamlabs.
 
-## 🖥 Live preview & theme builder
+Nothing else to install: fonts, effects and sounds live inside the theme and work offline.
 
-**Online, nothing to install: [https://cherdakmd.github.io/minichat_THEMES/](https://cherdakmd.github.io/minichat_THEMES/)** — the same gallery and editor right in your browser.
+## ⚙️ What themes can do
 
-The repo includes a gallery with a fake chat feed **and a live theme editor**:
+**30+ settings in every theme**, right in Minichat: corner rounding, text shadows (5 styles + color),
+translucent backdrop, accent color, timestamps, avatar size and shape, animation speed,
+letter spacing, message limit and lifetime, entry and exit effects.
+
+**ThemeFX effects** — a shared engine built into every theme:
+
+| | | |
+|---|---|---|
+| 💥 **Donation glitch** — RGB-split row | 🎉 **Confetti** on every donation | 🫨 **Screen shake** on donations |
+| 🔊 **Sound** for donations and events — WebAudio, no files | 🎵 **5 sound schemes** — Classic, Retro, Bubbles, Crystal, Spooky | 🌈 **Name color** by nickname hash, like Twitch |
+| ❄️ **Snowfall** in any theme | 🌸 **Sakura petals** in any theme | 🦇 **Bats** and 🎆 **fireworks** |
+
+Plus signature effects: stars and meteors in Space, static in CRT, a CHAT vs DONATIONS scoreboard in Stadium, a radar in Tactical HUD…
+
+## 🖥 Online preview & 🎛 theme editor
+
+**[https://cherdakmd.github.io/minichat_THEMES/](https://cherdakmd.github.io/minichat_THEMES/)** — every theme in your browser, nothing to install: fake chat feed, donations, Live events,
+pause and speed controls, background switch (dark / "game" / transparent) to check readability.
+
+The **"🎛 Editor"** button opens a panel with every theme setting:
+
+- tweak sliders, colors, shadows, snow — changes apply **instantly**;
+- **🎲 Random** — randomize the style in one click;
+- **⬇️ manifest.json** — download your tuned config and drop it into the theme folder;
+- **📥 Import** — load an existing manifest.json (button or drag & drop) and keep editing;
+- **🔗 Preset link** — settings are encoded in the URL, easy to share.
+
+<details>
+<summary>Run the preview locally</summary>
 
 ```bash
 git clone https://github.com/cherdakmd/minichat_THEMES.git
@@ -118,15 +194,22 @@ python3 preview/serve.py
 # → http://localhost:8123/preview/index.html
 ```
 
-- Tweak any setting (sliders, colors, toggles) and see changes **instantly**;
-- **🎲 Random** — randomize the style in one click;
-- **⬇️ manifest.json** — download your tuned config and drop it into the theme folder;
-- **📥 Import** — load an existing manifest.json (button or drag & drop) and keep editing in the browser;
-- **🔗 Preset link** — settings are encoded in the URL, easy to share.
+`preview/stubs/` are **preview-only** mocks. Minichat ships its own `Additions/*` files.
 
-> `preview/stubs/` are **preview-only** mocks. Minichat ships its own `Additions/*` files.
+</details>
 
-## 🧩 Theme format
+## ⚔ Chat RPG — a game for your chat
+
+<table><tr><td>
+
+**A text RPG right in the stream chat** via the MiniChat API: heroes and classes, quests, duels with stakes,
+raid bosses, donation damage and story events with voting. The bot replies to viewers on every platform.
+
+👉 **[https://github.com/cherdakmd/CHRDK_minichat_RPG](https://github.com/cherdakmd/CHRDK_minichat_RPG)**
+
+</td></tr></table>
+
+## 🛠 Make your own
 
 ```
 ThemeName/
@@ -140,7 +223,8 @@ ThemeName/
 └── fonts/               # fonts + fonts.css (@font-face)
 ```
 
-Full spec — **[docs/THEME_FORMAT.md](docs/THEME_FORMAT.md)** (in Russian).
+Full spec — **[docs/THEME_FORMAT.md](docs/THEME_FORMAT.md)** (in Russian). Gallery screenshot: `node .github/scripts/screenshots.js ThemeName`.
+All fonts are free (SIL OFL and similar) — see the list in the [Russian README](README.md).
 
 ## 💜 Author & support
 
@@ -151,14 +235,15 @@ Full spec — **[docs/THEME_FORMAT.md](docs/THEME_FORMAT.md)** (in Russian).
 
 ## 🤝 Contributing
 
-Found a bug or want to add a theme? Open an issue or PR. Run `python3 preview/serve.py`
-before submitting and keep the manifest structure intact. CI validates every theme
-and builds release archives automatically.
+Found a bug or want to add a theme? Open an [issue](https://github.com/cherdakmd/minichat_THEMES/issues) or PR.
+Check the theme locally (`python3 preview/serve.py`) and keep the manifest structure intact — CI validates every theme and builds releases automatically.
 
 ---
 
 <div align="center">
 
 **MIT** © cherdakmd · made with ☕ and 💜
+
+⭐ Star the repo if the themes helped
 
 </div>
