@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/cover.svg" alt="Minichat THEMES — 38 тем-оверлеев для чата стрима" width="100%">
+<img src="docs/cover.svg" alt="Minichat THEMES — 39 тем-оверлеев для чата стрима" width="100%">
 
-### Темы-оверлеи для чата [Minichat](https://minichat.pro) — 38 стилей для OBS
+### Темы-оверлеи для чата [Minichat](https://minichat.pro) — 39 стилей для OBS
 
 От терминала «Матрицы» и Game Boy до табло аэропорта и газеты.<br>
 Каждая тема — готовая папка: **скопировал → выбрал в Minichat → стримишь.**
@@ -16,7 +16,7 @@
 </h3>
 
 [![релиз](https://img.shields.io/github/v/release/cherdakmd/minichat_THEMES?style=for-the-badge&label=релиз&color=4F8CFF)](https://github.com/cherdakmd/minichat_THEMES/releases/latest)
-![темы](https://img.shields.io/badge/темы-38-B967FF?style=for-the-badge)
+![темы](https://img.shields.io/badge/темы-39-B967FF?style=for-the-badge)
 ![кириллица](https://img.shields.io/badge/кириллица-да-43AA8B?style=for-the-badge)
 [![CI](https://img.shields.io/github/actions/workflow/status/cherdakmd/minichat_THEMES/ci.yml?style=for-the-badge&label=CI)](https://github.com/cherdakmd/minichat_THEMES/actions/workflows/ci.yml)
 ![лицензия](https://img.shields.io/badge/лицензия-MIT-F5A623?style=for-the-badge)
@@ -97,6 +97,7 @@
 </tr>
 <tr>
 <td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Metro"><img src="docs/screens/Metro.jpg" alt="Метро"></a><br><img src="Metro/icon.svg" width="16" height="16"> <b>Метро</b><br><sub>🚇 схема линий</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Winter"><img src="docs/screens/Winter.jpg" alt="Зима"></a><br><img src="Winter/icon.svg" width="16" height="16"> <b>Зима</b><br><sub>❄️ морозный вечер</sub></td>
 <td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Dos"><img src="docs/screens/Dos.jpg" alt="DOS"></a><br><img src="Dos/icon.svg" width="16" height="16"> <b>DOS</b><br><sub>классика</sub></td>
 </tr>
 </table>
@@ -143,6 +144,7 @@
 | <img src="Newspaper/icon.svg" width="40"> | **Газета** | 📰 свежий выпуск | шапка с названием и датой, буквица, газетные ч/б фото, плашка «МОЛНИЯ» на донатах, PT Serif + Playfair |
 | <img src="Noir/icon.svg" width="40"> | **Нуар** | 🕵️ детектив 40-х | тени жалюзи, косой дождь, сигаретный дым, плёночное зерно, единственный цвет — донат, Cousine |
 | <img src="Metro/icon.svg" width="40"> | **Метро** | 🚇 схема линий | у каждого зрителя своя «линия» с цветом и номером, табло станции с часами, Golos Text |
+| <img src="Winter/icon.svg" width="40"> | **Зима** | ❄️ морозный вечер | снегопад с настраиваемым ветром (сила и направление), карточки «ледяное стекло» со снежными шапками и сосульками, луна, морозные узоры по углам, сугробы, морозная вспышка на донат, Philosopher + Manrope |
 | <img src="Dos/icon.svg" width="40"> | **DOS** | классика | оригинальная тема — эталон формата (FixedSys Excelsior, typed.js) |
 
 </details>
@@ -265,6 +267,7 @@ python3 preview/serve.py
 | PT Serif | Газета | SIL OFL (@fontsource) |
 | Cousine | Нуар | SIL OFL (@fontsource) |
 | Golos Text | Метро | SIL OFL (@fontsource) |
+| Philosopher + Manrope | Зима | SIL OFL (@fontsource) |
 | Monocraft | Minecraft | SIL OFL ([Monocraft](https://github.com/IdreesInc/Monocraft)) |
 
 Шрифты подключены через `@font-face` c `unicode-range` — кириллица поддерживается
