@@ -1,10 +1,12 @@
 /* ============================================================
-   ThemeFX v1.4 — общая библиотека эффектов тем Minichat
+   ThemeFX v1.5 — общая библиотека эффектов тем Minichat
    Конфетти, глитч, ЗВУКОВЫЕ СХЕМЫ (WebAudio, без файлов),
    погода на фоне: снег / звёзды / метеоры / летучие мыши /
    фейерверки, авто-цвет ника по хешу имени,
    РЕЖИМЫ РАСКЛАДКИ (Layout): обычная / вертикальная (Shorts,
-   TikTok) / лента в одну строку / компактная.
+   TikTok) / лента в одну строку / компактная,
+   ОГРАНИЧЕНИЕ FPS и ЛЁГКИЙ РЕЖИМ для слабых ПК,
+   ПОДСКАЗКИ В ТИШИНЕ («чат пуст — напишите!»).
    Подключается в index.html перед template.js:
      <link href="effects.css" rel="stylesheet">
      <script src="effects.js"></script>
@@ -189,6 +191,59 @@
 		if (fn) fn(ctx, volume);
 	}
 
+	/* ---------- Частота кадров и лёгкий режим ----------
+	   MaxFPS — потолок кадров для canvas-эффектов (погода, конфетти).
+	   Физика считается от реального времени (k = сколько «кадров по 60 fps»
+	   прошло), поэтому при 30 или 15 fps частицы летят с той же скоростью.
+	   LightMode — бесконечные CSS-анимации темы на паузе, тяжёлые фильтры
+	   и размытие выключены, погода не чаще 20 fps и вдвое реже, конфетти
+	   меньше, без тряски экрана. */
+
+	function clampNum(v, def, min, max) {
+		v = Number(v);
+		if (v !== v) v = def;
+		return Math.max(min, Math.min(max, v));
+	}
+
+	function liteOn() {
+		return !!(fx.vm && fx.vm.LightMode === true);
+	}
+
+	function targetFps() {
+		var v = fx.vm ? Number(fx.vm.MaxFPS) : NaN;
+		if (v !== v) v = 30;            // старый манифест без настройки
+		if (v <= 0) v = 0;              // 0 — без ограничения
+		if (liteOn()) v = v ? Math.min(v, 20) : 20;
+		return v;
+	}
+
+	function now() {
+		return (window.performance && performance.now) ? performance.now() : Date.now();
+	}
+
+	/* Возвращает 0, если кадр надо пропустить, иначе k — прошедшее время
+	   в «кадрах по 60 fps» (1 при 60 fps, 2 при 30 fps и т.д.) */
+	function gateFrame(g, t) {
+		if (typeof t !== 'number') t = now();
+		if (!g.last) {
+			g.last = g.then = t;
+			return 1;
+		}
+		var fps = targetFps();
+		var interval = fps > 0 ? 1000 / fps : 0;
+		var elapsed = t - g.then;
+		if (interval && elapsed < interval - 1) return 0;
+		g.then = interval ? t - (Math.max(0, elapsed - interval) % interval) : t;
+		var dt = t - g.last;
+		g.last = t;
+		return Math.min(Math.max(dt, 1), 100) / (1000 / 60);
+	}
+
+	/* В лёгком режиме частиц вдвое меньше */
+	function amount(n) {
+		return liteOn() ? Math.round(n * 0.5) : n;
+	}
+
 	/* ---------- Конфетти (canvas-частицы) ---------- */
 
 	var CONFETTI_COLORS = ['#FF3EF0', '#00F0FF', '#FFD700', '#7CFF4F', '#FF6B35', '#B967FF', '#FFFFFF'];
@@ -200,27 +255,33 @@
 		var ctx = null;
 		try { ctx = c.getContext && c.getContext('2d'); } catch (e) { ctx = null; }
 		if (!ctx) return null;
-		fx.confetti = { canvas: c, ctx: ctx, parts: [], raf: 0, running: false };
+		fx.confetti = { canvas: c, ctx: ctx, parts: [], raf: 0, running: false, gate: {} };
 		fitCanvas(c);
 		return fx.confetti;
 	}
 
-	function confettiLoop() {
+	function confettiLoop(t) {
 		var e = fx.confetti;
 		if (!e) return;
+		var k = gateFrame(e.gate, t);
+		if (!k) {
+			e.raf = requestAnimationFrame(confettiLoop);
+			return;
+		}
 		var ctx = e.ctx;
 		ctx.clearRect(0, 0, e.canvas.width, e.canvas.height);
 		var alive = false;
+		var drag = Math.pow(0.995, k);
 		for (var i = 0; i < e.parts.length; i++) {
 			var p = e.parts[i];
 			if (p.life <= 0) continue;
 			alive = true;
-			p.life -= 1;
-			p.vy += 0.18;          // гравитация
-			p.vx *= 0.995;
-			p.x += p.vx;
-			p.y += p.vy;
-			p.rot += p.vr;
+			p.life -= k;
+			p.vy += 0.18 * k;      // гравитация
+			p.vx *= drag;
+			p.x += p.vx * k;
+			p.y += p.vy * k;
+			p.rot += p.vr * k;
 			ctx.save();
 			ctx.globalAlpha = Math.max(0, Math.min(1, p.life / 30));
 			ctx.translate(p.x, p.y);
@@ -249,8 +310,10 @@
 		if (!e) return;
 		if (!e.running) {
 			e.running = true;
+			e.gate = {};
 			confettiLoop();
 		}
+		count = liteOn() ? Math.round(count * 0.4) : count;
 		var w = e.canvas.width;
 		var colors = CONFETTI_COLORS.slice();
 		if (fx.vm && fx.vm.AccentColor)
@@ -274,7 +337,7 @@
 	}
 
 	function shakeScreen() {
-		if (!fx.vm || fx.vm.ShakeOnDonation !== true) return;
+		if (!fx.vm || fx.vm.ShakeOnDonation !== true || liteOn()) return;
 		var target = document.body || document.documentElement;
 		target.classList.remove('fx-shaking');
 		void target.offsetWidth; // перезапуск анимации
@@ -302,7 +365,7 @@
 		var ctx = null;
 		try { ctx = c.getContext && c.getContext('2d'); } catch (e) { ctx = null; }
 		if (!ctx) return null;
-		fx.weather = { canvas: c, ctx: ctx, parts: [], meteors: [], rockets: [], sparks: [], frame: 0 };
+		fx.weather = { canvas: c, ctx: ctx, parts: [], meteors: [], rockets: [], sparks: [], frame: 0, gate: {}, syncAt: 0, dirty: false };
 		fitCanvas(c);
 		window.addEventListener('resize', function () { fitCanvas(c); });
 		return fx.weather;
@@ -318,7 +381,7 @@
 		// Звёзды
 		var wantStars = vm.EnableStars !== false && vm.EnableStars !== undefined;
 		if (wantStars) {
-			var nStars = Math.round((Number(vm.StarAmount) || 5) * 24);
+			var nStars = amount(Math.round((Number(vm.StarAmount) || 5) * 24));
 			for (var i = 0; i < nStars; i++) {
 				parts.push({
 					kind: 'star',
@@ -334,7 +397,7 @@
 		// Снег
 		var wantSnow = vm.EnableSnow === true;
 		if (wantSnow) {
-			var nSnow = Math.round((Number(vm.SnowAmount) || 5) * 12);
+			var nSnow = amount(Math.round((Number(vm.SnowAmount) || 5) * 12));
 			for (var j = 0; j < nSnow; j++) {
 				parts.push({
 					kind: 'snow',
@@ -351,7 +414,7 @@
 		// Лепестки сакуры
 		var wantPetals = vm.EnablePetals === true;
 		if (wantPetals) {
-			var nPetals = Math.round((Number(vm.PetalAmount) || 6) * 7);
+			var nPetals = amount(Math.round((Number(vm.PetalAmount) || 6) * 7));
 			var petalColors = ['#FFC4D6', '#FFB7C5', '#FFD3E0', '#F9A8C2'];
 			for (var pp = 0; pp < nPetals; pp++) {
 				parts.push({
@@ -372,7 +435,7 @@
 		// Летучие мыши
 		var wantBats = vm.EnableBats === true;
 		if (wantBats) {
-			var nBats = Math.round((Number(vm.BatAmount) || 4) * 2);
+			var nBats = amount(Math.round((Number(vm.BatAmount) || 4) * 2));
 			for (var b = 0; b < nBats; b++) {
 				parts.push({
 					kind: 'bat',
@@ -415,12 +478,19 @@
 		ctx.restore();
 	}
 
-	function weatherLoop() {
+	/* Погода выключена — проверяем настройки пару раз в секунду, без rAF */
+	function weatherIdle() {
+		var e = fx.weather;
+		if (e) e.gate = {};
+		setTimeout(function () { requestAnimationFrame(weatherLoop); }, 400);
+	}
+
+	function weatherLoop(tNow) {
 		var e = fx.weather;
 		if (!e) return;
 		var ctx = e.ctx;
 		var vm = fx.vm;
-		e.frame++;
+		if (typeof tNow !== 'number') tNow = now();
 
 		var active = false;
 		if (vm) {
@@ -432,25 +502,40 @@
 			active = starsOn || snowOn || batsOn || petalsOn || fireworksOn;
 		}
 
-		ctx.clearRect(0, 0, e.canvas.width, e.canvas.height);
 		if (!active) {
-			requestAnimationFrame(weatherLoop);
+			if (e.dirty) {
+				ctx.clearRect(0, 0, e.canvas.width, e.canvas.height);
+				e.dirty = false;
+			}
+			weatherIdle();
 			return;
 		}
 
-		// Синхронизация количества при смене настроек (проверяем каждые ~30 кадров)
-		if (e.frame % 30 === 0) {
+		var isLite = liteOn();
+		var k = gateFrame(e.gate, tNow);
+		if (!k) {
+			requestAnimationFrame(weatherLoop);
+			return;
+		}
+		e.frame += k;
+		e.dirty = true;
+		ctx.clearRect(0, 0, e.canvas.width, e.canvas.height);
+
+		// Синхронизация количества при смене настроек (раз в полсекунды)
+		if (typeof tNow !== 'number') tNow = now();
+		if (tNow - e.syncAt > 500) {
+			e.syncAt = tNow;
 			var wantStars = vm.EnableStars !== false && vm.EnableStars !== undefined;
 			var wantSnow = vm.EnableSnow === true;
 			var wantBats = vm.EnableBats === true;
 			var wantPetals = vm.EnablePetals === true;
-			var nStars = wantStars ? Math.round((Number(vm.StarAmount) || 5) * 24) : 0;
-			var nSnow = wantSnow ? Math.round((Number(vm.SnowAmount) || 5) * 12) : 0;
-			var nBats = wantBats ? Math.round((Number(vm.BatAmount) || 4) * 2) : 0;
-			var nPetals = wantPetals ? Math.round((Number(vm.PetalAmount) || 6) * 7) : 0;
+			var nStars = wantStars ? amount(Math.round((Number(vm.StarAmount) || 5) * 24)) : 0;
+			var nSnow = wantSnow ? amount(Math.round((Number(vm.SnowAmount) || 5) * 12)) : 0;
+			var nBats = wantBats ? amount(Math.round((Number(vm.BatAmount) || 4) * 2)) : 0;
+			var nPetals = wantPetals ? amount(Math.round((Number(vm.PetalAmount) || 6) * 7)) : 0;
 			var have = { star: 0, snow: 0, bat: 0, petal: 0 };
-			for (var k = 0; k < e.parts.length; k++) {
-				have[e.parts[k].kind]++;
+			for (var q = 0; q < e.parts.length; q++) {
+				have[e.parts[q].kind]++;
 			}
 			if (have.star !== nStars || have.snow !== nSnow || have.bat !== nBats || have.petal !== nPetals) rebuildWeatherParts();
 		}
@@ -459,7 +544,7 @@
 		for (var i = 0; i < e.parts.length; i++) {
 			var p = e.parts[i];
 			if (p.kind === 'star') {
-				p.phase += p.twinkle;
+				p.phase += p.twinkle * k;
 				var a = p.base * (0.55 + 0.45 * Math.sin(p.phase));
 				ctx.globalAlpha = a;
 				ctx.fillStyle = '#FFFFFF';
@@ -467,8 +552,8 @@
 				ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
 				ctx.fill();
 			} else if (p.kind === 'snow') {
-				p.y += p.speed;
-				p.x += p.drift + Math.sin((t + p.phase * 60) / 40) * 0.4;
+				p.y += p.speed * k;
+				p.x += (p.drift + Math.sin((t + p.phase * 60) / 40) * 0.4) * k;
 				if (p.y > e.canvas.height + 5) {
 					p.y = -5;
 					p.x = rand(0, e.canvas.width);
@@ -481,9 +566,9 @@
 				ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
 				ctx.fill();
 			} else if (p.kind === 'petal') {
-				p.y += p.speed;
-				p.x += p.drift + Math.sin((t + p.phase * 50) / 36) * 0.55;
-				p.rot += p.vr;
+				p.y += p.speed * k;
+				p.x += (p.drift + Math.sin((t + p.phase * 50) / 36) * 0.55) * k;
+				p.rot += p.vr * k;
 				if (p.y > e.canvas.height + 12) {
 					p.y = -12;
 					p.x = rand(0, e.canvas.width);
@@ -505,8 +590,8 @@
 				ctx.fill();
 				ctx.restore();
 			} else if (p.kind === 'bat') {
-				p.phase += p.flap;
-				p.x += p.vx;
+				p.phase += p.flap * k;
+				p.x += p.vx * k;
 				if (p.x < -p.size * 2.2) {
 					p.x = e.canvas.width + p.size * 2;
 					p.y = rand(0, e.canvas.height * 0.55);
@@ -521,7 +606,7 @@
 
 		// Метеоры
 		var meteorsOn = vm.EnableMeteors === true;
-		if (meteorsOn && Math.random() < 0.006) {
+		if (meteorsOn && Math.random() < (isLite ? 0.003 : 0.006) * k) {
 			e.meteors.push({
 				x: rand(e.canvas.width * 0.2, e.canvas.width),
 				y: rand(-20, e.canvas.height * 0.3),
@@ -532,9 +617,9 @@
 		}
 		for (var m = e.meteors.length - 1; m >= 0; m--) {
 			var mt = e.meteors[m];
-			mt.x += mt.vx;
-			mt.y += mt.vy;
-			mt.life -= 1;
+			mt.x += mt.vx * k;
+			mt.y += mt.vy * k;
+			mt.life -= k;
 			if (mt.life <= 0 || mt.x < -80 || mt.y > e.canvas.height + 80) {
 				e.meteors.splice(m, 1);
 				continue;
@@ -553,7 +638,7 @@
 
 		// Фейерверки: ракеты + разрывы
 		var fireworksOn = vm.EnableFireworks === true;
-		if (fireworksOn && Math.random() < 0.004 + (Number(vm.FireworkRate) || 3) * 0.0022) {
+		if (fireworksOn && Math.random() < (0.004 + (Number(vm.FireworkRate) || 3) * 0.0022) * (isLite ? 0.5 : 1) * k) {
 			e.rockets.push({
 				x: rand(e.canvas.width * 0.12, e.canvas.width * 0.88),
 				y: e.canvas.height,
@@ -566,9 +651,9 @@
 		}
 		for (var r = e.rockets.length - 1; r >= 0; r--) {
 			var rk = e.rockets[r];
-			rk.x += rk.vx;
-			rk.y += rk.vy;
-			rk.vy += 0.06;
+			rk.x += rk.vx * k;
+			rk.y += rk.vy * k;
+			rk.vy += 0.06 * k;
 			var done = rk.y <= rk.targetY;
 			// след ракеты
 			ctx.globalAlpha = 0.85;
@@ -577,7 +662,7 @@
 			ctx.arc(rk.x, rk.y, 2.1, 0, Math.PI * 2);
 			ctx.fill();
 			if (done) {
-				var n = 26 + Math.floor(rand(0, 18));
+				var n = isLite ? 16 + Math.floor(rand(0, 8)) : 26 + Math.floor(rand(0, 18));
 				for (var s = 0; s < n; s++) {
 					var ang = (Math.PI * 2 * s) / n + rand(-0.08, 0.08);
 					var spd = rand(1.6, 4.6);
@@ -595,11 +680,11 @@
 		}
 		for (var sp = e.sparks.length - 1; sp >= 0; sp--) {
 			var sk = e.sparks[sp];
-			sk.x += sk.vx;
-			sk.y += sk.vy;
-			sk.vy += 0.055;
-			sk.vx *= 0.985;
-			sk.life -= 1;
+			sk.x += sk.vx * k;
+			sk.y += sk.vy * k;
+			sk.vy += 0.055 * k;
+			sk.vx *= Math.pow(0.985, k);
+			sk.life -= k;
 			if (sk.life <= 0) {
 				e.sparks.splice(sp, 1);
 				continue;
@@ -640,12 +725,6 @@
 
 	var LAYOUTS = ['standard', 'vertical', 'ticker', 'compact'];
 
-	function clampNum(v, def, min, max) {
-		v = Number(v);
-		if (v !== v || v === null || v === undefined) v = def;
-		return Math.max(min, Math.min(max, v));
-	}
-
 	function applyLayout() {
 		var vm = fx.vm;
 		if (!vm) return;
@@ -667,6 +746,196 @@
 		}
 	}
 
+	/* ---------- Лёгкий режим: пауза бесконечных CSS-анимаций ----------
+	   Падающие листья/снег, вращения, мерцания и т.п. замирают в начальном
+	   кадре (с отрицательной задержкой — «рассыпанными»), короткие анимации
+	   появления сообщений остаются. */
+
+	var lite = { on: false, paused: [], obs: null, timer: 0, queued: false };
+
+	function scanInfinite() {
+		lite.queued = false;
+		if (!lite.on || !document.getAnimations) return;
+		var list = document.getAnimations();
+		for (var i = 0; i < list.length; i++) {
+			var a = list[i];
+			if (a.__fxLite || a.playState === 'paused') continue;
+			var eff = a.effect;
+			var timing = eff && eff.getTiming ? eff.getTiming() : null;
+			if (!timing || timing.iterations !== Infinity) continue;
+			try {
+				a.pause();
+				a.currentTime = 0;
+			} catch (e) {}
+			a.__fxLite = true;
+			lite.paused.push(a);
+		}
+	}
+
+	function queueScan() {
+		if (lite.queued) return;
+		lite.queued = true;
+		setTimeout(scanInfinite, 60);
+	}
+
+	function applyLite() {
+		var on = liteOn();
+		document.documentElement.classList.toggle('fx-lite', on);
+		if (on === lite.on) return;
+		lite.on = on;
+		if (on) {
+			scanInfinite();
+			if (window.MutationObserver && document.body) {
+				lite.obs = new MutationObserver(queueScan);
+				lite.obs.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+			}
+			lite.timer = setInterval(scanInfinite, 2000);
+		} else {
+			if (lite.obs) lite.obs.disconnect();
+			lite.obs = null;
+			clearInterval(lite.timer);
+			for (var i = 0; i < lite.paused.length; i++) {
+				var a = lite.paused[i];
+				a.__fxLite = false;
+				try { a.play(); } catch (e) {}
+			}
+			lite.paused = [];
+		}
+	}
+
+	/* ---------- Подсказки в тишине ----------
+	   Если в чате N минут нет новых сообщений, ThemeFX показывает плашку
+	   в стиле Live-события темы: «Чат пуст — напишите сообщение!» и т.п.
+	   Плашка живёт IdleSeconds секунд (0 — пока кто-нибудь не напишет)
+	   и сразу исчезает при новом сообщении. Фразы — IdleTexts через «|». */
+
+	var IDLE_DEFAULT = [
+		'💬 Чат пуст — напишите сообщение!',
+		'👋 Поздоровайтесь со стримером!',
+		'🤖 Вас приветствует чат-система стримера. Пишите — всё появится здесь!',
+		'❓ Есть вопрос? Задайте его в чате!',
+		'🔥 Как вам стрим? Расскажите в чате!',
+	];
+
+	var idle = { last: Date.now(), box: null, idx: 0, hideTimer: 0, timer: 0, forced: false };
+
+	function idleTexts() {
+		var raw = String((fx.vm && fx.vm.IdleTexts) || '').split('|');
+		var out = [];
+		for (var i = 0; i < raw.length; i++) {
+			var s = raw[i].replace(/^\s+|\s+$/g, '');
+			if (s) out.push(s);
+		}
+		return out.length ? out : IDLE_DEFAULT;
+	}
+
+	function removeIdleNow() {
+		clearTimeout(idle.hideTimer);
+		if (idle.box && idle.box.parentNode) idle.box.parentNode.removeChild(idle.box);
+		idle.box = null;
+	}
+
+	function hideIdle() {
+		clearTimeout(idle.hideTimer);
+		var box = idle.box;
+		if (!box) return;
+		idle.box = null;
+		var item = box.firstChild;
+		var eff = fx.vm && fx.vm.HideEffect;
+		if (!item || !eff || eff === 'null' || liteOn()) {
+			if (box.parentNode) box.parentNode.removeChild(box);
+			return;
+		}
+		item.className = 'live_event fx-idle animate__animated animate__' + eff;
+		var done = function () { if (box.parentNode) box.parentNode.removeChild(box); };
+		item.addEventListener('animationend', done);
+		setTimeout(done, 2500);
+	}
+
+	function showIdle(force) {
+		var vm = fx.vm;
+		if (!vm) return false;
+		var anchor = document.querySelector('#widget .messages');
+		if (!anchor || !anchor.parentNode) return false;
+		removeIdleNow();
+		var texts = idleTexts();
+		var text = texts[idle.idx % texts.length];
+		idle.idx++;
+		var box = document.createElement('div');
+		box.className = 'live-events fx-idle-box';
+		// темы с палитрой в CSS-переменных (Game Boy) вешают её на .live-events
+		var pv = vm.PaletteVars;
+		if (pv && typeof pv === 'object') {
+			for (var key in pv) {
+				if (Object.prototype.hasOwnProperty.call(pv, key)) box.style.setProperty(key, pv[key]);
+			}
+		}
+		var item = document.createElement('div');
+		item.className = 'live_event fx-idle';
+		var eff = vm.ShowEffect;
+		if (eff && eff !== 'null' && !liteOn())
+			item.className += ' animate__animated animate__' + eff;
+		item.textContent = text;
+		box.appendChild(item);
+		// как настоящие Live-события — прямо перед списком сообщений
+		anchor.parentNode.insertBefore(box, anchor);
+		idle.box = box;
+		idle.forced = !!force;
+		var secs = clampNum(vm.IdleSeconds, 30, 0, 3600);
+		if (secs > 0) {
+			idle.hideTimer = setTimeout(function () {
+				hideIdle();
+				idle.last = Date.now(); // следующая подсказка — снова через N минут
+			}, secs * 1000);
+		}
+		return true;
+	}
+
+	function idleTick() {
+		var vm = fx.vm;
+		if (!vm) return;
+		if (vm.IdlePrompt !== true) {
+			if (idle.box && !idle.forced) hideIdle();
+			idle.last = Date.now();
+			return;
+		}
+		if (idle.box) return;
+		var mins = clampNum(vm.IdleMinutes, 5, 0.25, 240);
+		if (Date.now() - idle.last >= mins * 60000) {
+			if (!showIdle()) idle.last = Date.now();
+		}
+	}
+
+	function onChatActivity() {
+		idle.last = Date.now();
+		if (idle.box) hideIdle();
+	}
+
+	function watchIdle(vm) {
+		if (vm && typeof vm.$watch === 'function') {
+			vm.$watch(function () {
+				// последнее настоящее сообщение (Live-события лежат там же с type)
+				var m = vm.Messages;
+				if (!m) return '';
+				for (var i = m.length - 1; i >= 0; i--) {
+					if (m[i] && !m[i].type) return String(m[i].GUID || i);
+				}
+				return '';
+			}, function (val, old) {
+				if (val && val !== old) onChatActivity();
+			});
+		}
+		idle.last = Date.now();
+		clearInterval(idle.timer);
+		idle.timer = setInterval(idleTick, 5000);
+	}
+
+	function watchPerf(vm) {
+		applyLite();
+		if (vm && typeof vm.$watch === 'function')
+			vm.$watch(function () { return vm.LightMode; }, applyLite);
+	}
+
 	/* ---------- Инициализация ---------- */
 
 	function init(vm) {
@@ -677,6 +946,8 @@
 		if (fx.vm && fx.vm === vm) return;
 		fx.vm = vm;
 		try { watchLayout(vm); } catch (e) {}
+		try { watchPerf(vm); } catch (e) {}
+		try { watchIdle(vm); } catch (e) {}
 		var w = ensureWeather();
 		if (w) {
 			fitCanvas(w.canvas);
@@ -692,6 +963,8 @@
 		playSound: playSound,
 		HashColor: hashColor,
 		applyLayout: applyLayout,
+		showIdle: function () { return showIdle(true); },
+		hideIdle: hideIdle,
 		Layouts: LAYOUTS,
 		Schemes: SCHEMES,
 		_glue: fx,

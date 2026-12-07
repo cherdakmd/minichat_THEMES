@@ -471,6 +471,39 @@
     },
     "VerticalOffset": "Vertical: bottom offset (% of height)",
     "VerticalHeight": "Vertical: chat height (% of height)",
+    "MaxFPS": {
+      "Label": "Effects frame rate (FPS)",
+      "Enumerate": [
+        {
+          "Value": "60",
+          "Label": "60 — smoothest"
+        },
+        {
+          "Value": "30",
+          "Label": "30 — half the load, looks the same"
+        },
+        {
+          "Value": "20",
+          "Label": "20 — for weak PCs"
+        },
+        {
+          "Value": "15",
+          "Label": "15 — most economical"
+        },
+        {
+          "Value": "0",
+          "Label": "Unlimited (monitor refresh rate)"
+        }
+      ]
+    },
+    "LightMode": "Light mode for weak PCs (no background animations)",
+    "IdlePrompt": "Prompt when the chat is quiet",
+    "IdleMinutes": "Quiet chat: show the prompt after (minutes)",
+    "IdleSeconds": "Quiet chat: keep the prompt for (seconds, 0 — until a message)",
+    "IdleTexts": {
+      "Label": "Quiet chat: phrases (separated by |, shown in turn)",
+      "Value": "💬 The chat is empty — say something!|👋 Say hi to the streamer!|🤖 Welcome to the streamer's chat system. Type away — it will show up here!|❓ Got a question? Ask it in the chat!|🔥 Enjoying the stream? Tell us in the chat!"
+    },
     "TextSize": "Text size",
     "Color": "Text color",
     "ColorUserName": "Name color",
