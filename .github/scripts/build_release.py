@@ -37,6 +37,32 @@ def sha256(path):
     return h.hexdigest()
 
 
+SECTION_NAMES = {'Added': '➕ Добавлено', 'Changed': '🔧 Изменено', 'Fixed': '🐞 Исправлено', 'Removed': '🗑 Удалено'}
+
+
+def changelog_section(tag):
+    """Раздел CHANGELOG.md для версии тега (v1.7.0 → «## [1.7.0]») — «Что нового» в описании релиза."""
+    path = os.path.join(ROOT, 'CHANGELOG.md')
+    ver = tag[1:] if tag.startswith('v') else tag
+    if not os.path.exists(path):
+        return ''
+    lines = open(path, encoding='utf-8').read().splitlines()
+    out, inside = [], False
+    for line in lines:
+        if line.startswith('## ['):
+            if inside:
+                break
+            inside = line.startswith(f'## [{ver}]')
+            continue
+        if inside:
+            if line.startswith('### '):
+                name = line[4:].strip()
+                line = '### ' + SECTION_NAMES.get(name, name)
+            out.append(line)
+    body = '\n'.join(out).strip()
+    return f'## ✨ Что нового\n\n{body}\n\n' if body else ''
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default='dist')
@@ -76,7 +102,7 @@ def main():
     for path in sorted(zips, key=os.path.basename):
         name = os.path.basename(path)
         rows.append(f'| [`{name}`]({base}/{name}) | {"все темы + README" if "all" in name else name.replace("Minichat-Theme-", "").replace(".zip", "")} |')
-    notes = (
+    notes = changelog_section(tag) + (
         '## 📦 Скачать\n\n| Архив | Тема |\n|---|---|\n' + '\n'.join(rows) +
         '\n\nSHA-256 — в приложенном `SHA256SUMS.txt`.\n\n'
         '## 🚀 Установка\n\n'
