@@ -82,7 +82,7 @@
       "Enumerate": [
         {
           "Value": "null",
-          "Label": "Без анимации"
+          "Label": "No animation"
         },
         {
           "Value": "bounce",
@@ -447,9 +447,9 @@
         }
       ]
     },
-    "Color": "Цвет текста",
-    "ColorUserName": "Цвет имени",
-    "UseColorUserName": "Использовать оригинальный цвет имени",
+    "Color": "Text color",
+    "ColorUserName": "Name color",
+    "UseColorUserName": "Use original name color",
     "Glow": "Glow intensity",
     "CardStyle": {
       "Label": "Card style",
@@ -468,12 +468,35 @@
         }
       ]
     },
-    "TextSize": "Размер текста",
-    "Font": "Шрифт",
-    "ShowServiceIcons": "Показывать иконки сервисов",
-    "ShowAvatars": "Показывать аватары",
-    "ShowBadges": "Показывать значки",
-    "ShowLive": "Показывать \"Live\" события",
+    "Layout": {
+      "Label": "Chat layout",
+      "Enumerate": [
+        {
+          "Value": "standard",
+          "Label": "Standard — column at the bottom"
+        },
+        {
+          "Value": "vertical",
+          "Label": "Vertical — Shorts / TikTok / Reels"
+        },
+        {
+          "Value": "ticker",
+          "Label": "Bottom ticker — single line"
+        },
+        {
+          "Value": "compact",
+          "Label": "Compact"
+        }
+      ]
+    },
+    "VerticalOffset": "Vertical: bottom offset (% of height)",
+    "VerticalHeight": "Vertical: chat height (% of height)",
+    "TextSize": "Text size",
+    "Font": "Font",
+    "ShowServiceIcons": "Show service icons",
+    "ShowAvatars": "Show avatars",
+    "ShowBadges": "Show badges",
+    "ShowLive": "Show \"Live\" events",
     "GlitchDonations": "Glitch effect on donations",
     "ShakeOnDonation": "Shake screen on donation",
     "ShowConfetti": "Confetti on donations",

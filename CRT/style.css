@@ -240,3 +240,9 @@ html, body {
   --font: 'FSEX300', 'Courier New', monospace;
   --font-weight: 500;
 }
+
+/* Режим «лента»: нижний OSD поднимаем наверх, чтобы не наезжал на строку чата */
+html.fx-layout-ticker .crt-osd.osd-bottom {
+  top: 2.1em;
+  bottom: auto;
+}

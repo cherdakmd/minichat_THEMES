@@ -568,6 +568,43 @@
       "Label": "Солнце на фоне",
       "Value": false
     },
+    "Layout": {
+      "Type": "Select",
+      "Label": "Раскладка чата",
+      "Value": "standard",
+      "Enumerate": [
+        {
+          "Value": "standard",
+          "Label": "Обычная — столбик снизу"
+        },
+        {
+          "Value": "vertical",
+          "Label": "Вертикальная — Shorts / TikTok / Reels"
+        },
+        {
+          "Value": "ticker",
+          "Label": "Лента внизу — в одну строку"
+        },
+        {
+          "Value": "compact",
+          "Label": "Компактная"
+        }
+      ]
+    },
+    "VerticalOffset": {
+      "Type": "Slider",
+      "Label": "Вертикальная: отступ снизу (% высоты)",
+      "Value": 20,
+      "Min": 0,
+      "Max": 60
+    },
+    "VerticalHeight": {
+      "Type": "Slider",
+      "Label": "Вертикальная: высота чата (% высоты)",
+      "Value": 45,
+      "Min": 15,
+      "Max": 90
+    },
     "TextSize": {
       "Type": "Slider",
       "Label": "Размер текста",

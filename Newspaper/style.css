@@ -262,3 +262,14 @@ html, body {
   letter-spacing: 0.06em;
   padding-top: 3px;
 }
+
+/* Режимы «лента» и «компактная»: без буквицы — строка остаётся ровной */
+html.fx-layout-ticker .np-dropcap .text-message::first-letter,
+html.fx-layout-compact .np-dropcap .text-message::first-letter {
+  float: none;
+  font-family: inherit;
+  font-weight: inherit;
+  font-size: 1em;
+  line-height: inherit;
+  margin: 0;
+}

@@ -448,6 +448,29 @@
       ]
     },
     "TypeSpeed": "Type Speed",
+    "Layout": {
+      "Label": "Chat layout",
+      "Enumerate": [
+        {
+          "Value": "standard",
+          "Label": "Standard — column at the bottom"
+        },
+        {
+          "Value": "vertical",
+          "Label": "Vertical — Shorts / TikTok / Reels"
+        },
+        {
+          "Value": "ticker",
+          "Label": "Bottom ticker — single line"
+        },
+        {
+          "Value": "compact",
+          "Label": "Compact"
+        }
+      ]
+    },
+    "VerticalOffset": "Vertical: bottom offset (% of height)",
+    "VerticalHeight": "Vertical: chat height (% of height)",
     "TextSize": "Text size",
     "Font": "Font",
     "Color": "Text color",
