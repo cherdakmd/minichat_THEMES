@@ -55,7 +55,7 @@ make_manifest(d, 'Моноширинная', 'Monospace', {
 make_index(d, 'Моноширинная',
            '''            <div class="fx-deco mo-window" v-if="Window" aria-hidden="true"><div class="mo-title"><i></i><i></i><i></i><span>{{ WindowTitle || 'minichat — bash — 80×24' }}</span></div></div>
 ''', '''            <div class="mo-prompt" v-if="Cursor" :style="{ fontSize: TextSize / 16 + 'em' }" aria-hidden="true"><span class="mo-ps">{{ PromptText }}</span><span class="mo-cur"></span></div>
-            <div class="fx-deco mo-bell" v-if="FlashOn && VisualBell" :key="FlashKey" aria-hidden="true"></div>
+            <div class="fx-deco fx-oneshot mo-bell" v-if="FlashOn && VisualBell" :key="FlashKey" aria-hidden="true"></div>
 ''')
 # ник без двоеточия — разделители рисует формат строки
 p = os.path.join(d, 'index.html')

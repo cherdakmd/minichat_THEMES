@@ -45,7 +45,7 @@
                         </div>
                 </transition-group>
             </div>
-            <div class="fx-deco pa-intercom" v-if="FlashOn && Intercom" :key="FlashKey" aria-hidden="true">
+            <div class="fx-deco fx-oneshot pa-intercom" v-if="FlashOn && Intercom" :key="FlashKey" aria-hidden="true">
                 <span class="pa-led"></span>
                 <span class="pa-screen"><small>ВЫЗОВ</small><b>КВ. {{ Flat }}</b></span>
                 <span class="pa-who" v-if="DonorName">{{ DonorName }}</span>

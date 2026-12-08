@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/cover.svg" alt="Minichat THEMES — 53 chat overlay themes" width="100%">
+<img src="docs/cover.svg" alt="Minichat THEMES — 54 chat overlay themes" width="100%">
 
-### Chat overlay themes for [Minichat](https://minichat.pro) — 53 styles for OBS
+### Chat overlay themes for [Minichat](https://minichat.pro) — 54 styles for OBS
 
 From a Matrix terminal and Game Boy to airport split-flap boards and a newspaper.<br>
 Every theme is a ready folder: **copy it → pick it in Minichat → go live.**
@@ -16,7 +16,7 @@ Every theme is a ready folder: **copy it → pick it in Minichat → go live.**
 </h3>
 
 [![release](https://img.shields.io/github/v/release/cherdakmd/minichat_THEMES?style=for-the-badge&label=release&color=4F8CFF)](https://github.com/cherdakmd/minichat_THEMES/releases/latest)
-![themes](https://img.shields.io/badge/themes-53-B967FF?style=for-the-badge)
+![themes](https://img.shields.io/badge/themes-54-B967FF?style=for-the-badge)
 ![cyrillic](https://img.shields.io/badge/cyrillic-yes-43AA8B?style=for-the-badge)
 [![CI](https://img.shields.io/github/actions/workflow/status/cherdakmd/minichat_THEMES/ci.yml?style=for-the-badge&label=CI)](https://github.com/cherdakmd/minichat_THEMES/actions/workflows/ci.yml)
 ![license](https://img.shields.io/badge/license-MIT-F5A623?style=for-the-badge)
@@ -122,6 +122,7 @@ Every theme is a ready folder: **copy it → pick it in Minichat → go live.**
 </tr>
 <tr>
 <td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Mono"><img src="docs/screens/Mono.jpg" alt="Monospace"></a><br><img src="Mono/icon.svg" width="16" height="16"> <b>Monospace</b><br><sub>⌨️ plain terminal</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Custom"><img src="docs/screens/Custom.jpg" alt="Constructor"></a><br><img src="Custom/icon.svg" width="16" height="16"> <b>Constructor</b><br><sub>🛠 build your own theme</sub></td>
 <td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Dos"><img src="docs/screens/Dos.jpg" alt="DOS"></a><br><img src="Dos/icon.svg" width="16" height="16"> <b>DOS</b><br><sub>classic</sub></td>
 </tr>
 </table>
@@ -183,6 +184,7 @@ Every theme is a ready folder: **copy it → pick it in Minichat → go live.**
 | <img src="Abyss/icon.svg" width="40"> | **Abyss** | 🕯️ underground kingdom | dark cards with a thin ornament, glowing spores, soul vessel and masks (fill with messages, crack in silence), lantern on Live events, donation: the donor name as an area title, Cormorant SC + Cormorant Garamond |
 | <img src="Corporate/icon.svg" width="40"> | **Corporate** | 💼 work messenger | white work-chat cards, every viewer gets a “department” (sales, accounting, HR…), per-minute “chat engagement” chart, company plate, Live events as meeting reminders, donation: “Employee of the month”, IBM Plex Sans |
 | <img src="Mono/icon.svg" width="40"> | **Monospace** | ⌨️ plain terminal | a clean log without boxes or animations, three line formats (IRC / shell / log), 5 palettes (mono, Gruvbox, Solarized, phosphor, light), username colours, line numbers, terminal window, prompt cursor, donation: inverted line and “visual bell”, IBM Plex Mono |
+| <img src="Custom/icon.svg" width="40"> | **Constructor** | 🛠 build your own theme | a theme made of settings: 10 fonts, 7 card styles (box, glass, outline, bubble, sticker, bar, no box), fill and pattern, username look and position, 6 donation looks (glow, rainbow, gold, pulse, neon), thank-you banner, snow / sakura / stars / bats / fireworks; in the online gallery: 9 presets and a ready-made theme .zip under your own name |
 | <img src="Dos/icon.svg" width="40"> | **DOS** | classic | the original theme — format reference (FixedSys Excelsior, typed.js) |
 
 </details>
@@ -242,7 +244,19 @@ The **"🎛 Editor"** button opens a panel with every theme setting:
 - **🎲 Random** — randomize the style in one click;
 - **⬇️ manifest.json** — download your tuned config and drop it into the theme folder;
 - **📥 Import** — load an existing manifest.json (button or drag & drop) and keep editing;
-- **🔗 Preset link** — settings are encoded in the URL, easy to share.
+- **🔗 Preset link** — settings are encoded in the URL, easy to share;
+- **📦 Download theme (.zip)** — the whole theme folder with your settings and your own name: unzip it into Minichat's themes folder and you're done.
+
+### 🛠 Build your own theme
+
+The **[Constructor](https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Custom)** theme is a kit rather than a finished style.
+Pick a font (10 options with Cyrillic), a card style (box, frosted glass, outline, messenger bubble, sticker, accent bar,
+no box), fill and pattern, username look, donation look (glow, rainbow, gold, pulse, neon), a thank-you banner and
+background decor, then download a ready-made theme archive under your own name. No code at all.
+
+9 presets to start from: Basic, Neon, Pastel, Notebook, Pixel, Glass, Minimal, Strict, Magazine.
+
+<p align="center"><img src="docs/constructor.jpg" width="820" alt="Theme constructor in the online gallery"></p>
 
 <details>
 <summary>Run the preview locally</summary>

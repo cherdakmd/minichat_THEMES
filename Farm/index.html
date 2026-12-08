@@ -49,7 +49,7 @@
                         </div>
                 </transition-group>
             </div>
-            <div class="fx-deco fa-coins" v-if="FlashOn && CoinRain" :key="FlashKey" aria-hidden="true">
+            <div class="fx-deco fx-oneshot fa-coins" v-if="FlashOn && CoinRain" :key="FlashKey" aria-hidden="true">
                 <i v-for="n in 24" :key="n" :style="CoinStyle(n)"></i>
             </div>
         </div>

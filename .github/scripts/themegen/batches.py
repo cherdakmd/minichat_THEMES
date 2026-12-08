@@ -50,4 +50,12 @@ BATCHES = {
              fonts='IBM Plex Mono',
              log='терминал без эффектов: форматы IRC/shell/log, 5 палитр, номера строк, «визуальный звонок» на донат'),
     ],
+    'custom': [
+        dict(dir='Custom', ru='Конструктор', en='Constructor', short='Конструктор',
+             vibe_ru='🛠 собери свою тему', vibe_en='🛠 build your own theme',
+             feat_ru='тема из настроек: 10 шрифтов, 7 стилей карточек (плашка, стекло, рамка, пузырь, стикер, полоса, без плашки), заливка и узор, вид и положение ника, 6 вариантов доната (свечение, радуга, золото, пульс, неон), баннер благодарности, снег / сакура / звёзды / мыши / фейерверки; в онлайн-галерее — 9 пресетов и скачивание готовой темы .zip под своим названием',
+             feat_en='a theme made of settings: 10 fonts, 7 card styles (box, glass, outline, bubble, sticker, bar, no box), fill and pattern, username look and position, 6 donation looks (glow, rainbow, gold, pulse, neon), thank-you banner, snow / sakura / stars / bats / fireworks; in the online gallery: 9 presets and a ready-made theme .zip under your own name',
+             fonts='Rubik, Jost, Exo 2, Oswald, Russo One, Pixelify Sans, JetBrains Mono, Lora, Yeseva One, Caveat',
+             log='собери свою тему из настроек: шрифт, карточки, узор, ник, донат, баннер, декор; 9 пресетов и скачивание .zip в галерее'),
+    ],
 }

@@ -72,7 +72,7 @@ make_index(d, 'Киллфид',
                 <small v-if="Reloading">ПЕРЕЗАРЯДКА</small>
                 <i class="kf-bullets"><s v-for="n in Math.min(MagCap, 30)" :key="n" :class="{ off: n > Math.ceil(Ammo / MagCap * Math.min(MagCap, 30)) }"></s></i>
             </div>
-''', '''            <div class="fx-deco kf-streak" v-if="FlashOn && StreakBanner" :key="FlashKey" aria-hidden="true">
+''', '''            <div class="fx-deco fx-oneshot kf-streak" v-if="FlashOn && StreakBanner" :key="FlashKey" aria-hidden="true">
                 <i></i><b>{{ StreakText }}</b><span v-if="DonorName">{{ DonorName }}</span>
             </div>
 ''')

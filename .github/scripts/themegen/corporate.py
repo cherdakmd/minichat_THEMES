@@ -52,7 +52,7 @@ make_index(d, 'Корпоративная',
                 <div class="co-bars"><i v-for="(v, i) in KpiBars" :key="i" :style="{ height: v + '%' }" :class="{ now: i === KpiBars.length - 1 }"></i></div>
                 <div class="co-kpi-foot"><span>−7 мин</span><span>сейчас · {{ PerMinute[PerMinute.length - 1] }} сообщ./мин</span></div>
             </div>
-''', '''            <div class="fx-deco co-award" v-if="FlashOn && EmployeeOfMonth" :key="FlashKey" aria-hidden="true">
+''', '''            <div class="fx-deco fx-oneshot co-award" v-if="FlashOn && EmployeeOfMonth" :key="FlashKey" aria-hidden="true">
                 <i class="co-star"></i>
                 <small>{{ AwardTitle || 'Сотрудник месяца' }}</small>
                 <b>{{ DonorName || 'Коллега' }}</b>

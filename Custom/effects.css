@@ -1,0 +1,310 @@
+/* ============================================================
+   ThemeFX — стили эффектов (общие для всех тем)
+   ============================================================ */
+
+/* Canvas-слои: погода (фон) и конфетти (передний план) */
+.fx-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+
+.fx-weather {
+  z-index: 0;
+}
+
+.fx-confetti {
+  z-index: 9999;
+}
+
+/* ---------- Глитч донатов (RGB-split + дрожание) ----------
+   Работает на строках с классом highlighted (донаты/выделенные).
+   Контейнер .messages получает .fx-glitch через MessagesClass. */
+@keyframes fx-glitch-anim {
+  0%   { text-shadow: none; transform: translate(0, 0) skewX(0); }
+  10%  { text-shadow: 2px 0 0 rgba(255, 0, 90, 0.85), -2px 0 0 rgba(0, 255, 234, 0.85); transform: translate(1px, -1px) skewX(-1.5deg); }
+  20%  { text-shadow: -3px 0 0 rgba(255, 0, 90, 0.85), 3px 0 0 rgba(0, 255, 234, 0.85); transform: translate(-2px, 1px) skewX(1.5deg); }
+  30%  { text-shadow: 2px 0 0 rgba(255, 0, 90, 0.85), -2px 0 0 rgba(0, 255, 234, 0.85); transform: translate(1px, 0) skewX(-1deg); }
+  40%  { text-shadow: none; transform: translate(0, 0) skewX(0); }
+  50%  { text-shadow: 3px 0 0 rgba(255, 0, 90, 0.8), -3px 0 0 rgba(0, 255, 234, 0.8); transform: translate(2px, -1px) skewX(2deg); }
+  60%  { text-shadow: -2px 0 0 rgba(255, 0, 90, 0.8), 2px 0 0 rgba(0, 255, 234, 0.8); transform: translate(-1px, 1px) skewX(-2deg); }
+  70%  { text-shadow: none; transform: translate(0, 0) skewX(0); }
+  80%  { text-shadow: 1px 0 0 rgba(255, 0, 90, 0.7), -1px 0 0 rgba(0, 255, 234, 0.7); transform: translate(1px, 0); }
+  100% { text-shadow: none; transform: translate(0, 0) skewX(0); }
+}
+
+.fx-glitch .text-message.highlighted:not(.deleted) {
+  animation: fx-glitch-anim 2.8s steps(2, jump-none) infinite;
+}
+
+/* ---------- Тряска экрана при донате ----------
+   Включается настройкой ShakeOnDonation; класс вешается на body. */
+@keyframes fx-shake-anim {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  10%  { transform: translate(-6px, 3px) rotate(-0.5deg); }
+  20%  { transform: translate(5px, -4px) rotate(0.4deg); }
+  30%  { transform: translate(-5px, 2px) rotate(-0.35deg); }
+  40%  { transform: translate(4px, 3px) rotate(0.3deg); }
+  50%  { transform: translate(-3px, -2px) rotate(-0.2deg); }
+  60%  { transform: translate(3px, 1px) rotate(0.15deg); }
+  70%  { transform: translate(-2px, -1px) rotate(-0.1deg); }
+  80%  { transform: translate(1px, 1px) rotate(0deg); }
+  90%  { transform: translate(-1px, 0); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+body.fx-shaking {
+  animation: fx-shake-anim 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* ============================================================
+   Режимы раскладки (настройка Layout, класс на <html>)
+   ============================================================ */
+
+/* Карточка сообщения в разных темах: .div_message, .bubble (Комикс)
+   или сам .display_message (Win95) — правила ниже учитывают все три. */
+
+/* ---------- Вертикальная: Shorts / TikTok / Reels ----------
+   Чат поднят над нижним интерфейсом площадки (VerticalOffset),
+   справа место под колонку кнопок, высота ограничена (VerticalHeight),
+   старые сообщения плавно уходят вверх. */
+html.fx-layout-vertical #widget {
+  /* крупнее на широком вертикальном холсте (1080×1920), но не мельче обычного */
+  font-size: clamp(1.655em, 3.3vw, 3em);
+  bottom: var(--fx-v-bottom, 20vh);
+  padding-right: max(15vw, 8px);
+}
+
+html.fx-layout-vertical .messages {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  max-height: var(--fx-v-height, 45vh);
+  overflow: hidden;
+  padding: 0 8px 10px;
+  margin: 0 -8px -10px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 3em);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 3em);
+}
+
+html.fx-layout-vertical .display_message {
+  flex: 0 0 auto;
+}
+
+/* ---------- Лента внизу: сообщения в одну строку ----------
+   Новые появляются справа и сдвигают старые влево, где те тают.
+   Длинный текст обрезается многоточием. */
+html.fx-layout-ticker #widget {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+html.fx-layout-ticker .messages {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  justify-content: flex-end;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 1.6em 8px 12px;
+  margin-bottom: -6px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%);
+  mask-image: linear-gradient(to right, transparent 0, #000 14%);
+}
+
+html.fx-layout-ticker .display_message {
+  flex: 0 0 auto;
+  width: auto;
+  max-width: 78vw;
+  margin-left: 0.5em;
+  text-align: left;
+}
+
+/* карточка — строка из гибких частей: ник и значки не сжимаются,
+   текст ужимается до многоточия, и карточка не вылезает за край */
+html.fx-layout-ticker .div_message,
+html.fx-layout-ticker .bubble {
+  display: flex;
+  align-items: center;
+  width: auto;
+  max-width: 78vw;
+  margin-left: 0;
+  margin-right: 0;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+html.fx-layout-ticker .div_message > *,
+html.fx-layout-ticker .bubble > *,
+html.fx-layout-ticker .display_message > span {
+  flex: 0 0 auto;
+}
+
+html.fx-layout-ticker .messages .text-message {
+  display: inline-block;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: min(30em, 56vw);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+html.fx-layout-ticker .text-message .message-image {
+  display: none !important;
+}
+
+html.fx-layout-ticker .live-events {
+  padding: 0 8px;
+}
+
+/* ---------- Компактная: плотнее и мельче ---------- */
+html.fx-layout-compact #widget {
+  font-size: 1.4em;
+  padding: 0 4px 4px;
+}
+
+html.fx-layout-compact .messages {
+  --pad: 0.38em !important;
+}
+
+html.fx-layout-compact .div_message,
+html.fx-layout-compact .bubble {
+  width: auto;
+  margin-top: 4px;
+}
+
+html.fx-layout-compact .live_event {
+  margin-top: 4px;
+}
+
+/* ============================================================
+   Лёгкий режим (LightMode) — для слабых ПК
+   ThemeFX ставит html.fx-lite и ставит на паузу все бесконечные
+   CSS-анимации темы (падающие листья, мерцания, дождь, шум).
+   Здесь — то, что дешевле выключить стилями.
+   ============================================================ */
+html.fx-lite .fx-deco,
+html.fx-lite .fx-deco * {
+  animation-play-state: paused !important;
+  will-change: auto !important;
+}
+
+/* разовые эффекты доната (печать, баннер, сундук…) — проигрываются и в лёгком
+   режиме, иначе замирают на первом (прозрачном) кадре */
+html.fx-lite .fx-deco.fx-oneshot,
+html.fx-lite .fx-deco.fx-oneshot * {
+  animation-play-state: running !important;
+}
+
+/* «стекло» пересчитывается при каждом движении под ним */
+html.fx-lite * {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* бегущие полосы и шум — чистая анимация, без неё они не нужны */
+html.fx-lite .scanline-sweep,
+html.fx-lite .crt-noise {
+  display: none !important;
+}
+
+/* ============================================================
+   Подсказка в тишине (IdlePrompt)
+   Плашка выглядит как Live-событие темы (.live_event),
+   поэтому в каждой теме она в своём стиле.
+   ============================================================ */
+.fx-idle-box {
+  pointer-events: none;
+}
+
+.fx-idle-box .live_event {
+  white-space: normal;
+}
+
+html.fx-layout-ticker .fx-idle-box .live_event {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Live-события: тип — значок и цвет (ThemeFX v1.6) ----------
+   LiveTypeStyle: icon — цветной значок, badge — значок с подписью, off — выключено;
+   LiveTypeColors: theme — значок в цвет текста темы вместо цвета типа. */
+.fx-live-tag {
+  display: none;
+}
+
+html.fx-lt-icon .fx-lk .fx-live-tag,
+html.fx-lt-badge .fx-lk .fx-live-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  margin-right: 0.45em;
+  padding: 0.16em;
+  vertical-align: 0.06em;
+  font-size: 0.78em;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  white-space: nowrap;
+  color: #FFFFFF;
+  text-shadow: none;
+  background: var(--fx-lc, #94A3B8);
+  border-radius: min(var(--fx-radius, 6px), 0.45em);
+  box-shadow: inset 0 0 0 0.07em rgba(255, 255, 255, 0.3), 0 0.06em 0.25em rgba(0, 0, 0, 0.25);
+}
+
+html.fx-lt-badge .fx-lk .fx-live-tag {
+  padding: 0.16em 0.5em 0.16em 0.3em;
+}
+
+.fx-live-tag i {
+  display: block;
+  flex: 0 0 auto;
+  width: 1.15em;
+  height: 1.15em;
+  background: currentColor;
+  -webkit-mask: var(--fx-li) center / contain no-repeat;
+  mask: var(--fx-li) center / contain no-repeat;
+}
+
+.fx-live-tag b {
+  font-weight: inherit;
+}
+
+html.fx-lt-icon .fx-live-tag b {
+  display: none;
+}
+
+/* в цвет темы: прозрачный значок, цвет и рамка — от текста события */
+html.fx-lt-mono .fx-lk .fx-live-tag {
+  color: inherit;
+  background: transparent;
+  box-shadow: inset 0 0 0 0.08em currentColor;
+}
+
+html.fx-lt-icon.fx-lt-mono .fx-lk .fx-live-tag {
+  box-shadow: none;
+  padding: 0;
+}
+
+.fx-lk-follow { --fx-lc: #FF4D6D; --fx-li: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23000%22%20fill-rule%3D%22evenodd%22%3E%3Cpath%20d%3D%22M12%2021s-7.5-4.6-9.6-9.3C.9%208.3%203%204.5%206.7%204.5c2.1%200%203.5%201.1%205.3%203.1%201.8-2%203.2-3.1%205.3-3.1%203.7%200%205.8%203.8%204.3%207.2C19.5%2016.4%2012%2021%2012%2021z%22%2F%3E%3C%2Fsvg%3E"); }
+.fx-lk-unfollow { --fx-lc: #8A8F98; --fx-li: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23000%22%20fill-rule%3D%22evenodd%22%3E%3Cpath%20d%3D%22M11.2%206.9%209.6%2010.6l2.4%202.2-1.5%205.9C7.4%2016.6%203.6%2013.6%202.4%2011.7.9%208.3%203%204.5%206.7%204.5c1.8%200%203.1.9%204.5%202.4z%22%2F%3E%3Cpath%20d%3D%22M13.2%207.1c1.4-1.6%202.6-2.6%204.1-2.6%203.7%200%205.8%203.8%204.3%207.2-1.2%202.7-4.4%205.4-7.1%207.2l1.2-5.4-2.6-2.4z%22%2F%3E%3C%2Fsvg%3E"); }
+.fx-lk-sub { --fx-lc: #A970FF; --fx-li: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23000%22%20fill-rule%3D%22evenodd%22%3E%3Cpath%20d%3D%22M12%202.6l2.9%205.9%206.5.9-4.7%204.6%201.1%206.5L12%2017.4l-5.8%203.1%201.1-6.5L2.6%209.4l6.5-.9z%22%2F%3E%3C%2Fsvg%3E"); }
+.fx-lk-gift { --fx-lc: #FF9F1C; --fx-li: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23000%22%20fill-rule%3D%22evenodd%22%3E%3Cpath%20d%3D%22M3%208h7.6v4H3zM13.4%208H21v4h-7.6zM4.4%2013.4h6.2V21H4.4zM13.4%2013.4h6.2V21h-6.2zM12%207.6C10.4%204%206.4%203.4%206.7%206.2%206.9%207.7%209.4%207.9%2012%207.6zM12%207.6c1.6-3.6%205.6-4.2%205.3-1.4-.2%201.5-2.7%201.7-5.3%201.4z%22%2F%3E%3C%2Fsvg%3E"); }
+.fx-lk-donation { --fx-lc: #22C55E; --fx-li: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23000%22%20fill-rule%3D%22evenodd%22%3E%3Cpath%20d%3D%22M2%206h20v12H2zM12%208.8a3.2%203.2%200%201%200%200%206.4%203.2%203.2%200%200%200%200-6.4zM4.2%208.2v2.2a2.2%202.2%200%200%200%202.2-2.2zM19.8%2015.8v-2.2a2.2%202.2%200%200%200-2.2%202.2z%22%2F%3E%3C%2Fsvg%3E"); }
+.fx-lk-reward { --fx-lc: #00B4D8; --fx-li: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23000%22%20fill-rule%3D%22evenodd%22%3E%3Cpath%20d%3D%22M11%202l2.3%206.3%206.2%202.2-6.2%202.2L11%2019l-2.3-6.3-6.2-2.2%206.2-2.2zM19%2014.5l1%202.5%202.5%201-2.5%201-1%202.5-1-2.5-2.5-1%202.5-1z%22%2F%3E%3C%2Fsvg%3E"); }
+.fx-lk-support { --fx-lc: #F97316; --fx-li: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23000%22%20fill-rule%3D%22evenodd%22%3E%3Cpath%20d%3D%22M12%202c3.6%202.1%205.6%205.9%205.1%2010.2l2.4%203.4-3.1.9L15%2019H9l-1.4-2.5-3.1-.9%202.4-3.4C6.4%207.9%208.4%204.1%2012%202zM12%207.4a2%202%200%201%200%200%204%202%202%200%200%200%200-4zM10%2020h4l-2%202.6z%22%2F%3E%3C%2Fsvg%3E"); }
+.fx-lk-raid { --fx-lc: #EF4444; --fx-li: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23000%22%20fill-rule%3D%22evenodd%22%3E%3Cpath%20d%3D%22M8%204a3%203%200%201%201%200%206%203%203%200%200%201%200-6zM16.5%205a2.5%202.5%200%201%201%200%205%202.5%202.5%200%200%201%200-5zM2%2019.5c0-3.7%202.7-6.2%206-6.2s6%202.5%206%206.2zM14.8%2013.4c.5-.2%201.1-.3%201.7-.3%203%200%205.5%202.4%205.5%206.4h-6.3c0-2.5-.3-4.4-.9-6.1z%22%2F%3E%3C%2Fsvg%3E"); }
+.fx-lk-host { --fx-lc: #3B82F6; --fx-li: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%222.2%22%20fill%3D%22%23000%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M8%208a5.6%205.6%200%200%200%200%208M16%208a5.6%205.6%200%200%201%200%208M5%205a9.9%209.9%200%200%200%200%2014M19%205a9.9%209.9%200%200%201%200%2014%22%2F%3E%3C%2Fsvg%3E"); }
+.fx-lk-winner { --fx-lc: #EAB308; --fx-li: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23000%22%20fill-rule%3D%22evenodd%22%3E%3Cpath%20d%3D%22M7%203h10v5.5a5%205%200%200%201-10%200zM4.4%204.4H6.2v3.8c-1.2-.2-1.8-1-1.8-2.1zM17.8%204.4h1.8v1.7c0%201.1-.6%201.9-1.8%202.1zM10.7%2013.4h2.6v3.4h-2.6zM7.8%2017.8h8.4V21H7.8z%22%2F%3E%3C%2Fsvg%3E"); }
+.fx-lk-streak { --fx-lc: #FB923C; --fx-li: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23000%22%20fill-rule%3D%22evenodd%22%3E%3Cpath%20d%3D%22M12.4%202c1%203.6%205.6%205.6%205.6%2011.2A6%206%200%200%201%206%2013.2c0-2.7%201.4-4.5%202.8-5.9.2%201.9%201%203%202.1%203.5-.6-3.3.3-6.3%201.5-8.8z%22%2F%3E%3C%2Fsvg%3E"); }
+.fx-lk-custom { --fx-lc: #94A3B8; --fx-li: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23000%22%20fill-rule%3D%22evenodd%22%3E%3Cpath%20d%3D%22M12%203c-3%200-5%202.3-5%205.2v3.6L5%2015v1.5h14V15l-2-3.2V8.2C17%205.3%2015%203%2012%203zM9.8%2018h4.4a2.2%202.2%200%200%201-4.4%200z%22%2F%3E%3C%2Fsvg%3E"); }

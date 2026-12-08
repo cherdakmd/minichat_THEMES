@@ -1,0 +1,444 @@
+* {
+  margin: 0;
+  padding: 0;
+  outline: 0 none;
+  vertical-align: baseline;
+}
+
+html, body {
+  background-color: transparent;
+  margin: 0px;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+#widget {
+  font-size: 1.655em;
+  position: absolute;
+  width: 100%;
+  bottom: 0px;
+  vertical-align: bottom;
+  padding: 0 8px 6px;
+  box-sizing: border-box;
+}
+
+.messages,
+.live-events {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font);
+  font-weight: var(--font-weight);
+}
+
+.div_message {
+  width: var(--msgw, 100%);
+  max-width: var(--maxw, 100%);
+  border-radius: var(--radius, 8px);
+  padding: var(--pad, 12px);
+  margin: 8px auto 0;
+  position: relative;
+  word-wrap: break-word;
+  box-sizing: border-box;
+  display: inline-table;
+  word-break: break-word;
+}
+
+.div_message img {
+  height: 1em;
+  width: auto;
+  margin-bottom: -0.15em;
+  margin-right: 0.2em;
+}
+
+.avatar img {
+  border-radius: var(--avradius, 50%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  aspect-ratio: 1;
+  object-fit: cover;
+  width: var(--avsize, 1em);
+  height: var(--avsize, 1em);
+}
+
+.no-avatar {
+  display: none !important;
+}
+
+/* Кастомные смайлики (FormattedText отдаёт <picture>/<img class="emoticon">) */
+.div_message img.emoticon,
+.div_message .emoticon {
+  height: 1.5em;
+  width: auto;
+  margin-bottom: -0.4em;
+  margin-right: 0.1em;
+}
+
+.username {
+  display: inline-block;
+  margin: 0 0.35em 0 0;
+}
+
+.timestamp {
+  margin-right: 0.35em;
+  font-size: 0.76em;
+}
+
+.no-image-in-message .message-image {
+  display: none !important;
+}
+
+.message-image {
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 50vh;
+  border-radius: var(--radius, 8px);
+}
+
+.text-message.deleted {
+  text-decoration: line-through;
+}
+
+.live_event {
+  position: relative;
+  margin-top: 8px;
+  padding: var(--pad, 12px);
+  border-radius: var(--radius, 8px);
+  word-break: break-word;
+}
+
+/* Декорации темы: фиксированные слои, не перехватывают клики */
+.fx-deco {
+  position: fixed;
+  pointer-events: none;
+}
+
+/* ================= Стили темы «Конструктор» ================= */
+:root {
+  --font: 'Rubik', sans-serif;
+  --font-weight: 400;
+}
+
+/* ---------- Карточка: общая основа (сообщения и Live-события) ---------- */
+.div_message,
+.live_event {
+  --cu-pat: none;
+  --cu-patsize: auto;
+  --cu-fill: none;
+  color: inherit;
+  background: var(--cu-pat), var(--cu-fill), var(--bg);
+  background-size: var(--cu-patsize), auto, auto;
+  border: var(--borderw, 1px) solid var(--accent-weak);
+  line-height: 1.35;
+}
+
+.live_event {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.92em;
+  --cu-fill: linear-gradient(90deg, var(--accent-soft), transparent 75%);
+}
+
+/* заливка */
+html.cu-fill-gradient .div_message { --cu-fill: linear-gradient(135deg, var(--accent-soft), transparent 70%); }
+html.cu-fill-duo .div_message { --cu-fill: linear-gradient(180deg, var(--accent-soft), transparent 85%); }
+
+/* узор — тонкий, цвета акцента */
+html.cu-pat-dots .div_message,
+html.cu-pat-dots .live_event {
+  --cu-pat: radial-gradient(var(--accent-line) 1.1px, transparent 1.6px);
+  --cu-patsize: 9px 9px;
+}
+
+html.cu-pat-grid .div_message,
+html.cu-pat-grid .live_event {
+  --cu-pat: linear-gradient(var(--accent-line) 1px, transparent 1px), linear-gradient(90deg, var(--accent-line) 1px, transparent 1px);
+  --cu-patsize: 14px 14px, 14px 14px;
+}
+
+html.cu-pat-stripes .div_message,
+html.cu-pat-stripes .live_event {
+  --cu-pat: repeating-linear-gradient(135deg, var(--accent-line) 0 2px, transparent 2px 9px);
+}
+
+html.cu-pat-waves .div_message,
+html.cu-pat-waves .live_event {
+  --cu-pat: radial-gradient(circle at 50% 120%, transparent 6px, var(--accent-line) 6.5px 7.5px, transparent 8px);
+  --cu-patsize: 16px 9px;
+}
+
+/* ---------- Стили карточек ---------- */
+html.cu-card-glass .div_message,
+html.cu-card-glass .live_event {
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 18px rgba(0, 0, 0, 0.22);
+  -webkit-backdrop-filter: blur(10px) saturate(1.3);
+  backdrop-filter: blur(10px) saturate(1.3);
+}
+
+html.fx-lite.cu-card-glass .div_message,
+html.fx-lite.cu-card-glass .live_event {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html.cu-card-outline .div_message,
+html.cu-card-outline .live_event {
+  background: var(--cu-pat), var(--cu-fill);
+  background-size: var(--cu-patsize), auto;
+  border: max(2px, var(--borderw, 2px)) solid var(--accent);
+}
+
+html.cu-card-bubble .div_message {
+  margin-bottom: 9px;
+  border-bottom-left-radius: min(var(--radius, 14px), 4px);
+}
+
+html.cu-card-bubble .div_message::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  bottom: -9px;
+  width: 14px;
+  height: 10px;
+  background: var(--bg);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+html.cu-card-sticker .div_message,
+html.cu-card-sticker .live_event {
+  border: max(2px, var(--borderw, 2px)) solid var(--accent);
+  box-shadow: 4px 4px 0 var(--accent);
+  margin-right: 4px;
+  margin-bottom: 4px;
+}
+
+html.cu-card-line .div_message,
+html.cu-card-line .live_event {
+  border: 0;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 min(var(--radius, 14px), 8px) min(var(--radius, 14px), 8px) 0;
+}
+
+html.cu-card-none .div_message,
+html.cu-card-none .live_event {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding-top: 0.15em;
+  padding-bottom: 0.15em;
+}
+
+html.cu-card-none .live_event {
+  border-left: 3px solid var(--accent);
+  border-radius: 0;
+}
+
+/* ---------- Ник ---------- */
+.username {
+  font-weight: 700;
+}
+
+html.cu-np-inline .username::after {
+  content: ":";
+}
+
+/* ник над текстом: значки и ник — первая строка, текст — блоком под ней */
+html.cu-np-above .username {
+  font-size: 0.86em;
+}
+
+html.cu-np-above .text-message {
+  display: block;
+  margin-top: 0.12em;
+}
+
+html.cu-name-pill .username {
+  padding: 0.04em 0.42em;
+  border-radius: min(var(--radius, 14px), 0.5em);
+  text-shadow: none;
+}
+
+html.cu-name-pill .username::after {
+  content: "" !important;
+}
+
+html.cu-name-underline .username {
+  box-shadow: inset 0 -0.14em 0 var(--accent);
+}
+
+
+.timestamp {
+  opacity: 0.7;
+}
+
+.text-message.reply {
+  opacity: 0.8;
+}
+
+.text-message.deleted {
+  opacity: 0.55;
+}
+
+/* ---------- Донат ---------- */
+html.cu-don-glow .div_message.cu-don {
+  border-color: var(--accent);
+  animation: cu-glow 1.6s ease-in-out 4;
+  box-shadow: 0 0 14px var(--accent-weak), inset 0 0 12px var(--accent-soft);
+}
+
+@keyframes cu-glow {
+  50% { box-shadow: 0 0 26px var(--accent), inset 0 0 18px var(--accent-weak); }
+}
+
+html.cu-don-rainbow .div_message.cu-don::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--borderw, 1px) - 2px);
+  padding: 3px;
+  border-radius: calc(var(--radius, 14px) + 2px);
+  background: linear-gradient(90deg, #FF4D6D, #FF9F1C, #FFE14D, #4DFF88, #4DD9FF, #7C5CFF, #FF4DD2, #FF4D6D) 0 0 / 200% 100%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: cu-rainbow 2.4s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes cu-rainbow {
+  to { background-position: -200% 0; }
+}
+
+html.cu-don-gold .div_message.cu-don {
+  overflow: hidden;
+  background: linear-gradient(135deg, #FFE9A3, #F5C04A 45%, #D99A1E);
+  border-color: #FFF3C4;
+  box-shadow: 0 4px 16px rgba(217, 154, 30, 0.45);
+}
+
+html.cu-don-gold .div_message.cu-don .text-message,
+html.cu-don-gold .div_message.cu-don .timestamp {
+  color: #3A2600 !important;
+  text-shadow: none;
+}
+
+html.cu-don-gold .div_message.cu-don .username {
+  color: #3A2600 !important;
+  text-shadow: none;
+}
+
+html.cu-don-gold .div_message.cu-don::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -40%;
+  width: 30%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+  animation: cu-shine 2.6s ease-in-out 3;
+  pointer-events: none;
+}
+
+@keyframes cu-shine {
+  0% { left: -40%; }
+  60%, 100% { left: 120%; }
+}
+
+html.cu-don-pulse .div_message.cu-don {
+  border-color: var(--accent);
+  background: var(--cu-pat), linear-gradient(135deg, var(--accent-weak), var(--accent-soft)), var(--bg);
+  animation: cu-pulse 0.9s ease-in-out 5;
+}
+
+@keyframes cu-pulse {
+  50% { transform: scale(1.035); }
+}
+
+html.cu-don-neon .div_message.cu-don {
+  border-color: var(--accent);
+  box-shadow: 0 0 8px var(--accent), inset 0 0 8px var(--accent-soft);
+  animation: cu-neon 3s steps(1) 2;
+}
+
+html.cu-don-neon .div_message.cu-don .text-message {
+  text-shadow: 0 0 6px var(--accent), 0 0 14px var(--accent);
+}
+
+@keyframes cu-neon {
+  0%, 18%, 22%, 60%, 64%, 100% { box-shadow: 0 0 10px var(--accent), inset 0 0 8px var(--accent-soft); }
+  20%, 62% { box-shadow: none; }
+}
+
+/* ---------- Баннер благодарности ---------- */
+.cu-banner {
+  z-index: 55;
+  left: 50%;
+  top: 6vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1em;
+  width: -webkit-max-content;
+  width: max-content;
+  max-width: 86vw;
+  box-sizing: border-box;
+  padding: 0.55em 1.4em 0.6em;
+  font-family: var(--font);
+  font-size: clamp(18px, 4.2vmin, 54px);
+  line-height: 1.15;
+  text-align: center;
+  color: var(--on-accent);
+  background: linear-gradient(135deg, var(--accent), var(--accent-weak)), var(--card-solid);
+  border-radius: var(--radius, 14px);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.4), 0 0 0 3px var(--accent-weak);
+  animation: cu-banner 3.8s cubic-bezier(.2, .9, .3, 1.2) forwards;
+  transform: translateX(-50%);
+}
+
+.cu-banner b {
+  font-size: 1.25em;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.cu-banner span {
+  font-size: 0.72em;
+  opacity: 0.92;
+}
+
+html.cu-bp-center .cu-banner {
+  top: 50%;
+  margin-top: -1.4em;
+}
+
+html.cu-bp-chat .cu-banner {
+  position: relative;
+  left: auto;
+  top: auto;
+  margin: 8px auto 0;
+  max-width: 100%;
+  transform: none;
+  font-size: 1em;
+  animation-name: cu-banner-chat;
+}
+
+@keyframes cu-banner {
+  0%   { opacity: 0; transform: translateX(-50%) translateY(-30px) scale(0.85); }
+  10%  { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+  85%  { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-14px) scale(0.96); }
+}
+
+@keyframes cu-banner-chat {
+  0%   { opacity: 0; transform: scale(0.85); }
+  10%, 85% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.96); }
+}
+
+/* ---------- Раскладки ---------- */
+html.fx-layout-ticker.cu-card-bubble .div_message::after { display: none; }
+html.fx-layout-ticker.cu-card-bubble .div_message { margin-bottom: 0; }
+html.fx-layout-ticker.cu-np-above .text-message { display: inline; }
+html.fx-layout-ticker.cu-np-above .username::after { content: ":"; }
+html.fx-layout-ticker .cu-banner { top: 4vh; }
+html.fx-layout-ticker.cu-bp-chat .cu-banner { display: none; }

@@ -43,7 +43,7 @@
                         </div>
                 </transition-group>
             </div>
-            <div class="fx-deco co-award" v-if="FlashOn && EmployeeOfMonth" :key="FlashKey" aria-hidden="true">
+            <div class="fx-deco fx-oneshot co-award" v-if="FlashOn && EmployeeOfMonth" :key="FlashKey" aria-hidden="true">
                 <i class="co-star"></i>
                 <small>{{ AwardTitle || 'Сотрудник месяца' }}</small>
                 <b>{{ DonorName || 'Коллега' }}</b>

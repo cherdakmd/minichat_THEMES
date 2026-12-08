@@ -39,7 +39,7 @@
                 </transition-group>
             </div>
             <div class="mo-prompt" v-if="Cursor" :style="{ fontSize: TextSize / 16 + 'em' }" aria-hidden="true"><span class="mo-ps">{{ PromptText }}</span><span class="mo-cur"></span></div>
-            <div class="fx-deco mo-bell" v-if="FlashOn && VisualBell" :key="FlashKey" aria-hidden="true"></div>
+            <div class="fx-deco fx-oneshot mo-bell" v-if="FlashOn && VisualBell" :key="FlashKey" aria-hidden="true"></div>
         </div>
     </body>
 

@@ -58,7 +58,7 @@ make_index(d, 'Ну, погоди!',
                 <span class="el-cell" v-if="ShowClock"><small>ВРЕМЯ</small><span class="el-seg"><s>88:88</s>{{ ClockText }}</span></span>
                 <span class="el-cell" v-if="ShowScore"><small>ОЧКИ</small><span class="el-seg" :key="ScoreKey" :class="{ 'el-up': ScoreKey > 0 }"><s>8888</s>{{ ScoreText }}</span></span>
             </div>
-''' % chutes, '''            <div class="fx-deco el-catch" v-if="FlashOn && CatchOnDonation" :key="FlashKey" aria-hidden="true">
+''' % chutes, '''            <div class="fx-deco fx-oneshot el-catch" v-if="FlashOn && CatchOnDonation" :key="FlashKey" aria-hidden="true">
                 <b class="el-big-rail"><em></em></b><i class="el-basket"></i><span class="el-plus">+10</span>
             </div>
 ''')

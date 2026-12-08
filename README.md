@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/cover.svg" alt="Minichat THEMES — 53 тем-оверлеев для чата стрима" width="100%">
+<img src="docs/cover.svg" alt="Minichat THEMES — 54 тем-оверлеев для чата стрима" width="100%">
 
-### Темы-оверлеи для чата [Minichat](https://minichat.pro) — 53 стилей для OBS
+### Темы-оверлеи для чата [Minichat](https://minichat.pro) — 54 стилей для OBS
 
 От терминала «Матрицы» и Game Boy до табло аэропорта и газеты.<br>
 Каждая тема — готовая папка: **скопировал → выбрал в Minichat → стримишь.**
@@ -16,7 +16,7 @@
 </h3>
 
 [![релиз](https://img.shields.io/github/v/release/cherdakmd/minichat_THEMES?style=for-the-badge&label=релиз&color=4F8CFF)](https://github.com/cherdakmd/minichat_THEMES/releases/latest)
-![темы](https://img.shields.io/badge/темы-53-B967FF?style=for-the-badge)
+![темы](https://img.shields.io/badge/темы-54-B967FF?style=for-the-badge)
 ![кириллица](https://img.shields.io/badge/кириллица-да-43AA8B?style=for-the-badge)
 [![CI](https://img.shields.io/github/actions/workflow/status/cherdakmd/minichat_THEMES/ci.yml?style=for-the-badge&label=CI)](https://github.com/cherdakmd/minichat_THEMES/actions/workflows/ci.yml)
 ![лицензия](https://img.shields.io/badge/лицензия-MIT-F5A623?style=for-the-badge)
@@ -122,6 +122,7 @@
 </tr>
 <tr>
 <td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Mono"><img src="docs/screens/Mono.jpg" alt="Моноширинная"></a><br><img src="Mono/icon.svg" width="16" height="16"> <b>Моноширинная</b><br><sub>⌨️ терминал без эффектов</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Custom"><img src="docs/screens/Custom.jpg" alt="Конструктор"></a><br><img src="Custom/icon.svg" width="16" height="16"> <b>Конструктор</b><br><sub>🛠 собери свою тему</sub></td>
 <td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Dos"><img src="docs/screens/Dos.jpg" alt="DOS"></a><br><img src="Dos/icon.svg" width="16" height="16"> <b>DOS</b><br><sub>классика</sub></td>
 </tr>
 </table>
@@ -183,6 +184,7 @@
 | <img src="Abyss/icon.svg" width="40"> | **Бездна** | 🕯️ подземное королевство | тёмные карточки с тонким орнаментом, светящиеся споры, сосуд души и маски (наполняются от сообщений, трескаются в тишине), фонарь у Live-событий, донат — имя донатера титром, как название локации, Cormorant SC + Cormorant Garamond |
 | <img src="Corporate/icon.svg" width="40"> | **Корпоративная** | 💼 рабочий мессенджер | белые карточки рабочего чата, у каждого зрителя свой «отдел» (продажи, бухгалтерия, HR…), график «Вовлечённость чата» по минутам, табличка компании, Live-события как напоминания о встрече, донат — «Сотрудник месяца», IBM Plex Sans |
 | <img src="Mono/icon.svg" width="40"> | **Моноширинная** | ⌨️ терминал без эффектов | чистый лог без плашек и анимаций, три формата строки (IRC / shell / log), 5 палитр (моно, Gruvbox, Solarized, фосфор, светлая), цвета ников, номера строк, окно терминала, курсор-приглашение, донат — инверсия строки и «визуальный звонок», IBM Plex Mono |
+| <img src="Custom/icon.svg" width="40"> | **Конструктор** | 🛠 собери свою тему | тема из настроек: 10 шрифтов, 7 стилей карточек (плашка, стекло, рамка, пузырь, стикер, полоса, без плашки), заливка и узор, вид и положение ника, 6 вариантов доната (свечение, радуга, золото, пульс, неон), баннер благодарности, снег / сакура / звёзды / мыши / фейерверки; в онлайн-галерее — 9 пресетов и скачивание готовой темы .zip под своим названием |
 | <img src="Dos/icon.svg" width="40"> | **DOS** | классика | оригинальная тема — эталон формата (FixedSys Excelsior, typed.js) |
 
 </details>
@@ -250,7 +252,19 @@
 - **🎲 Рандом** — случайный стиль за один клик;
 - **⬇️ manifest.json** — скачай файл со своими значениями и положи в папку темы вместо старого — Minichat подхватит настройки;
 - **📥 Импорт** — загрузи существующий manifest.json (кнопкой или drag&drop) и продолжи правку;
-- **🔗 Ссылка-пресет** — настройки кодируются в адрес страницы, удобно делиться.
+- **🔗 Ссылка-пресет** — настройки кодируются в адрес страницы, удобно делиться;
+- **📦 Скачать тему (.zip)** — вся папка темы с твоими настройками и своим названием: распакуй в папку тем Minichat — и готово.
+
+### 🛠 Конструктор своей темы
+
+Тема **[«Конструктор»](https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Custom)** — не готовый стиль, а набор деталей.
+Выбираешь шрифт (10 вариантов с кириллицей), стиль карточек (плашка, матовое стекло, рамка, пузырь мессенджера, стикер,
+полоса акцента, без плашки), заливку и узор, вид ника, оформление доната (свечение, радуга, золото, пульс, неон),
+баннер благодарности и фоновый декор — и скачиваешь готовую тему архивом под своим названием. Без единой строчки кода.
+
+Для старта — 9 пресетов: Базовый, Неон, Пастель, Тетрадь, Пиксель, Стекло, Минимал, Строгий, Журнал.
+
+<p align="center"><img src="docs/constructor.jpg" width="820" alt="Конструктор темы в онлайн-галерее"></p>
 
 <details>
 <summary>Запустить превью локально</summary>
@@ -348,6 +362,7 @@ python3 preview/serve.py
 | Cormorant SC + Cormorant Garamond | Бездна | SIL OFL (@fontsource) |
 | IBM Plex Sans | Корпоративная | SIL OFL (@fontsource) |
 | IBM Plex Mono | Моноширинная | SIL OFL (@fontsource) |
+| Rubik, Jost, Exo 2, Oswald, Russo One, Pixelify Sans, JetBrains Mono, Lora, Yeseva One, Caveat | Конструктор | SIL OFL (@fontsource) |
 | Monocraft | Minecraft | SIL OFL ([Monocraft](https://github.com/IdreesInc/Monocraft)) |
 
 Шрифты подключены через `@font-face` c `unicode-range` — кириллица поддерживается

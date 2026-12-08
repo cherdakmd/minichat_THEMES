@@ -54,7 +54,7 @@ make_index(d, 'Панелька',
                 <div class="pa-ground"><b></b><b></b></div>
             </div>
             <div class="fx-deco pa-plate" v-if="HousePlate" aria-hidden="true">{{ PlateText || 'ул. Стримеров, 12' }}</div>
-'''.replace('%%', '%'), '''            <div class="fx-deco pa-intercom" v-if="FlashOn && Intercom" :key="FlashKey" aria-hidden="true">
+'''.replace('%%', '%'), '''            <div class="fx-deco fx-oneshot pa-intercom" v-if="FlashOn && Intercom" :key="FlashKey" aria-hidden="true">
                 <span class="pa-led"></span>
                 <span class="pa-screen"><small>ВЫЗОВ</small><b>КВ. {{ Flat }}</b></span>
                 <span class="pa-who" v-if="DonorName">{{ DonorName }}</span>

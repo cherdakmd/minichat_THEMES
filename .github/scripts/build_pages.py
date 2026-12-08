@@ -3,7 +3,7 @@
 
 Структура повторяет маршруты preview/serve.py (и каталоги Minichat):
   _site/index.html        -> редирект на preview/index.html
-  _site/preview/          -> галерея и конструктор тем
+  _site/preview/          -> галерея и конструктор тем (+ files.json — список файлов тем для .zip)
   _site/Additions/, Images/ -> заглушки preview/stubs (имитация чата)
   _site/themes/<Имя>/     -> папки тем (все корневые папки с manifest.json)
 
@@ -63,6 +63,11 @@ def main():
     names = list(themes())
     for name in names:
         shutil.copytree(os.path.join(ROOT, name), os.path.join(out, 'themes', name), ignore=ignore)
+
+    sys.path.insert(0, os.path.join(ROOT, 'preview'))
+    from theme_files import files_json
+    with open(os.path.join(out, 'preview', 'files.json'), 'w', encoding='utf-8') as f:
+        f.write(files_json(ROOT))
 
     with open(os.path.join(out, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(REDIRECT)

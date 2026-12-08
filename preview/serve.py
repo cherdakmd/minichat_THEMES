@@ -5,6 +5,7 @@
   /Additions/*  -> preview/stubs/Additions/*  (заглушки vue/animate/widget)
   /Images/*     -> preview/stubs/Images/*     (иконки сервисов)
   /themes/<Имя>/* -> /<Имя>/*                 (папки тем в корне репозитория)
+  /preview/files.json -> список файлов тем (для скачивания темы .zip)
 
 Запуск:  python3 preview/serve.py   (порт: env PORT, по умолчанию 8123)
 """
@@ -12,7 +13,11 @@ import http.server
 import os
 import posixpath
 import socketserver
+import sys
 import urllib.parse
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from theme_files import files_json  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STUBS = os.path.join(ROOT, 'preview', 'stubs')
@@ -41,6 +46,14 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         path = urllib.parse.urlsplit(self.path).path
+        if path == '/preview/files.json':
+            body = files_json(ROOT).encode('utf-8')
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.send_header('Content-Length', str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         if path in ('/', '/index.html'):
             self.send_response(302)
             self.send_header('Location', '/preview/index.html')
