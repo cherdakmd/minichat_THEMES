@@ -38,7 +38,7 @@
                         </div>
                 </transition-group>
             </div>
-            <div class="fx-deco gl-island" v-if="FlashOn && DonationIsland" :key="FlashKey" aria-hidden="true">
+            <div class="fx-deco fx-oneshot gl-island" v-if="FlashOn && DonationIsland" :key="FlashKey" aria-hidden="true">
                 <i class="gl-coin"></i>
                 <span class="gl-island-text"><b>{{ IslandText || 'Новый донат' }}</b><small v-if="IslandName">{{ IslandName }}</small></span>
                 <span class="gl-wave"><i></i><i></i><i></i><i></i><i></i></span>

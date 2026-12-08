@@ -63,7 +63,7 @@ make_index(d, 'Бездна',
                 <span class="ab-orb"><i :style="{ height: SoulLevel + '%%' }"></i></span>
                 <span class="ab-masks"><b v-for="n in 5" :key="n" :class="{ broken: n > Masks }"></b></span>
             </div>
-''' % spores, '''            <div class="fx-deco ab-title" v-if="FlashOn && TitleCard" :key="FlashKey" aria-hidden="true">
+''' % spores, '''            <div class="fx-deco fx-oneshot ab-title" v-if="FlashOn && TitleCard" :key="FlashKey" aria-hidden="true">
                 <small>{{ TitleCaption || 'Щедрый странник' }}</small>
                 <b>{{ DonorName || '???' }}</b>
                 <i></i>

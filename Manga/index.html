@@ -37,7 +37,7 @@
                         </div>
                 </transition-group>
             </div>
-            <div class="fx-deco mg-sfx" v-if="ShowSfx && FlashOn" :key="FlashKey" aria-hidden="true">
+            <div class="fx-deco fx-oneshot mg-sfx" v-if="ShowSfx && FlashOn" :key="FlashKey" aria-hidden="true">
                 <span class="mg-burst"></span>
                 <span class="mg-word">{{ SfxText }}</span>
             </div>

@@ -195,6 +195,13 @@ html.fx-lite .fx-deco * {
   will-change: auto !important;
 }
 
+/* разовые эффекты доната (печать, баннер, сундук…) — проигрываются и в лёгком
+   режиме, иначе замирают на первом (прозрачном) кадре */
+html.fx-lite .fx-deco.fx-oneshot,
+html.fx-lite .fx-deco.fx-oneshot * {
+  animation-play-state: running !important;
+}
+
 /* «стекло» пересчитывается при каждом движении под ним */
 html.fx-lite * {
   -webkit-backdrop-filter: none !important;

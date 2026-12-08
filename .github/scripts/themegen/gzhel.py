@@ -88,7 +88,7 @@ make_index(d, 'Гжель',
            '''            <div class="fx-deco gz-tiles" v-if="Tiles" :style="{ opacity: TileOpacity * 0.03 }" aria-hidden="true"></div>
             <div class="fx-deco gz-corner gz-tl" v-if="CornerRoses" aria-hidden="true"></div>
             <div class="fx-deco gz-corner gz-br" v-if="CornerRoses" aria-hidden="true"></div>
-''', '''            <div class="fx-deco gz-bloom" v-if="FlashOn && DonationRose" :key="FlashKey" aria-hidden="true">
+''', '''            <div class="fx-deco fx-oneshot gz-bloom" v-if="FlashOn && DonationRose" :key="FlashKey" aria-hidden="true">
                 <svg viewBox="-40 -40 80 80"><defs>%s</defs>
                     <circle class="gz-plate" r="38"/>
                     <path class="gz-p gz-leaf" pathLength="1" d="M0 0 C8 -9 24 -9 34 0 C24 9 8 9 0 0z" transform="translate(6 10) rotate(30)"/>

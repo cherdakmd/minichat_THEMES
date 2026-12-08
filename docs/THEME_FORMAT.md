@@ -196,6 +196,13 @@ html.fx-lite .my-heavy-layer { display: none; }   /* что ещё убрать 
 
 Для отладки: `ThemeFX.showIdle()` / `ThemeFX.hideIdle()`; в онлайн-превью — кнопка «💤 Тишина».
 
+**Разовые эффекты доната.** В лёгком режиме все анимации внутри `.fx-deco` встают на паузу. Если декорация
+появляется на время доната (`v-if="FlashOn"`), добавьте ей класс `fx-oneshot` — она проиграется и в лёгком режиме:
+
+```html
+<div class="fx-deco fx-oneshot my-stamp" v-if="FlashOn" :key="FlashKey" aria-hidden="true">УРА!</div>
+```
+
 ## Значки Live-событий (ThemeFX v1.6)
 
 Свойства стоят в манифесте сразу после `ShowLive` (свойства самой темы — за ними):

@@ -47,7 +47,7 @@
                         </div>
                 </transition-group>
             </div>
-            <div class="fx-deco kf-streak" v-if="FlashOn && StreakBanner" :key="FlashKey" aria-hidden="true">
+            <div class="fx-deco fx-oneshot kf-streak" v-if="FlashOn && StreakBanner" :key="FlashKey" aria-hidden="true">
                 <i></i><b>{{ StreakText }}</b><span v-if="DonorName">{{ DonorName }}</span>
             </div>
         </div>

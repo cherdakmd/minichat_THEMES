@@ -163,7 +163,7 @@ make_index(d, 'Песочница',
             <div class="fx-deco sb-pops" v-if="DamageNumbers" aria-hidden="true">
                 <b v-for="p in Pops" :key="p.k" :style="{ left: p.x + '%', top: p.y + '%' }" :class="{ crit: p.crit }">{{ p.v }}</b>
             </div>
-''', '''            <div class="fx-deco sb-chest" v-if="FlashOn && ChestOnDonation" :key="FlashKey" aria-hidden="true">
+''', '''            <div class="fx-deco fx-oneshot sb-chest" v-if="FlashOn && ChestOnDonation" :key="FlashKey" aria-hidden="true">
                 <span class="sb-chest-text">{{ ChestText || 'Найден сундук!' }}</span>
                 <i class="sb-box"></i>%s
             </div>
