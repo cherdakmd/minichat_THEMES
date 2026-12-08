@@ -1,5 +1,5 @@
 /* ============================================================
-   ThemeFX v1.8 — общая библиотека эффектов тем Minichat
+   ThemeFX v1.9 — общая библиотека эффектов тем Minichat
    Конфетти, глитч, ЗВУКОВЫЕ СХЕМЫ (WebAudio, без файлов),
    погода на фоне: снег / звёзды / метеоры / летучие мыши /
    фейерверки, авто-цвет ника по хешу имени,
@@ -10,7 +10,9 @@
    ТИП LIVE-СОБЫТИЯ: значок и цвет (фоллов, подписка, подарок, рейд…),
    РОЛИ И ФИЛЬТРЫ ЧАТА: значки стримера / модератора / VIP / новичка,
    подсветка обращений к стримеру, скрытие !команд и ботов,
-   ЗНАЧКИ ПЛОЩАДОК: единые логотипы Twitch / YouTube / VK / Kick…
+   ЗНАЧКИ ПЛОЩАДОК: единые логотипы Twitch / YouTube / VK / Kick…,
+   ЕДИНЫЕ НАСТРОЙКИ: декор темы вкл/выкл, порог эффектов доната,
+   выравнивание, направление и масштаб чата; листья и дождь в декоре.
    Подключается в index.html перед template.js:
      <link href="effects.css" rel="stylesheet">
      <script src="effects.js"></script>
@@ -455,7 +457,66 @@
 			}
 		}
 
+		// Осенние листья
+		if (vm.EnableLeaves === true) {
+			var nLeaves = amount(Math.round((Number(vm.LeavesAmount) || 5) * 5));
+			var leafColors = ['#E8743B', '#D9480F', '#F2A541', '#C0392B', '#E9B44C', '#A0522D'];
+			for (var lf = 0; lf < nLeaves; lf++) {
+				parts.push({
+					kind: 'leaf',
+					x: rand(0, w), y: rand(0, h),
+					size: rand(6, 12),
+					speed: rand(0.6, 1.5),
+					drift: rand(-0.9, 0.9),
+					phase: rand(0, Math.PI * 2),
+					rot: rand(0, Math.PI * 2),
+					vr: rand(-0.05, 0.05),
+					color: leafColors[Math.floor(Math.random() * leafColors.length)],
+					opacity: rand(0.6, 0.95),
+				});
+			}
+		}
+
+		// Дождь
+		if (vm.EnableRainfall === true) {
+			var nRain = amount(Math.round((Number(vm.RainfallAmount) || 5) * 22));
+			for (var rn = 0; rn < nRain; rn++) {
+				parts.push({
+					kind: 'rain',
+					x: rand(0, w), y: rand(0, h),
+					len: rand(10, 22),
+					speed: rand(9, 15),
+					opacity: rand(0.18, 0.45),
+				});
+			}
+		}
+
 		e.parts = parts;
+	}
+
+	function drawLeaf(ctx, p) {
+		var s = p.size;
+		ctx.save();
+		ctx.globalAlpha = p.opacity;
+		ctx.translate(p.x, p.y);
+		ctx.rotate(p.rot);
+		ctx.scale(1, 0.75 + 0.25 * Math.sin(p.phase * 2)); // «переворачивается» в полёте
+		ctx.fillStyle = p.color;
+		ctx.beginPath();
+		ctx.moveTo(0, -s);
+		ctx.quadraticCurveTo(s * 0.9, -s * 0.4, s * 0.55, s * 0.35);
+		ctx.quadraticCurveTo(s * 0.25, s * 0.7, 0, s);
+		ctx.quadraticCurveTo(-s * 0.25, s * 0.7, -s * 0.55, s * 0.35);
+		ctx.quadraticCurveTo(-s * 0.9, -s * 0.4, 0, -s);
+		ctx.fill();
+		ctx.globalAlpha = p.opacity * 0.55;
+		ctx.strokeStyle = 'rgba(90, 40, 10, 0.9)';
+		ctx.lineWidth = 0.8;
+		ctx.beginPath();
+		ctx.moveTo(0, -s * 0.8);
+		ctx.lineTo(0, s * 1.25);
+		ctx.stroke();
+		ctx.restore();
 	}
 
 	function drawBat(ctx, p) {
@@ -503,7 +564,9 @@
 			var batsOn = vm.EnableBats === true;
 			var petalsOn = vm.EnablePetals === true;
 			var fireworksOn = vm.EnableFireworks === true;
-			active = starsOn || snowOn || batsOn || petalsOn || fireworksOn;
+			active = starsOn || snowOn || batsOn || petalsOn || fireworksOn || vm.EnableMeteors === true ||
+				vm.EnableLeaves === true || vm.EnableRainfall === true;
+			if (vm.ThemeDecor === false) active = false; // «Декор темы» выключен
 		}
 
 		if (!active) {
@@ -537,11 +600,14 @@
 			var nSnow = wantSnow ? amount(Math.round((Number(vm.SnowAmount) || 5) * 12)) : 0;
 			var nBats = wantBats ? amount(Math.round((Number(vm.BatAmount) || 4) * 2)) : 0;
 			var nPetals = wantPetals ? amount(Math.round((Number(vm.PetalAmount) || 6) * 7)) : 0;
-			var have = { star: 0, snow: 0, bat: 0, petal: 0 };
+			var nLeaves = vm.EnableLeaves === true ? amount(Math.round((Number(vm.LeavesAmount) || 5) * 5)) : 0;
+			var nRain = vm.EnableRainfall === true ? amount(Math.round((Number(vm.RainfallAmount) || 5) * 22)) : 0;
+			var have = { star: 0, snow: 0, bat: 0, petal: 0, leaf: 0, rain: 0 };
 			for (var q = 0; q < e.parts.length; q++) {
 				have[e.parts[q].kind]++;
 			}
-			if (have.star !== nStars || have.snow !== nSnow || have.bat !== nBats || have.petal !== nPetals) rebuildWeatherParts();
+			if (have.star !== nStars || have.snow !== nSnow || have.bat !== nBats || have.petal !== nPetals ||
+				have.leaf !== nLeaves || have.rain !== nRain) rebuildWeatherParts();
 		}
 
 		var t = e.frame;
@@ -605,6 +671,32 @@
 					p.y = rand(0, e.canvas.height * 0.55);
 				}
 				drawBat(ctx, p);
+			} else if (p.kind === 'leaf') {
+				p.y += p.speed * k;
+				p.x += (p.drift + Math.sin((t + p.phase * 50) / 30) * 0.9) * k;
+				p.rot += p.vr * k;
+				p.phase += 0.02 * k;
+				if (p.y > e.canvas.height + 14) {
+					p.y = -14;
+					p.x = rand(0, e.canvas.width);
+				}
+				if (p.x > e.canvas.width + 14) p.x = -14;
+				if (p.x < -14) p.x = e.canvas.width + 14;
+				drawLeaf(ctx, p);
+			} else if (p.kind === 'rain') {
+				p.y += p.speed * k;
+				p.x -= p.speed * 0.18 * k;
+				if (p.y > e.canvas.height + p.len) {
+					p.y = -p.len;
+					p.x = rand(0, e.canvas.width * 1.2);
+				}
+				ctx.globalAlpha = p.opacity;
+				ctx.strokeStyle = '#CFE6FF';
+				ctx.lineWidth = 1.1;
+				ctx.beginPath();
+				ctx.moveTo(p.x, p.y);
+				ctx.lineTo(p.x + p.len * 0.18, p.y - p.len);
+				ctx.stroke();
 			}
 		}
 
@@ -710,6 +802,7 @@
 		if (!data || !fx.vm) return;
 		switch (data.Type) {
 			case 'Donation':
+				if (donationMuted(data)) break; // запасной путь, если GetAction не удалось обернуть
 				onDonation();
 				playSound('donation');
 				break;
@@ -1154,6 +1247,7 @@
 			if (!msg || (el.__fxTag === msg && !force)) continue;
 			el.__fxTag = msg;
 			el.classList.toggle('fx-mention', isMention(vm, msg));
+			el.classList.toggle('fx-don-quiet', quietDonation(vm, msg));
 			if (!el.querySelector('.div_message, .bubble')) el.classList.add('fx-nocard');
 			if (!el.__fxRoles) {
 				el.__fxRoles = true;
@@ -1190,9 +1284,166 @@
 		vm.$watch(function () {
 			return [vm.RoleBadges, vm.HighlightMentions, vm.MentionColor].join('|');
 		}, applyChatClasses);
-		vm.$watch(function () { return String(vm.StreamerNames || ''); }, function () { tagMessages(true); });
+		vm.$watch(function () {
+			return [vm.StreamerNames || '', vm.DonationEffects, vm.DonationMinAmount].join('|');
+		}, function () { tagMessages(true); });
 		pruneMessages();
 		vm.$nextTick(function () { tagMessages(false); });
+	}
+
+	/* ---------- Единые настройки всех тем (ThemeFX v1.9) ----------
+	   ThemeDecor        — выкл.: прячет украшения темы (всё в #widget, кроме
+	                       сообщений, Live-событий и разовых эффектов доната);
+	   DonationEffects   — выкл.: донат не запускает эффекты (конфетти, тряска,
+	                       глитч, звук, фирменные эффекты темы);
+	   DonationMinAmount — эффекты только от этой суммы (0 — всегда);
+	   ChatAlign         — theme / left / center / right;
+	   NewestOnTop       — новые сообщения сверху, лента растёт вниз;
+	   ChatScale         — масштаб чата, %. */
+
+	var KEEP_SEL = '.messages, .live-events, .fx-oneshot, .fx-canvas, .fx-keep';
+	var decor = { obs: null, timer: 0 };
+
+	function markDecor() {
+		decor.timer = 0;
+		var root = document.getElementById('widget') || document.querySelector('.widget');
+		if (!root) return;
+		var walk = function (el, depth) {
+			for (var c = el.firstElementChild; c; c = c.nextElementSibling) {
+				var keep = c.matches && c.matches(KEEP_SEL);
+				var holds = !keep && c.querySelector && c.querySelector(KEEP_SEL.replace(', .fx-canvas', ''));
+				if (keep) { c.removeAttribute('data-fxd'); continue; }
+				if (holds) {
+					c.removeAttribute('data-fxd');
+					if (depth < 4) walk(c, depth + 1);
+					continue;
+				}
+				if (!c.hasAttribute('data-fxd')) c.setAttribute('data-fxd', '');
+			}
+		};
+		walk(root, 0);
+	}
+
+	function queueDecor() {
+		if (!decor.timer) decor.timer = setTimeout(markDecor, 120);
+	}
+
+	function applyDecor() {
+		var vm = fx.vm;
+		var off = !!vm && vm.ThemeDecor === false;
+		document.documentElement.classList.toggle('fx-nodeco', off);
+		if (off) {
+			markDecor();
+			var root = document.getElementById('widget') || document.querySelector('.widget');
+			if (!decor.obs && root && window.MutationObserver) {
+				decor.obs = new MutationObserver(queueDecor);
+				decor.obs.observe(root, { childList: true, subtree: true });
+			}
+		} else if (decor.obs) {
+			decor.obs.disconnect();
+			decor.obs = null;
+		}
+	}
+
+	/* Сумма доната: поле Amount (API Minichat) или число из текста */
+	var CURRENCY_RE = /(\d[\d\s\u00A0]*(?:[.,]\d+)?)\s*(?:₽|руб|р\.|rub|\$|usd|€|eur|грн|₴|₸|тг|uah|kzt|byn)/i;
+
+	function parseAmount(text) {
+		text = String(text || '');
+		var m = CURRENCY_RE.exec(text) || /(\d[\d\s\u00A0]*(?:[.,]\d+)?)/.exec(text);
+		if (!m) return null;
+		var n = parseFloat(m[1].replace(/[\s\u00A0]/g, '').replace(',', '.'));
+		return isNaN(n) ? null : n;
+	}
+
+	function pickAmount(o) {
+		if (!o) return null;
+		var a = o.Amount != null ? o.Amount : (o.Data && o.Data.Amount != null ? o.Data.Amount : null);
+		return a != null && !isNaN(parseFloat(a)) ? parseFloat(a) : null;
+	}
+
+	/* Сообщение-донат «тихое»: эффекты выключены или сумма ниже порога */
+	function quietDonation(vm, m) {
+		if (!vm || !m || m.type || !(m.Donation || (m.Meta && m.Meta.Highlighted))) return false;
+		if (vm.DonationEffects === false) return true;
+		var min = Number(vm.DonationMinAmount) || 0;
+		if (min <= 0) return false;
+		var a = pickAmount(m);
+		if (a == null) a = parseAmount(plainText(m));
+		return a != null && a < min;
+	}
+
+	function donationAmount(d) {
+		var pick = pickAmount;
+		var a = pick(d);
+		if (a != null) return a;
+		var list = (fx.vm && fx.vm.Messages) || [];
+		for (var i = list.length - 1; i >= 0 && i >= list.length - 6; i--) {
+			var m = list[i];
+			if (!m) continue;
+			var isDon = m.Donation || (m.Meta && m.Meta.Highlighted) ||
+				(m.type === 'Live' && /donat/i.test(String(m.LiveType || (m.Data && m.Data.LiveType) || '')));
+			if (isDon) {
+				a = pick(m);
+				return a != null ? a : parseAmount(m.type === 'Live' ? (m.EventText || m.Text) : plainText(m));
+			}
+		}
+		return null;
+	}
+
+	function donationMuted(d) {
+		var vm = fx.vm;
+		if (!vm || !d || d.Type !== 'Donation') return false;
+		if (vm.DonationEffects === false) return true;
+		var min = Number(vm.DonationMinAmount) || 0;
+		if (min <= 0) return false;
+		var amt = donationAmount(d);
+		return amt != null && amt < min;
+	}
+
+	/* Обёртка GetAction: заглушённый донат темы видят как обычное сообщение.
+	   effects.js подключается после widget.js и до template.js, поэтому
+	   обёртки тем (defaultGetAction = GetAction) получают уже наш вариант. */
+	(function wrapGetAction() {
+		if (typeof window.GetAction !== 'function' || window.GetAction.__fxWrapped) return;
+		var orig = window.GetAction;
+		var wrapped = function () {
+			var d = orig.apply(this, arguments);
+			if (!donationMuted(d)) return d;
+			var c = {};
+			for (var k in d) if (Object.prototype.hasOwnProperty.call(d, k)) c[k] = d[k];
+			c.Type = 'Message';
+			c.FxMutedDonation = true;
+			return c;
+		};
+		wrapped.__fxWrapped = true;
+		window.GetAction = wrapped;
+	})();
+
+	var ALIGNS = ['left', 'center', 'right'];
+
+	function applyPlacement() {
+		var vm = fx.vm;
+		if (!vm) return;
+		var root = document.documentElement;
+		var al = ALIGNS.indexOf(vm.ChatAlign) >= 0 ? vm.ChatAlign : '';
+		for (var i = 0; i < ALIGNS.length; i++)
+			root.classList.toggle('fx-align-' + ALIGNS[i], ALIGNS[i] === al);
+		root.classList.toggle('fx-newtop', vm.NewestOnTop === true);
+		var sc = Number(vm.ChatScale) || 100;
+		sc = Math.max(30, Math.min(300, sc));
+		root.classList.toggle('fx-scaled', sc !== 100);
+		root.style.setProperty('--fx-scale', String(sc / 100));
+	}
+
+	function watchUnified(vm) {
+		applyDecor();
+		applyPlacement();
+		if (!vm || typeof vm.$watch !== 'function') return;
+		vm.$watch(function () { return vm.ThemeDecor; }, function () { vm.$nextTick(applyDecor); });
+		vm.$watch(function () {
+			return [vm.ChatAlign, vm.NewestOnTop, vm.ChatScale].join('|');
+		}, applyPlacement);
 	}
 
 	/* ---------- Значки площадок (ThemeFX v1.8) ----------
@@ -1337,6 +1588,7 @@
 		try { watchLiveTypes(vm); } catch (e) {}
 		try { watchChat(vm); } catch (e) {}
 		try { watchServiceIcons(vm); } catch (e) {}
+		try { watchUnified(vm); } catch (e) {}
 		var w = ensureWeather();
 		if (w) {
 			fitCanvas(w.canvas);
@@ -1359,6 +1611,9 @@
 		isCommand: isCommand,
 		tagMessages: tagMessages,
 		tagServiceIcons: tagServiceIcons,
+		parseAmount: parseAmount,
+		donationMuted: donationMuted,
+		markDecor: markDecor,
 		serviceIcon: svcUri,
 		LiveLabels: LIVE_LABELS,
 		Layouts: LAYOUTS,

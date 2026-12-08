@@ -21,3 +21,6 @@ jobs:
 
       - name: ThemeFX одинаковый во всех темах
         run: python3 .github/scripts/sync_effects.py --check
+
+      - name: Единые настройки во всех темах
+        run: python3 .github/scripts/themegen/unify.py --check

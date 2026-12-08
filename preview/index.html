@@ -133,6 +133,8 @@
     padding: 8px 10px;
   }
   .prop .p-label { font-size: 12px; color: var(--muted); margin-bottom: 5px; display: flex; justify-content: space-between; gap: 8px; }
+  .ed-group { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 8px 2px -2px; }
+  .ed-group:first-child { margin-top: 0; }
   .prop .p-label .p-val { color: var(--text); font-weight: 600; white-space: nowrap; }
   .prop input[type=range] { width: 100%; }
   .prop input[type=text], .prop select {
@@ -491,10 +493,20 @@
     fetchManifest(current).then(function (m) {
       if (!m || !m.Properties) return;
       var filter = (document.getElementById('ed-search').value || '').toLowerCase();
+      var lastGroup = null;
       orderedKeys(m).forEach(function (key) {
         var prop = m.Properties[key];
         var label = prop.Label || key;
         if (filter && (label + ' ' + key).toLowerCase().indexOf(filter) === -1) return;
+        var grp = (current === 'Custom' && BUILDER_FIRST.indexOf(key) >= 0) ? 'Конструктор' :
+          (GROUP_OF[key] || 'Настройки темы');
+        if (!filter && grp !== lastGroup) {
+          lastGroup = grp;
+          var gh = document.createElement('div');
+          gh.className = 'ed-group';
+          gh.textContent = grp;
+          listEl.appendChild(gh);
+        }
         var type = prop.Type;
         var val = currentValue(key, prop);
 
@@ -612,6 +624,11 @@
     'BorderWidth', 'Padding', 'TextSize', 'FontWeight', 'TextShadow', 'TextShadowColor', 'DonationStyle',
     'DonationBanner', 'DonationBannerText', 'DonationBannerPosition', 'ShowConfetti', 'EnableSnow', 'EnablePetals',
     'EnableStars', 'EnableMeteors', 'EnableBats', 'EnableFireworks'];
+
+  /* группы общих настроек — как в themegen/unify.py (v1.13) */
+  var PROP_GROUPS = [["Чат", ["HideMessages", "MaxMessages", "DeleteMessageText", "ShowEffect", "HideEffect", "Layout", "VerticalOffset", "VerticalHeight", "ChatAlign", "NewestOnTop", "ChatScale", "IdlePrompt", "IdleMinutes", "IdleSeconds", "IdleTexts"]], ["Текст и цвета", ["TextSize", "Font", "FontWeight", "LetterSpacing", "Color", "ColorUserName", "UseColorUserName", "AutoNameColor", "TextShadow", "TextShadowColor"]], ["Карточки", ["ShowServiceIcons", "ServiceIconStyle", "ShowAvatars", "AvatarSize", "AvatarShape", "ShowBadges", "ShowTimestamps", "BorderRadius", "BorderWidth", "BackgroundColor", "BackgroundOpacity", "AccentColor", "Padding", "MaxWidth", "AnimationSpeed"]], ["Донаты и события", ["ShowLive", "LiveTypeStyle", "LiveTypeColors", "DonationEffects", "DonationMinAmount", "ShowConfetti", "ShakeOnDonation", "GlitchDonations"]], ["Роли и фильтры", ["RoleBadges", "HighlightMentions", "MentionColor", "StreamerNames", "HideCommands", "HideBots", "BotNames"]], ["Декор", ["ThemeDecor", "EnableSnow", "SnowAmount", "EnableStars", "StarAmount", "EnableMeteors", "EnablePetals", "PetalAmount", "EnableLeaves", "LeavesAmount", "EnableRainfall", "RainfallAmount", "EnableBats", "BatAmount", "EnableFireworks", "FireworkRate"]], ["Звук", ["EnableSound", "SoundVolume", "SoundScheme"]], ["Производительность", ["MaxFPS", "LightMode"]]];
+  var GROUP_OF = {};
+  PROP_GROUPS.forEach(function (g) { g[1].forEach(function (k) { GROUP_OF[k] = g[0]; }); });
 
   function orderedKeys(m) {
     var keys = Object.keys(m.Properties);

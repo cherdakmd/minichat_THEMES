@@ -26,6 +26,7 @@ html, body {
 /* Окно Windows 95 */
 .win-window {
   margin: 6px;
+  max-width: var(--maxw, 100%);
   border-radius: var(--radius, 0px);
   background: #C0C0C0;
   color: #000;
@@ -266,3 +267,11 @@ html, body {
   font-size: 0.78em;
   flex: 0 0 auto;
 }
+
+/* единое выравнивание чата (ThemeFX v1.9): окно целиком у нужного края */
+html.fx-align-center .win-window { margin-left: auto; margin-right: auto; }
+html.fx-align-right .win-window { margin-left: auto; }
+html.fx-align-center body .win-window .messages,
+html.fx-align-right body .win-window .messages { text-align: left; }
+html.fx-align-center body .win-window .display_message,
+html.fx-align-right body .win-window .display_message { justify-content: flex-start; }

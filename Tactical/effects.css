@@ -391,3 +391,100 @@ html.fx-mentions .fx-mention.fx-nocard {
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
 }
+
+/* ---------- Единые настройки (ThemeFX v1.9) ---------- */
+
+/* «Декор темы» выключен: остаются только сообщения и Live-события.
+   data-fxd ставит effects.js на всё в #widget, что не содержит чата. */
+html.fx-nodeco [data-fxd],
+html.fx-nodeco .fx-deco:not(.fx-oneshot),
+html.fx-nodeco .fx-weather {
+  display: none !important;
+}
+
+/* донат ниже порога (или эффекты выключены) — без глитча */
+.fx-glitch .fx-don-quiet .text-message.highlighted:not(.deleted),
+.fx-glitch .fx-don-quiet.text-message.highlighted:not(.deleted) {
+  animation: none !important;
+}
+
+/* выравнивание чата: карточки по размеру текста, у нужного края */
+html.fx-align-left:not(.fx-layout-ticker) .messages,
+html.fx-align-left:not(.fx-layout-ticker) .live-events {
+  text-align: left;
+}
+
+html.fx-align-center:not(.fx-layout-ticker) .messages,
+html.fx-align-center:not(.fx-layout-ticker) .live-events {
+  text-align: center;
+}
+
+html.fx-align-right:not(.fx-layout-ticker) .messages,
+html.fx-align-right:not(.fx-layout-ticker) .live-events {
+  text-align: right;
+}
+
+html.fx-align-left:not(.fx-layout-ticker) .display_message { justify-content: flex-start; }
+html.fx-align-center:not(.fx-layout-ticker) .display_message { justify-content: center; }
+html.fx-align-right:not(.fx-layout-ticker) .display_message { justify-content: flex-end; }
+
+html.fx-align-left:not(.fx-layout-ticker) .div_message,
+html.fx-align-left:not(.fx-layout-ticker) .bubble,
+html.fx-align-center:not(.fx-layout-ticker) .div_message,
+html.fx-align-center:not(.fx-layout-ticker) .bubble,
+html.fx-align-right:not(.fx-layout-ticker) .div_message,
+html.fx-align-right:not(.fx-layout-ticker) .bubble {
+  width: auto !important;
+  text-align: left;
+}
+
+html.fx-align-left:not(.fx-layout-ticker) .div_message,
+html.fx-align-left:not(.fx-layout-ticker) .bubble {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+html.fx-align-center:not(.fx-layout-ticker) .div_message,
+html.fx-align-center:not(.fx-layout-ticker) .bubble {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+html.fx-align-right:not(.fx-layout-ticker) .div_message,
+html.fx-align-right:not(.fx-layout-ticker) .bubble {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+/* новые сообщения сверху: чат прижат к верху, лента растёт вниз */
+html.fx-newtop:not(.fx-layout-ticker) #widget {
+  top: 0;
+  bottom: auto !important;
+  padding-top: 6px;
+}
+
+html.fx-newtop:not(.fx-layout-ticker) .messages {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+html.fx-newtop:not(.fx-layout-ticker) .messages > .display_message {
+  flex: 0 0 auto;
+}
+
+html.fx-newtop.fx-layout-vertical #widget {
+  top: auto;
+  bottom: var(--fx-v-bottom, 20vh) !important;
+}
+
+html.fx-newtop.fx-layout-vertical .messages {
+  height: var(--fx-v-height, 45vh);
+  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 3em);
+  mask-image: linear-gradient(to top, transparent 0, #000 3em);
+}
+
+/* масштаб всего чата */
+html.fx-scaled #widget {
+  zoom: var(--fx-scale, 1);
+}

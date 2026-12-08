@@ -19,6 +19,8 @@ import subprocess
 import tarfile
 from urllib.parse import quote
 
+from unify import unify
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 FSRC = '/tmp/fsrc'
@@ -130,7 +132,7 @@ def make_manifest(d, ru, en, overrides, props, props_en):
             assert v['Value'] in [x['Value'] for x in v['Enumerate']], (k, v['Value'])
         newp[k] = v
     for k in keys[at:]:
-        newp[k] = m['Properties'][k]
+        newp.setdefault(k, m['Properties'][k])  # своё значение темы важнее эталона
     ekeys = list(e['Properties'])
     eat = ekeys.index('ShowLive') + 1 if 'ShowLive' in ekeys else len(ekeys)
     while eat < len(ekeys) and ekeys[eat] in FX_SHARED_AFTER_LIVE:
@@ -143,13 +145,13 @@ def make_manifest(d, ru, en, overrides, props, props_en):
             assert [x['Value'] for x in v['Enumerate']] == [x['Value'] for x in pd[k]['Enumerate']], k
         newe[k] = v
     for k in ekeys[eat:]:
-        newe[k] = e['Properties'][k]
+        newe.setdefault(k, e['Properties'][k])
     assert set(k for k, _ in props) == set(k for k, _ in props_en)
     m['Name'] = ru
     m['Icon'] = 'icon.svg'
-    m['Properties'] = newp
     e['Name'] = en
-    e['Properties'] = newe
+    # единый набор и порядок настроек всех тем (v1.13)
+    m['Properties'], e['Properties'] = unify(os.path.basename(os.path.normpath(d)), newp, newe)
     write(d, 'manifest.json', json.dumps(m, ensure_ascii=False, indent=2) + '\n', crlf=True)
     write(d, 'Localization/en.lng', json.dumps(e, ensure_ascii=False, indent=2) + '\n', crlf=True)
 
