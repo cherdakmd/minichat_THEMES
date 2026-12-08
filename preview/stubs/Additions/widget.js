@@ -121,7 +121,7 @@
 			case 'pause': Demo.paused = !!d.value; break;
 			case 'rate': Demo.rate = Number(d.value) || 1; break;
 			case 'clear': R().Messages.splice(0); break;
-			case 'trigger': Demo.trigger(d.kind); break;
+			case 'trigger': Demo.trigger(d.kind, d.liveType); break;
 			case 'idle':
 				if (typeof ThemeFX !== 'undefined' && ThemeFX.showIdle) ThemeFX.showIdle();
 				break;
@@ -213,10 +213,17 @@
 		return escapeHTML(words[Math.floor(Math.random() * words.length)]) + html;
 	}
 
+	// LiveType — как в API Minichat (Follow, Subscription, GiftSubscription, Raid…)
 	var LIVE_EVENTS = [
-		'⚡ ProstoMax оформил(а) подписку на канал!',
-		'🌟 Мария продлила подписку — 3 месяца подряд!',
-		'🎉 xX_Kotik_Xx поддержал(а) канал на Boosty!',
+		{ LiveType: 'Follow', EventText: 'NightOwl теперь отслеживает канал' },
+		{ LiveType: 'Subscription', EventText: 'ProstoMax оформил(а) подписку на канал!' },
+		{ LiveType: 'Subscription', EventText: 'Мария продлила подписку — 3 месяца подряд!' },
+		{ LiveType: 'GiftSubscription', EventText: 'Бородач подарил(а) 5 подписок чату' },
+		{ LiveType: 'Raid', EventText: 'Рейд от ZloyKot — 42 зрителя' },
+		{ LiveType: 'Reward', EventText: 'Lena_Pi получила награду «Гидратация» за баллы канала' },
+		{ LiveType: 'Support', EventText: 'xX_Kotik_Xx поддержал(а) канал на Boosty!' },
+		{ LiveType: 'Donation', EventText: 'Аноним задонатил 300 рублей' },
+		{ LiveType: 'WatchStreak', EventText: 'Пельмень смотрит стримы 10 дней подряд' },
 	];
 
 	var SERVICES = ['twitch', 'youtube', 'telegram', 'vk', 'trovo'];
@@ -347,7 +354,7 @@
 			setTimeout(function () { m.isDeleted = true; }, 1200 + Math.random() * 2500);
 		},
 
-		trigger: function (kind) {
+		trigger: function (kind, liveType) {
 			if (kind === 'donation') {
 				var idx = Math.floor(Math.random() * USERS.length);
 				this.pushMessage({
@@ -365,12 +372,16 @@
 					Text: '💰 Донат ' + (50 * (1 + Math.floor(Math.random() * 20))) + '₽ — ' + TEXTS[Math.floor(Math.random() * TEXTS.length)],
 				});
 			} else if (kind === 'live') {
+				// Demo.trigger('live', 'Raid') — событие конкретного типа
+				var pool = LIVE_EVENTS.filter(function (e) { return !liveType || e.LiveType === liveType; });
+				var ev = pool.length ? pool[Math.floor(Math.random() * pool.length)] : { LiveType: liveType, EventText: liveType };
 				this.pushMessage({
 					GUID: nextGUID(),
 					Time: new Date().toISOString(),
 					type: 'Live',
+					LiveType: ev.LiveType,
 					isDeleted: false,
-					EventText: LIVE_EVENTS[Math.floor(Math.random() * LIVE_EVENTS.length)],
+					EventText: ev.EventText,
 					Text: '',
 				});
 			}

@@ -100,6 +100,8 @@ def make_manifest(d, ru, en, overrides, props, props_en):
     # свойства темы — сразу после ShowLive (как у остальных тем)
     keys = list(m['Properties'])
     at = keys.index('ShowLive') + 1
+    while at < len(keys) and keys[at].startswith('LiveType'):
+        at += 1  # общие свойства ThemeFX v1.6 идут сразу за ShowLive
     newp, newe = {}, {}
     for k in keys[:at]:
         newp[k] = m['Properties'][k]
@@ -111,6 +113,8 @@ def make_manifest(d, ru, en, overrides, props, props_en):
         newp[k] = m['Properties'][k]
     ekeys = list(e['Properties'])
     eat = ekeys.index('ShowLive') + 1 if 'ShowLive' in ekeys else len(ekeys)
+    while eat < len(ekeys) and ekeys[eat].startswith('LiveType'):
+        eat += 1
     for k in ekeys[:eat]:
         newe[k] = e['Properties'][k]
     pd = dict(props)

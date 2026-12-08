@@ -1,12 +1,13 @@
 /* ============================================================
-   ThemeFX v1.5 — общая библиотека эффектов тем Minichat
+   ThemeFX v1.6 — общая библиотека эффектов тем Minichat
    Конфетти, глитч, ЗВУКОВЫЕ СХЕМЫ (WebAudio, без файлов),
    погода на фоне: снег / звёзды / метеоры / летучие мыши /
    фейерверки, авто-цвет ника по хешу имени,
    РЕЖИМЫ РАСКЛАДКИ (Layout): обычная / вертикальная (Shorts,
    TikTok) / лента в одну строку / компактная,
    ОГРАНИЧЕНИЕ FPS и ЛЁГКИЙ РЕЖИМ для слабых ПК,
-   ПОДСКАЗКИ В ТИШИНЕ («чат пуст — напишите!»).
+   ПОДСКАЗКИ В ТИШИНЕ («чат пуст — напишите!»),
+   ТИП LIVE-СОБЫТИЯ: значок и цвет (фоллов, подписка, подарок, рейд…).
    Подключается в index.html перед template.js:
      <link href="effects.css" rel="stylesheet">
      <script src="effects.js"></script>
@@ -936,6 +937,89 @@
 			vm.$watch(function () { return vm.LightMode; }, applyLite);
 	}
 
+	/* ---------- Live-события: тип, значок и цвет ----------
+	   Тип берётся из поля события (LiveType API Minichat: Follow, Subscription,
+	   GiftSubscription, Donation, Reward, Support, Host, Raid, Winner, Custom,
+	   WatchStreak, UnFollow), а если его нет — угадывается по тексту.
+	   Шаблон темы рисует значок так:
+	     <div class="live_event" :class="LiveClass(event)">
+	       <span class="fx-live-tag"><i></i><b>{{ LiveTag(event) }}</b></span>{{ FormattedMessage(event) }}
+	     </div>
+	   Вид — настройки LiveTypeStyle (icon / badge / off) и LiveTypeColors
+	   (types — свой цвет у каждого типа, theme — в цвет текста темы). */
+
+	var LIVE_LABELS = {
+		follow: 'Фоллов', unfollow: 'Отписка', sub: 'Подписка', gift: 'Подарок', donation: 'Донат',
+		reward: 'Награда', support: 'Поддержка', raid: 'Рейд', host: 'Хост', winner: 'Победа',
+		streak: 'Серия', custom: 'Событие'
+	};
+	var LIVE_TYPES = {
+		follow: 'follow', unfollow: 'unfollow', subscription: 'sub', giftsubscription: 'gift', donation: 'donation',
+		reward: 'reward', support: 'support', host: 'host', raid: 'raid', winner: 'winner', custom: 'custom',
+		watchstreak: 'streak'
+	};
+	// порядок важен: «отписка» раньше «подписки», «подарок» раньше «подписки»
+	var LIVE_WORDS = [
+		[/подар|gift/i, 'gift'],
+		[/рейд|raid/i, 'raid'],
+		[/(^|[^а-яё])хост|\bhost/i, 'host'],
+		[/отпис|unfollow/i, 'unfollow'],
+		[/подпис|\bsub/i, 'sub'],
+		[/отслежива|фоллов|фолов|follow/i, 'follow'],
+		[/донат|donat/i, 'donation'],
+		[/boosty|бусти|поддерж|support|\bbits|битс/i, 'support'],
+		[/наград|балл|reward|points/i, 'reward'],
+		[/побед|выиграл|winner/i, 'winner'],
+		[/streak|серия просмотров/i, 'streak']
+	];
+
+	function liveKind(ev) {
+		if (!ev) return 'custom';
+		var t = ev.LiveType || ev.liveType || ev.EventType || ev.eventType || (ev.Data && typeof ev.Data === 'object' && (ev.Data.LiveType || ev.Data.Type)) || '';
+		if (!t && ev.Type && ev.Type !== 'Live' && ev.Type !== 'Message') t = ev.Type;
+		t = String(t).toLowerCase().replace(/[^a-z]/g, '');
+		if (LIVE_TYPES[t]) return LIVE_TYPES[t];
+		var text = [ev.EventText, ev.Title, ev.Message, ev.Text].filter(function (x) { return typeof x === 'string'; }).join(' ');
+		for (var i = 0; i < LIVE_WORDS.length; i++)
+			if (LIVE_WORDS[i][0].test(text)) return LIVE_WORDS[i][1];
+		return 'custom';
+	}
+
+	var LIVE_STYLES = ['icon', 'badge', 'off'];
+
+	function applyLiveTypes() {
+		var vm = fx.vm;
+		if (!vm) return;
+		var root = document.documentElement;
+		var st = LIVE_STYLES.indexOf(vm.LiveTypeStyle) >= 0 ? vm.LiveTypeStyle : 'icon';
+		for (var i = 0; i < LIVE_STYLES.length; i++)
+			root.classList.toggle('fx-lt-' + LIVE_STYLES[i], LIVE_STYLES[i] === st);
+		root.classList.toggle('fx-lt-mono', vm.LiveTypeColors === 'theme');
+		root.style.setProperty('--fx-radius', (Number(vm.BorderRadius) || 0) + 'px');
+	}
+
+	function watchLiveTypes(vm) {
+		applyLiveTypes();
+		if (vm && typeof vm.$watch === 'function') {
+			vm.$watch(function () {
+				return [vm.LiveTypeStyle, vm.LiveTypeColors, vm.BorderRadius].join('|');
+			}, applyLiveTypes);
+		}
+	}
+
+	// методы для шаблонов тем — во всех компонентах (до монтирования приложения)
+	try {
+		var vueApp = (typeof app !== 'undefined') ? app : window.app;
+		if (vueApp && typeof vueApp.mixin === 'function') {
+			vueApp.mixin({
+				methods: {
+					LiveClass: function (ev) { return 'fx-lk fx-lk-' + liveKind(ev); },
+					LiveTag: function (ev) { return LIVE_LABELS[liveKind(ev)]; }
+				}
+			});
+		}
+	} catch (e) {}
+
 	/* ---------- Инициализация ---------- */
 
 	function init(vm) {
@@ -948,6 +1032,7 @@
 		try { watchLayout(vm); } catch (e) {}
 		try { watchPerf(vm); } catch (e) {}
 		try { watchIdle(vm); } catch (e) {}
+		try { watchLiveTypes(vm); } catch (e) {}
 		var w = ensureWeather();
 		if (w) {
 			fitCanvas(w.canvas);
@@ -965,6 +1050,8 @@
 		applyLayout: applyLayout,
 		showIdle: function () { return showIdle(true); },
 		hideIdle: hideIdle,
+		liveKind: liveKind,
+		LiveLabels: LIVE_LABELS,
 		Layouts: LAYOUTS,
 		Schemes: SCHEMES,
 		_glue: fx,
