@@ -241,7 +241,7 @@
 	];
 	var MENTIONS = ['@стример привет! Как настроение?', 'стример, а когда следующий стрим?', '@стример спасибо за стрим!'];
 
-	var SERVICES = ['twitch', 'youtube', 'telegram', 'vk', 'trovo'];
+	var SERVICES = ['twitch', 'twitch', 'twitch', 'youtube', 'youtube', 'vkplay', 'vkplay', 'kick', 'telegram', 'vk', 'trovo', 'rutube', 'goodgame'];
 	var BADGES = ['mod', 'sub', 'vip', 'prime'];
 
 	var guid = 0;

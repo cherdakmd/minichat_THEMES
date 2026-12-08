@@ -504,6 +504,27 @@
       "Label": "Bot usernames (comma-separated)",
       "Value": "Nightbot, Moobot, StreamElements, Streamlabs, Fossabot, Wizebot, Sery_Bot, CommanderRoot"
     },
+    "ServiceIconStyle": {
+      "Label": "Service icon style",
+      "Enumerate": [
+        {
+          "Value": "badge",
+          "Label": "Brand-colour tile"
+        },
+        {
+          "Value": "color",
+          "Label": "Logo in brand colour"
+        },
+        {
+          "Value": "theme",
+          "Label": "Theme text colour"
+        },
+        {
+          "Value": "original",
+          "Label": "As in Minichat"
+        }
+      ]
+    },
     "FontFace": {
       "Label": "Font",
       "Enumerate": [
@@ -546,8 +567,125 @@
         {
           "Value": "caveat",
           "Label": "Caveat — handwritten"
+        },
+        {
+          "Value": "onest",
+          "Label": "Onest — modern, clean"
+        },
+        {
+          "Value": "comfortaa",
+          "Label": "Comfortaa — soft, cosy"
+        },
+        {
+          "Value": "unbounded",
+          "Label": "Unbounded — wide, bold"
+        },
+        {
+          "Value": "tektur",
+          "Label": "Tektur — cyberpunk"
+        },
+        {
+          "Value": "press",
+          "Label": "Press Start 2P — 8-bit"
+        },
+        {
+          "Value": "ruslan",
+          "Label": "Ruslan Display — Old Russian"
+        },
+        {
+          "Value": "neucha",
+          "Label": "Neucha — simple handwriting"
+        },
+        {
+          "Value": "marck",
+          "Label": "Marck Script — calligraphy"
         }
       ]
+    },
+    "NameFont": {
+      "Label": "Username font",
+      "Enumerate": [
+        {
+          "Value": "same",
+          "Label": "Same as the text"
+        },
+        {
+          "Value": "rubik",
+          "Label": "Rubik — rounded sans"
+        },
+        {
+          "Value": "jost",
+          "Label": "Jost — geometric"
+        },
+        {
+          "Value": "exo2",
+          "Label": "Exo 2 — techy"
+        },
+        {
+          "Value": "oswald",
+          "Label": "Oswald — condensed poster"
+        },
+        {
+          "Value": "russo",
+          "Label": "Russo One — sporty"
+        },
+        {
+          "Value": "pixel",
+          "Label": "Pixelify Sans — pixel"
+        },
+        {
+          "Value": "mono",
+          "Label": "JetBrains Mono — monospace"
+        },
+        {
+          "Value": "lora",
+          "Label": "Lora — bookish serif"
+        },
+        {
+          "Value": "yeseva",
+          "Label": "Yeseva One — elegant display"
+        },
+        {
+          "Value": "caveat",
+          "Label": "Caveat — handwritten"
+        },
+        {
+          "Value": "onest",
+          "Label": "Onest — modern, clean"
+        },
+        {
+          "Value": "comfortaa",
+          "Label": "Comfortaa — soft, cosy"
+        },
+        {
+          "Value": "unbounded",
+          "Label": "Unbounded — wide, bold"
+        },
+        {
+          "Value": "tektur",
+          "Label": "Tektur — cyberpunk"
+        },
+        {
+          "Value": "press",
+          "Label": "Press Start 2P — 8-bit"
+        },
+        {
+          "Value": "ruslan",
+          "Label": "Ruslan Display — Old Russian"
+        },
+        {
+          "Value": "neucha",
+          "Label": "Neucha — simple handwriting"
+        },
+        {
+          "Value": "marck",
+          "Label": "Marck Script — calligraphy"
+        }
+      ]
+    },
+    "CustomFont": {
+      "Label": "Your own installed font (name, e.g. Comic Sans MS) — overrides the choice above",
+      "Value": ""
     },
     "CardStyle": {
       "Label": "Card style",
@@ -621,6 +759,51 @@
         {
           "Value": "waves",
           "Label": "Waves"
+        },
+        {
+          "Value": "checker",
+          "Label": "Checkerboard"
+        },
+        {
+          "Value": "cross",
+          "Label": "Diagonal grid"
+        },
+        {
+          "Value": "zigzag",
+          "Label": "Zigzag"
+        },
+        {
+          "Value": "confetti",
+          "Label": "Confetti"
+        },
+        {
+          "Value": "ruled",
+          "Label": "Ruled lines, like a notebook"
+        }
+      ]
+    },
+    "ChatBackdrop": {
+      "Label": "Backdrop behind the chat",
+      "Enumerate": [
+        {
+          "Value": "none",
+          "Label": "None — transparent"
+        },
+        {
+          "Value": "shade",
+          "Label": "Dark fade from the bottom (for bright games)"
+        },
+        {
+          "Value": "vignette",
+          "Label": "Vignette"
+        },
+        {
+          "Value": "glow",
+          "Label": "Accent glow from the bottom"
+        },
+        {
+          "Value": "solid",
+          "Label": "Solid, card colour"
         }
       ]
     },
@@ -713,6 +896,7 @@
     "BatAmount": "Bat count",
     "EnableFireworks": "Fireworks",
     "FireworkRate": "Firework rate",
+    "EnableMeteors": "Shooting stars (meteors)",
     "BorderRadius": "Corner rounding",
     "BorderWidth": "Border width",
     "BackgroundColor": "Message background color",

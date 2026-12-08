@@ -373,3 +373,21 @@ html.fx-mentions .fx-mention.fx-nocard {
   outline: 0.15em solid var(--fx-mention, var(--accent, #FFC83D));
   outline-offset: 0.1em;
 }
+
+/* ---------- Значки площадок (ThemeFX v1.8) ---------- */
+/* src подменяет effects.js; размеры и отступы — из темы */
+.service-icon img.fx-svc {
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+/* режим «цвет темы»: логотип — маска, цвет — текущий цвет текста */
+.service-icon img.fx-svc-theme {
+  background-color: var(--fx-si-color, currentColor);
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}

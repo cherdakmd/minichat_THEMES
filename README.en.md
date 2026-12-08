@@ -184,7 +184,7 @@ Every theme is a ready folder: **copy it → pick it in Minichat → go live.**
 | <img src="Abyss/icon.svg" width="40"> | **Abyss** | 🕯️ underground kingdom | dark cards with a thin ornament, glowing spores, soul vessel and masks (fill with messages, crack in silence), lantern on Live events, donation: the donor name as an area title, Cormorant SC + Cormorant Garamond |
 | <img src="Corporate/icon.svg" width="40"> | **Corporate** | 💼 work messenger | white work-chat cards, every viewer gets a “department” (sales, accounting, HR…), per-minute “chat engagement” chart, company plate, Live events as meeting reminders, donation: “Employee of the month”, IBM Plex Sans |
 | <img src="Mono/icon.svg" width="40"> | **Monospace** | ⌨️ plain terminal | a clean log without boxes or animations, three line formats (IRC / shell / log), 5 palettes (mono, Gruvbox, Solarized, phosphor, light), username colours, line numbers, terminal window, prompt cursor, donation: inverted line and “visual bell”, IBM Plex Mono |
-| <img src="Custom/icon.svg" width="40"> | **Constructor** | 🛠 build your own theme | a theme made of settings: 10 fonts, 7 card styles (box, glass, outline, bubble, sticker, bar, no box), fill and pattern, username look and position, 6 donation looks (glow, rainbow, gold, pulse, neon), thank-you banner, snow / sakura / stars / bats / fireworks; in the online gallery: 9 presets and a ready-made theme .zip under your own name |
+| <img src="Custom/icon.svg" width="40"> | **Constructor** | 🛠 build your own theme | a theme made of settings: 18 fonts + any installed font, a separate username font, 7 card styles (box, glass, outline, bubble, sticker, bar, no box), fill and 10 patterns, a backdrop behind the chat, username look and position, 6 donation looks (glow, rainbow, gold, pulse, neon), thank-you banner, snow / sakura / stars / meteors / bats / fireworks; in the online gallery: 14 presets, your own presets, import and a ready-made theme .zip under your own name |
 | <img src="Dos/icon.svg" width="40"> | **DOS** | classic | the original theme — format reference (FixedSys Excelsior, typed.js) |
 
 </details>
@@ -224,6 +224,7 @@ letter spacing, message limit and lifetime, entry and exit effects.
 | ❄️ **Snowfall** in any theme | 🌸 **Sakura petals** in any theme | 🦇 **Bats** and 🎆 **fireworks** |
 | 🎞 **FPS cap** for effects — 60 / 30 / 20 / 15 | 🐢 **Light mode** for weak PCs — background animations paused | 💤 **Quiet-chat prompt** — "The chat is empty — say something!" |
 | 🏷 **Live event icons** — follow, sub, gift, raid, reward each get their own icon and colour | 🛡 **Role badges** — streamer, moderator, VIP, first-timer | 📣 **Mentions of the streamer** highlighted; **!commands and bots** hidden with one checkbox |
+| 📺 **Platform icons** — consistent Twitch, YouTube, VK Video Live, Kick, Telegram… logos | | |
 
 Plus signature effects: stars and meteors in Space, static in CRT, a CHAT vs DONATIONS scoreboard in Stadium, a radar in Tactical HUD…
 
@@ -244,6 +245,13 @@ support (Boosty etc.), raid, host, giveaway win, watch streak. Icon only / icon 
 
 <p align="center"><img src="docs/chat-roles.jpg" width="760" alt="Role badges and mention highlight: Winter and Comic"></p>
 
+**📺 Platform icons** — instead of Minichat's pictures the theme draws neat platform logos of one size and style:
+Twitch, YouTube (and Shorts), VK and VK Video Live, Kick, Telegram, Discord, Steam, Boosty, OK, Facebook, plus brand-colour
+monograms for Trovo, Rutube, GoodGame, Nuum, DonationAlerts and others. Four looks: **brand-colour tile** (default),
+**logo in brand colour**, **theme text colour** (default in Matrix, Game Boy, CRT, DOS and other strict palettes) and **as in Minichat**.
+
+<p align="center"><img src="docs/service-icons.jpg" width="820" alt="Platform icons: tile, brand colour, theme colour, as in Minichat"></p>
+
 **🐢 Weak PC?** Turn on "Light mode": endless background animations (leaves, Matrix rain, static, flicker) are paused,
 snow and confetti are halved and capped at 20 frames per second. "Effects frame rate" defaults to 30 — looks the same, half the CPU.
 
@@ -257,18 +265,24 @@ The **"🎛 Editor"** button opens a panel with every theme setting:
 - tweak sliders, colors, shadows, snow — changes apply **instantly**;
 - **🎲 Random** — randomize the style in one click;
 - **⬇️ manifest.json** — download your tuned config and drop it into the theme folder;
-- **📥 Import** — load an existing manifest.json (button or drag & drop) and keep editing;
+- **📥 Import** — load a manifest.json or a downloaded theme archive (.zip) — button or drag & drop — and keep editing;
 - **🔗 Preset link** — settings are encoded in the URL, easy to share;
 - **📦 Download theme (.zip)** — the whole theme folder with your settings and your own name: unzip it into Minichat's themes folder and you're done.
 
 ### 🛠 Build your own theme
 
 The **[Constructor](https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Custom)** theme is a kit rather than a finished style.
-Pick a font (10 options with Cyrillic), a card style (box, frosted glass, outline, messenger bubble, sticker, accent bar,
-no box), fill and pattern, username look, donation look (glow, rainbow, gold, pulse, neon), a thank-you banner and
+Pick a font (18 options with Cyrillic — or any font installed on your PC, by name; the username can use a different font),
+a card style (box, frosted glass, outline, messenger bubble, sticker, accent bar, no box), fill and pattern (dots, grid,
+stripes, waves, checkerboard, diagonal grid, zigzag, confetti, ruled lines), a backdrop behind the chat (dark fade for bright
+games, vignette, accent glow, solid), username look, donation look (glow, rainbow, gold, pulse, neon), a thank-you banner and
 background decor, then download a ready-made theme archive under your own name. No code at all.
 
-9 presets to start from: Basic, Neon, Pastel, Notebook, Pixel, Glass, Minimal, Strict, Magazine.
+14 presets to start from: Basic, Neon, Pastel, Notebook, Pixel, Glass, Minimal, Strict, Magazine, Cyberpunk, Cosy, 8-bit,
+Fairy tale, Over the game.
+
+- **⭐ My presets** — save good settings under your own name (stored in the browser) and switch between them in one click;
+- **📥 Import .zip** — drop your downloaded theme archive on the panel: settings and name come back, keep refining.
 
 <p align="center"><img src="docs/constructor.jpg" width="820" alt="Theme constructor in the online gallery"></p>
 
@@ -313,6 +327,7 @@ ThemeName/
 
 Full spec — **[docs/THEME_FORMAT.md](docs/THEME_FORMAT.md)** (in Russian). Gallery screenshot: `node .github/scripts/screenshots.js ThemeName`.
 All fonts are free (SIL OFL and similar) — see the list in the [Russian README](README.md).
+Platform logos (Twitch, YouTube, VK, Kick…) come from [Simple Icons](https://simpleicons.org) (CC0); trademarks belong to their owners.
 
 ## 💜 Author & support
 

@@ -265,6 +265,24 @@ CSS-переменные `--fx-lc` и `--fx-li` (SVG-маска), их можн�
 html.fx-mentions .fx-mention .div_message { outline-style: dashed; }
 ```
 
+## Значки площадок (ThemeFX v1.8)
+
+Свойство `ServiceIconStyle` (Select, сразу после `BotNames`): `badge` — белый логотип на плашке цвета площадки,
+`color` — логотип цветом площадки, `theme` — логотип цветом текста сообщения, `original` — картинки Minichat.
+
+ThemeFX находит `<img>` внутри `.service-icon` (стандартная разметка: `<img :src="'../../Images/' + message.Service + '.png'">`),
+по имени файла определяет площадку и подменяет `src` на встроенный SVG. Размер, отступы и фильтры темы
+(`image-rendering: pixelated`, `grayscale`) продолжают работать — пишите их для `.service-icon img`, как раньше.
+Неизвестные площадки остаются с картинкой Minichat. Классы: `img.fx-svc`, в режиме `theme` ещё `fx-svc-theme`
+(логотип — маска, цвет — `background-color`; свой цвет можно задать переменной `--fx-si-color`).
+
+```css
+.service-icon img.fx-svc { height: 1.2em; }
+html .service-icon img.fx-svc-theme { --fx-si-color: var(--accent); }
+```
+
+Новое общее свойство во все темы добавляет `python3 .github/scripts/add_shared_prop.py` (см. описание в файле).
+
 Общие файлы ThemeFX во всех темах одинаковые. Правят их в `Autumn/`, а затем копируют во все темы командой
 `python3 .github/scripts/sync_effects.py` (CI проверяет это через `--check`).
 

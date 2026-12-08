@@ -504,6 +504,27 @@
       "Label": "Bot usernames (comma-separated)",
       "Value": "Nightbot, Moobot, StreamElements, Streamlabs, Fossabot, Wizebot, Sery_Bot, CommanderRoot"
     },
+    "ServiceIconStyle": {
+      "Label": "Service icon style",
+      "Enumerate": [
+        {
+          "Value": "badge",
+          "Label": "Brand-colour tile"
+        },
+        {
+          "Value": "color",
+          "Label": "Logo in brand colour"
+        },
+        {
+          "Value": "theme",
+          "Label": "Theme text colour"
+        },
+        {
+          "Value": "original",
+          "Label": "As in Minichat"
+        }
+      ]
+    },
     "SkewRows": "Skewed cards (cyber style)",
     "ShowGlitchTitle": "Glitch title",
     "HeaderText": "Title text",

@@ -22,11 +22,22 @@ FONTS = [
     ('lora',    'Lora — книжный с засечками',      'Lora',           'lora',           [400, 700], 'serif'),
     ('yeseva',  'Yeseva One — изящный, заголовки', 'Yeseva One',     'yeseva-one',     [400],      'serif'),
     ('caveat',  'Caveat — рукописный',             'Caveat',         'caveat',         [400, 700], 'cursive'),
+    ('onest',   'Onest — современный, чистый',     'Onest',          'onest',          [400, 700], 'sans-serif'),
+    ('comfortaa', 'Comfortaa — мягкий, уютный',    'Comfortaa',      'comfortaa',      [400, 700], 'sans-serif'),
+    ('unbounded', 'Unbounded — широкий, броский',  'Unbounded',      'unbounded',      [400, 700], 'sans-serif'),
+    ('tektur',  'Tektur — киберпанк',              'Tektur',         'tektur',         [400, 700], 'sans-serif'),
+    ('press',   'Press Start 2P — 8-бит',          'Press Start 2P', 'press-start-2p', [400],      'monospace'),
+    ('ruslan',  'Ruslan Display — старорусский',   'Ruslan Display', 'ruslan-display', [400],      'serif'),
+    ('neucha',  'Neucha — от руки, простой',       'Neucha',         'neucha',         [400],      'cursive'),
+    ('marck',   'Marck Script — каллиграфия',      'Marck Script',   'marck-script',   [400],      'cursive'),
 ]
 FONTS_EN = {
     'rubik': 'Rubik — rounded sans', 'jost': 'Jost — geometric', 'exo2': 'Exo 2 — techy', 'oswald': 'Oswald — condensed poster',
     'russo': 'Russo One — sporty', 'pixel': 'Pixelify Sans — pixel', 'mono': 'JetBrains Mono — monospace',
     'lora': 'Lora — bookish serif', 'yeseva': 'Yeseva One — elegant display', 'caveat': 'Caveat — handwritten',
+    'onest': 'Onest — modern, clean', 'comfortaa': 'Comfortaa — soft, cosy', 'unbounded': 'Unbounded — wide, bold',
+    'tektur': 'Tektur — cyberpunk', 'press': 'Press Start 2P — 8-bit', 'ruslan': 'Ruslan Display — Old Russian',
+    'neucha': 'Neucha — simple handwriting', 'marck': 'Marck Script — calligraphy',
 }
 
 CARDS = [('solid', 'Плашка'), ('glass', 'Матовое стекло'), ('outline', 'Только рамка'), ('bubble', 'Пузырь мессенджера'),
@@ -35,8 +46,16 @@ CARDS_EN = [('solid', 'Box'), ('glass', 'Frosted glass'), ('outline', 'Outline o
             ('sticker', 'Sticker with hard shadow'), ('line', 'Accent bar on the left'), ('none', 'No box, text only')]
 FILLS = [('flat', 'Ровный цвет'), ('gradient', 'Градиент в цвет акцента'), ('duo', 'Акцент сверху вниз')]
 FILLS_EN = [('flat', 'Flat colour'), ('gradient', 'Gradient to the accent'), ('duo', 'Accent top to bottom')]
-PATTERNS = [('none', 'Нет'), ('dots', 'Точки'), ('grid', 'Клетка'), ('stripes', 'Полосы'), ('waves', 'Волны')]
-PATTERNS_EN = [('none', 'None'), ('dots', 'Dots'), ('grid', 'Grid'), ('stripes', 'Stripes'), ('waves', 'Waves')]
+PATTERNS = [('none', 'Нет'), ('dots', 'Точки'), ('grid', 'Клетка'), ('stripes', 'Полосы'), ('waves', 'Волны'),
+            ('checker', 'Шахматка'), ('cross', 'Косая клетка'), ('zigzag', 'Зигзаг'), ('confetti', 'Конфетти'),
+            ('ruled', 'Линейка, как в тетради')]
+PATTERNS_EN = [('none', 'None'), ('dots', 'Dots'), ('grid', 'Grid'), ('stripes', 'Stripes'), ('waves', 'Waves'),
+               ('checker', 'Checkerboard'), ('cross', 'Diagonal grid'), ('zigzag', 'Zigzag'), ('confetti', 'Confetti'),
+               ('ruled', 'Ruled lines, like a notebook')]
+BACKDROPS = [('none', 'Нет — прозрачный'), ('shade', 'Затемнение снизу (для яркой игры)'), ('vignette', 'Виньетка по краям'),
+             ('glow', 'Свечение акцента снизу'), ('solid', 'Сплошной фон цвета карточек')]
+BACKDROPS_EN = [('none', 'None — transparent'), ('shade', 'Dark fade from the bottom (for bright games)'),
+                ('vignette', 'Vignette'), ('glow', 'Accent glow from the bottom'), ('solid', 'Solid, card colour')]
 NAMES = [('plain', 'Цветной текст'), ('pill', 'Плашка цвета ника'), ('underline', 'Подчёркнутый акцентом')]
 NAMES_EN = [('plain', 'Coloured text'), ('pill', 'Pill in the username colour'), ('underline', 'Accent underline')]
 NAMEPOS = [('inline', 'В строку с текстом'), ('above', 'Над текстом')]
@@ -68,9 +87,12 @@ make_manifest(d, 'Конструктор', 'Constructor', {
     'GlitchDonations': False, 'ShowConfetti': True, 'EnableSnow': False,
 }, [
     ('FontFace', select('Шрифт', 'rubik', [(f[0], f[1]) for f in FONTS])),
+    ('NameFont', select('Шрифт ника', 'same', [('same', 'Как у текста')] + [(f[0], f[1]) for f in FONTS])),
+    ('CustomFont', text('Свой шрифт с ПК (название, например Comic Sans MS) — вместо выбранного', '')),
     ('CardStyle', select('Стиль карточки', 'solid', CARDS)),
     ('CardFill', select('Заливка карточки', 'gradient', FILLS)),
     ('CardPattern', select('Узор на карточке', 'none', PATTERNS)),
+    ('ChatBackdrop', select('Фон за чатом', 'none', BACKDROPS)),
     ('NameLook', select('Вид ника', 'plain', NAMES)),
     ('NamePosition', select('Положение ника', 'inline', NAMEPOS)),
     ('DonationStyle', select('Сообщение с донатом', 'glow', DONS)),
@@ -85,11 +107,15 @@ make_manifest(d, 'Конструктор', 'Constructor', {
     ('BatAmount', slider('Количество мышей', 3, 1, 10)),
     ('EnableFireworks', toggle('Фейерверки на фоне', False)),
     ('FireworkRate', slider('Частота фейерверков', 3, 1, 10)),
+    ('EnableMeteors', toggle('Падающие звёзды (метеоры)', False)),
 ], [
     ('FontFace', en_select('Font', [(f[0], FONTS_EN[f[0]]) for f in FONTS])),
+    ('NameFont', en_select('Username font', [('same', 'Same as the text')] + [(f[0], FONTS_EN[f[0]]) for f in FONTS])),
+    ('CustomFont', en_text('Your own installed font (name, e.g. Comic Sans MS) — overrides the choice above', '')),
     ('CardStyle', en_select('Card style', CARDS_EN)),
     ('CardFill', en_select('Card fill', FILLS_EN)),
     ('CardPattern', en_select('Card pattern', PATTERNS_EN)),
+    ('ChatBackdrop', en_select('Backdrop behind the chat', BACKDROPS_EN)),
     ('NameLook', en_select('Username style', NAMES_EN)),
     ('NamePosition', en_select('Username position', NAMEPOS_EN)),
     ('DonationStyle', en_select('Donation message', DONS_EN)),
@@ -104,6 +130,7 @@ make_manifest(d, 'Конструктор', 'Constructor', {
     ('BatAmount', 'Bat count'),
     ('EnableFireworks', 'Fireworks'),
     ('FireworkRate', 'Firework rate'),
+    ('EnableMeteors', 'Shooting stars (meteors)'),
 ])
 
 make_index(d, 'Конструктор', '', '''            <div class="fx-deco fx-oneshot cu-banner" v-if="FlashOn && DonationBanner !== false" :key="FlashKey" :style="TextStyle" aria-hidden="true"><b>{{ CuDonor || 'Донатер' }}</b><span>{{ DonationBannerText || 'спасибо за донат!' }}</span></div>
@@ -134,13 +161,20 @@ make_template(d, '#7C5CFF',
 \tvar OPTS = {
 \t\tcard: ['solid', 'glass', 'outline', 'bubble', 'sticker', 'line', 'none'],
 \t\tfill: ['flat', 'gradient', 'duo'],
-\t\tpat: ['none', 'dots', 'grid', 'stripes', 'waves'],
+\t\tpat: ['none', 'dots', 'grid', 'stripes', 'waves', 'checker', 'cross', 'zigzag', 'confetti', 'ruled'],
+\t\tbd: ['none', 'shade', 'vignette', 'glow', 'solid'],
 \t\tname: ['plain', 'pill', 'underline'],
 \t\tnp: ['inline', 'above'],
 \t\tdon: ['glow', 'rainbow', 'gold', 'pulse', 'neon', 'plain'],
 \t\tbp: ['top', 'center', 'chat']
 \t};
-\tvar DEF = { card: 'solid', fill: 'gradient', pat: 'none', name: 'plain', np: 'inline', don: 'glow', bp: 'top' };
+\tvar DEF = { card: 'solid', fill: 'gradient', pat: 'none', bd: 'none', name: 'plain', np: 'inline', don: 'glow', bp: 'top' };
+
+\t/* Свой шрифт с ПК: только безопасные символы, запасной — выбранный из набора */
+\tfunction fontStack(own, base) {
+\t\town = String(own || '').replace(/[^0-9A-Za-zА-Яа-яЁё _.\-]/g, '').trim().slice(0, 60);
+\t\treturn own ? \"'\" + own + \"', \" + base : base;
+\t}
 
 \t/* Тёмный или светлый текст поверх цвета (по яркости) */
 \tfunction onColor(hex) {
@@ -154,7 +188,8 @@ make_template(d, '#7C5CFF',
     donation='''\t\tvm.$nextTick(function () { vm.CuDonor = lastDonor(vm); });
 \t\tif (vm.DonationBanner !== false) flash(vm, 3800);''',
     data=''', CuDonor: \'\'''',
-    style='''style['--font'] = FONTS[this.FontFace] || FONTS.rubik;
+    style='''style['--font'] = fontStack(this.CustomFont, FONTS[this.FontFace] || FONTS.rubik);
+\t\t\t\tstyle['--name-font'] = FONTS[this.NameFont] || null;
 \t\t\t\tstyle['--accent-soft'] = hexToRgba(this.AccentColor || '#7C5CFF', 0.26);
 \t\t\t\tstyle['--accent-line'] = hexToRgba(this.AccentColor || '#7C5CFF', 0.22);
 \t\t\t\tstyle['--on-accent'] = onColor(this.AccentColor || '#7C5CFF');
@@ -173,16 +208,21 @@ make_template(d, '#7C5CFF',
 \t\t\tvar apply = function () {
 \t\t\t\tvar cl = document.documentElement.classList;
 \t\t\t\tvar cur = { card: pick('card', self.CardStyle), fill: pick('fill', self.CardFill), pat: pick('pat', self.CardPattern),
+\t\t\t\t\tbd: pick('bd', self.ChatBackdrop),
 \t\t\t\t\tname: pick('name', self.NameLook), np: pick('np', self.NamePosition), don: pick('don', self.DonationStyle),
 \t\t\t\t\tbp: pick('bp', self.DonationBannerPosition) };
 \t\t\t\tObject.keys(OPTS).forEach(function (kind) {
 \t\t\t\t\tOPTS[kind].forEach(function (v) { cl.toggle('cu-' + kind + '-' + v, cur[kind] === v); });
 \t\t\t\t});
+\t\t\t\t// фон за чатом рисуется на body — ему нужны цвета темы
+\t\t\t\tvar rs = document.documentElement.style;
+\t\t\t\trs.setProperty('--cu-bd', self.BackgroundColor || '#15131F');
+\t\t\t\trs.setProperty('--cu-bd-accent', hexToRgba(self.AccentColor || '#7C5CFF', 0.45));
 \t\t\t};
 \t\t\tapply();
 \t\t\tthis.$watch(function () {
 \t\t\t\treturn [self.CardStyle, self.CardFill, self.CardPattern, self.NameLook, self.NamePosition,
-\t\t\t\t\tself.DonationStyle, self.DonationBannerPosition].join('|');
+\t\t\t\t\tself.DonationStyle, self.DonationBannerPosition, self.ChatBackdrop, self.BackgroundColor, self.AccentColor].join('|');
 \t\t\t}, apply);''')
 
 css = '''
@@ -237,6 +277,71 @@ html.cu-pat-waves .div_message,
 html.cu-pat-waves .live_event {
   --cu-pat: radial-gradient(circle at 50%% 120%%, transparent 6px, var(--accent-line) 6.5px 7.5px, transparent 8px);
   --cu-patsize: 16px 9px;
+}
+
+html.cu-pat-checker .div_message,
+html.cu-pat-checker .live_event {
+  --cu-pat: conic-gradient(var(--accent-line) 25%%, transparent 0 50%%, var(--accent-line) 0 75%%, transparent 0);
+  --cu-patsize: 14px 14px;
+}
+
+html.cu-pat-cross .div_message,
+html.cu-pat-cross .live_event {
+  --cu-pat: repeating-linear-gradient(45deg, var(--accent-line) 0 1px, transparent 1px 10px),
+    repeating-linear-gradient(-45deg, var(--accent-line) 0 1px, transparent 1px 10px);
+  --cu-patsize: auto, auto;
+}
+
+html.cu-pat-zigzag .div_message,
+html.cu-pat-zigzag .live_event {
+  --cu-pat: linear-gradient(135deg, transparent 40%%, var(--accent-line) 40%% 60%%, transparent 60%%),
+    linear-gradient(45deg, transparent 40%%, var(--accent-line) 40%% 60%%, transparent 60%%);
+  --cu-patsize: 12px 12px, 12px 12px;
+}
+
+html.cu-pat-confetti .div_message,
+html.cu-pat-confetti .live_event {
+  --cu-pat: radial-gradient(circle at 20%% 30%%, var(--accent-line) 1.6px, transparent 2.2px),
+    radial-gradient(circle at 70%% 15%%, var(--accent-soft) 2.4px, transparent 3px),
+    radial-gradient(circle at 55%% 75%%, var(--accent-line) 1.2px, transparent 1.8px),
+    radial-gradient(circle at 90%% 60%%, var(--accent-soft) 1.8px, transparent 2.4px);
+  --cu-patsize: 34px 30px, 34px 30px, 34px 30px, 34px 30px;
+}
+
+html.cu-pat-ruled .div_message,
+html.cu-pat-ruled .live_event {
+  --cu-pat: linear-gradient(transparent calc(1.35em - 1px), var(--accent-line) 0);
+  --cu-patsize: 100%% 1.35em;
+}
+
+/* ---------- Фон за чатом (на body, под всеми слоями) ---------- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  display: none;
+}
+
+html.cu-bd-shade body::before {
+  display: block;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.35) 45%%, transparent 85%%);
+}
+
+html.cu-bd-vignette body::before {
+  display: block;
+  background: radial-gradient(ellipse at center, transparent 45%%, rgba(0, 0, 0, 0.7) 100%%);
+}
+
+html.cu-bd-glow body::before {
+  display: block;
+  background: radial-gradient(120%% 60%% at 50%% 105%%, var(--cu-bd-accent), transparent 70%%);
+}
+
+html.cu-bd-solid body::before {
+  display: block;
+  background: var(--cu-bd, #15131F);
 }
 
 /* ---------- Стили карточек ---------- */
@@ -309,6 +414,7 @@ html.cu-card-none .live_event {
 /* ---------- Ник ---------- */
 .username {
   font-weight: 700;
+  font-family: var(--name-font, inherit);
 }
 
 html.cu-np-inline .username::after {

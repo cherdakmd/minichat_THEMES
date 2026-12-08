@@ -621,6 +621,29 @@
       "Label": "Ники ботов (через запятую)",
       "Value": "Nightbot, Moobot, StreamElements, Streamlabs, Fossabot, Wizebot, Sery_Bot, CommanderRoot"
     },
+    "ServiceIconStyle": {
+      "Type": "Select",
+      "Label": "Вид значков площадок",
+      "Value": "badge",
+      "Enumerate": [
+        {
+          "Value": "badge",
+          "Label": "Плашка цвета площадки"
+        },
+        {
+          "Value": "color",
+          "Label": "Логотип цветом площадки"
+        },
+        {
+          "Value": "theme",
+          "Label": "В цвет текста темы"
+        },
+        {
+          "Value": "original",
+          "Label": "Как в Minichat"
+        }
+      ]
+    },
     "TeamColors": {
       "Type": "Toggle",
       "Label": "Ники в цветах двух команд",
