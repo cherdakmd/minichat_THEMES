@@ -196,6 +196,38 @@ html.fx-lite .my-heavy-layer { display: none; }   /* что ещё убрать 
 
 Для отладки: `ThemeFX.showIdle()` / `ThemeFX.hideIdle()`; в онлайн-превью — кнопка «💤 Тишина».
 
+## Значки Live-событий (ThemeFX v1.6)
+
+Свойства стоят в манифесте сразу после `ShowLive` (свойства самой темы — за ними):
+
+| Свойство | Тип | По умолчанию | Что делает |
+|---|---|---|---|
+| `LiveTypeStyle` | Select | `icon` | `icon` — цветной значок типа; `badge` — значок с подписью («Рейд», «Подписка»…); `off` — без значка |
+| `LiveTypeColors` | Select | `types` | `types` — свой цвет у каждого типа; `theme` — значок в цвет текста события (так по умолчанию у монохромных тем) |
+
+Разметка Live-события в `index.html`:
+
+```html
+<div class="live_event" v-for="event in LiveEvents" v-bind:key="event.GUID" :class="LiveClass(event)"><span class="fx-live-tag"><i></i><b>{{ LiveTag(event) }}</b></span>{{ FormattedMessage(event) }}</div>
+```
+
+`LiveClass` / `LiveTag` — глобальные методы, их добавляет `effects.js`. Тип берётся из `LiveType`
+события (типы API Minichat: `Follow`, `UnFollow`, `Subscription`, `GiftSubscription`, `Donation`, `Reward`,
+`Support`, `Host`, `Raid`, `Winner`, `Custom`, `WatchStreak`), а если поля нет — угадывается по тексту
+(«подписк…», «подарил…», «рейд…»). Элемент получает класс `fx-lk-<тип>`: `follow`, `unfollow`, `sub`,
+`gift`, `donation`, `reward`, `support`, `raid`, `host`, `winner`, `streak`, `custom`. Цвет и значок —
+CSS-переменные `--fx-lc` и `--fx-li` (SVG-маска), их можно переопределить в `style.css` темы:
+
+```css
+.fx-lk-raid { --fx-lc: #B22222; }                 /* свой цвет рейда */
+.my-theme .fx-live-tag { border-radius: 0; }      /* квадратные плашки */
+```
+
+Для отладки: `ThemeFX.liveKind(event)`; в превью — `Demo.trigger('live', 'Raid')` в консоли кадра темы.
+
+Общие файлы ThemeFX во всех темах одинаковые. Правят их в `Autumn/`, а затем копируют во все темы командой
+`python3 .github/scripts/sync_effects.py` (CI проверяет это через `--check`).
+
 ## Localization/en.lng
 
 Те же ключи, что и в `Properties`, но со строками-переводами. Поля `Value` не

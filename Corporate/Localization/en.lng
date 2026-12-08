@@ -445,6 +445,36 @@
     "ShowAvatars": "Show avatars",
     "ShowBadges": "Show badges",
     "ShowLive": "Show \"Live\" events",
+    "LiveTypeStyle": {
+      "Label": "Live event type icon",
+      "Enumerate": [
+        {
+          "Value": "icon",
+          "Label": "Icon"
+        },
+        {
+          "Value": "badge",
+          "Label": "Icon with label"
+        },
+        {
+          "Value": "off",
+          "Label": "Hidden"
+        }
+      ]
+    },
+    "LiveTypeColors": {
+      "Label": "Live event icon color",
+      "Enumerate": [
+        {
+          "Value": "types",
+          "Label": "Own color per type"
+        },
+        {
+          "Value": "theme",
+          "Label": "Theme color"
+        }
+      ]
+    },
     "Departments": "A department for every viewer (by username)",
     "ShowKPI": "“Chat engagement” chart (messages per minute)",
     "CompanyPlate": "Company plate",

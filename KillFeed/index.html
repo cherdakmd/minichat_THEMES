@@ -27,7 +27,7 @@
                 <i class="kf-bullets"><s v-for="n in Math.min(MagCap, 30)" :key="n" :class="{ off: n > Math.ceil(Ammo / MagCap * Math.min(MagCap, 30)) }"></s></i>
             </div>
             <div class="live-events" v-if="ShowLive && LiveEvents.length">
-                <div class="live_event" v-for="event in LiveEvents" v-bind:key="event.GUID">{{ FormattedMessage(event) }}</div>
+                <div class="live_event" v-for="event in LiveEvents" v-bind:key="event.GUID" :class="LiveClass(event)"><span class="fx-live-tag"><i></i><b>{{ LiveTag(event) }}</b></span>{{ FormattedMessage(event) }}</div>
             </div>
             <div class="messages" :class="MessagesClass" :style="TextStyle">
                 <transition-group :enter-active-class="'animate__animated animate__' + ShowEffect" :leave-active-class="'animate__animated animate__' + HideEffect">

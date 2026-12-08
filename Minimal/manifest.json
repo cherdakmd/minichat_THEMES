@@ -538,6 +538,40 @@
       "Label": "Показывать \"Live\" события",
       "Value": true
     },
+    "LiveTypeStyle": {
+      "Type": "Select",
+      "Label": "Значок типа Live-события",
+      "Value": "icon",
+      "Enumerate": [
+        {
+          "Value": "icon",
+          "Label": "Значок"
+        },
+        {
+          "Value": "badge",
+          "Label": "Значок с подписью"
+        },
+        {
+          "Value": "off",
+          "Label": "Не показывать"
+        }
+      ]
+    },
+    "LiveTypeColors": {
+      "Type": "Select",
+      "Label": "Цвет значка Live-события",
+      "Value": "theme",
+      "Enumerate": [
+        {
+          "Value": "types",
+          "Label": "Свой цвет у каждого типа"
+        },
+        {
+          "Value": "theme",
+          "Label": "В цвет темы"
+        }
+      ]
+    },
     "Tone": {
       "Type": "Select",
       "Label": "Тон",

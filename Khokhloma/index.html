@@ -22,7 +22,7 @@
             </div>
             <div class="fx-deco kh-bloom" v-if="FlashOn" :key="FlashKey" aria-hidden="true"><i class="bl"></i><i class="tr"></i><b></b></div>
             <div class="live-events" v-if="ShowLive && LiveEvents.length">
-                <div class="live_event" v-for="event in LiveEvents" v-bind:key="event.GUID">{{ FormattedMessage(event) }}</div>
+                <div class="live_event" v-for="event in LiveEvents" v-bind:key="event.GUID" :class="LiveClass(event)"><span class="fx-live-tag"><i></i><b>{{ LiveTag(event) }}</b></span>{{ FormattedMessage(event) }}</div>
             </div>
             <div class="messages" :class="MessagesClass" :style="TextStyle">
                 <transition-group :enter-active-class="'animate__animated animate__' + ShowEffect" :leave-active-class="'animate__animated animate__' + HideEffect">
