@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/cover.svg" alt="Minichat THEMES — 39 chat overlay themes" width="100%">
+<img src="docs/cover.svg" alt="Minichat THEMES — 45 chat overlay themes" width="100%">
 
-### Chat overlay themes for [Minichat](https://minichat.pro) — 39 styles for OBS
+### Chat overlay themes for [Minichat](https://minichat.pro) — 45 styles for OBS
 
 From a Matrix terminal and Game Boy to airport split-flap boards and a newspaper.<br>
 Every theme is a ready folder: **copy it → pick it in Minichat → go live.**
@@ -16,7 +16,7 @@ Every theme is a ready folder: **copy it → pick it in Minichat → go live.**
 </h3>
 
 [![release](https://img.shields.io/github/v/release/cherdakmd/minichat_THEMES?style=for-the-badge&label=release&color=4F8CFF)](https://github.com/cherdakmd/minichat_THEMES/releases/latest)
-![themes](https://img.shields.io/badge/themes-39-B967FF?style=for-the-badge)
+![themes](https://img.shields.io/badge/themes-45-B967FF?style=for-the-badge)
 ![cyrillic](https://img.shields.io/badge/cyrillic-yes-43AA8B?style=for-the-badge)
 [![CI](https://img.shields.io/github/actions/workflow/status/cherdakmd/minichat_THEMES/ci.yml?style=for-the-badge&label=CI)](https://github.com/cherdakmd/minichat_THEMES/actions/workflows/ci.yml)
 ![license](https://img.shields.io/badge/license-MIT-F5A623?style=for-the-badge)
@@ -98,6 +98,16 @@ Every theme is a ready folder: **copy it → pick it in Minichat → go live.**
 <tr>
 <td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Metro"><img src="docs/screens/Metro.jpg" alt="Metro"></a><br><img src="Metro/icon.svg" width="16" height="16"> <b>Metro</b><br><sub>🚇 subway map</sub></td>
 <td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Winter"><img src="docs/screens/Winter.jpg" alt="Winter"></a><br><img src="Winter/icon.svg" width="16" height="16"> <b>Winter</b><br><sub>❄️ frosty evening</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Khokhloma"><img src="docs/screens/Khokhloma.jpg" alt="Khokhloma"></a><br><img src="Khokhloma/icon.svg" width="16" height="16"> <b>Khokhloma</b><br><sub>🍒 gold and cinnabar</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Agitprop"><img src="docs/screens/Agitprop.jpg" alt="Agitprop"></a><br><img src="Agitprop/icon.svg" width="16" height="16"> <b>Agitprop</b><br><sub>📢 1920s propaganda poster</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Farm"><img src="docs/screens/Farm.jpg" alt="Farm"></a><br><img src="Farm/icon.svg" width="16" height="16"> <b>Farm</b><br><sub>🐔 pixel farm</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=PixelRPG"><img src="docs/screens/PixelRPG.jpg" alt="Pixel RPG"></a><br><img src="PixelRPG/icon.svg" width="16" height="16"> <b>Pixel RPG</b><br><sub>❤️ retro RPG dialogue</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Glass"><img src="docs/screens/Glass.jpg" alt="Glass"></a><br><img src="Glass/icon.svg" width="16" height="16"> <b>Glass</b><br><sub>🫧 frosted glass</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Minimal"><img src="docs/screens/Minimal.jpg" alt="Minimal"></a><br><img src="Minimal/icon.svg" width="16" height="16"> <b>Minimal</b><br><sub>— just type</sub></td>
 <td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Dos"><img src="docs/screens/Dos.jpg" alt="DOS"></a><br><img src="Dos/icon.svg" width="16" height="16"> <b>DOS</b><br><sub>classic</sub></td>
 </tr>
 </table>
@@ -145,6 +155,12 @@ Every theme is a ready folder: **copy it → pick it in Minichat → go live.**
 | <img src="Noir/icon.svg" width="40"> | **Noir** | 🕵️ 40s detective | venetian blind shadows, slanted rain, cigarette smoke, film grain, the only color is a donation, Cousine |
 | <img src="Metro/icon.svg" width="40"> | **Metro** | 🚇 subway map | every viewer gets their own colored, numbered "line", station board with clock, Golos Text |
 | <img src="Winter/icon.svg" width="40"> | **Winter** | ❄️ frosty evening | snowfall with adjustable wind (strength and direction), "ice glass" cards with snow caps and icicles, moon, frost patterns in the corners, snowdrifts, frost flash on donations, Philosopher + Manrope |
+| <img src="Khokhloma/icon.svg" width="40"> | **Khokhloma** | 🍒 gold and cinnabar | "grass" folk painting and berries in the corners and on the cards, three palettes (black / red / gold), gold border, falling leaves, a blooming ornament on donations, Ruslan Display + Lora |
+| <img src="Agitprop/icon.svg" width="40"> | **Agitprop** | 📢 1920s propaganda poster | sun rays and constructivist shapes, grainy paper, tilted cards, name ribbon, an "ATTENTION!" label on Live events (custom text), a "HOORAY!" stamp on donations, Russo One + PT Sans Narrow |
+| <img src="Farm/icon.svg" width="40"> | **Farm** | 🐔 pixel farm | wooden frames, seasons (auto by date), clock with weekday, gold counter for messages and donations, grass and a chicken, coin rain on donations, Tiny5 |
+| <img src="PixelRPG/icon.svg" width="40"> | **Pixel RPG** | ❤️ retro RPG dialogue | black dialogue boxes, letter-by-letter typing (with a blip), avatar portrait, "* " before each line, soul heart, shaking donation letters, hero bar with LV and HP (donations heal), heart flash, DotGothic16 |
+| <img src="Glass/icon.svg" width="40"> | **Glass** | 🫧 frosted glass | frosted glass cards (dark / light, adjustable blur), floating colour blobs, Live events as iOS notifications, an "island" with the donor name, Onest |
+| <img src="Minimal/icon.svg" width="40"> | **Minimal** | — just type | no boxes, just typography, dark or light text, name above the message or inline, monochrome names, thin accent line, a bar sweeping across on donations, Commissioner |
 | <img src="Dos/icon.svg" width="40"> | **DOS** | classic | the original theme — format reference (FixedSys Excelsior, typed.js) |
 
 </details>

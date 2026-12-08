@@ -24,7 +24,8 @@ THEMES = [
     ('Lofi', 'Lo-fi'), ('Valentine', 'Валентин'),
     ('Autumn', 'Осень'), ('Summer', 'Лето'), ('Egypt', 'Египет'), ('Manga', 'Манга'),
     ('Stadium', 'Стадион'), ('Casino', 'Казино'), ('Racing', 'Гонки'), ('Tactical', 'HUD'),
-    ('Newspaper', 'Газета'), ('Noir', 'Нуар'), ('Metro', 'Метро'), ('Winter', 'Зима'), ('Dos', 'DOS'),
+    ('Newspaper', 'Газета'), ('Noir', 'Нуар'), ('Metro', 'Метро'), ('Winter', 'Зима'), ('Khokhloma', 'Хохлома'), ('Agitprop', 'Плакат'), ('Farm', 'Ферма'), ('PixelRPG', 'RPG'), ('Glass', 'Стекло'), ('Minimal', 'Минимал'),
+    ('Dos', 'DOS'),
 ]
 
 TILE = 66

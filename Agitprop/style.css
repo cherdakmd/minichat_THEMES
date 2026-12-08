@@ -1,0 +1,400 @@
+* {
+  margin: 0;
+  padding: 0;
+  outline: 0 none;
+  vertical-align: baseline;
+}
+
+html, body {
+  background-color: transparent;
+  margin: 0px;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+#widget {
+  font-size: 1.655em;
+  position: absolute;
+  width: 100%;
+  bottom: 0px;
+  vertical-align: bottom;
+  padding: 0 8px 6px;
+  box-sizing: border-box;
+}
+
+.messages,
+.live-events {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font);
+  font-weight: var(--font-weight);
+}
+
+.div_message {
+  width: var(--msgw, 100%);
+  max-width: var(--maxw, 100%);
+  border-radius: var(--radius, 8px);
+  padding: var(--pad, 12px);
+  margin: 8px auto 0;
+  position: relative;
+  word-wrap: break-word;
+  box-sizing: border-box;
+  display: inline-table;
+  word-break: break-word;
+}
+
+.div_message img {
+  height: 1em;
+  width: auto;
+  margin-bottom: -0.15em;
+  margin-right: 0.2em;
+}
+
+.avatar img {
+  border-radius: var(--avradius, 50%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  aspect-ratio: 1;
+  object-fit: cover;
+  width: var(--avsize, 1em);
+  height: var(--avsize, 1em);
+}
+
+.no-avatar {
+  display: none !important;
+}
+
+/* Кастомные смайлики (FormattedText отдаёт <picture>/<img class="emoticon">) */
+.div_message img.emoticon,
+.div_message .emoticon {
+  height: 1.5em;
+  width: auto;
+  margin-bottom: -0.4em;
+  margin-right: 0.1em;
+}
+
+.username {
+  display: inline-block;
+  margin: 0 0.35em 0 0;
+}
+
+.timestamp {
+  margin-right: 0.35em;
+  font-size: 0.76em;
+}
+
+.no-image-in-message .message-image {
+  display: none !important;
+}
+
+.message-image {
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 50vh;
+  border-radius: var(--radius, 8px);
+}
+
+.text-message.deleted {
+  text-decoration: line-through;
+}
+
+.live_event {
+  position: relative;
+  margin-top: 8px;
+  padding: var(--pad, 12px);
+  border-radius: var(--radius, 8px);
+  word-break: break-word;
+}
+
+/* Декорации темы: фиксированные слои, не перехватывают клики */
+.fx-deco {
+  position: fixed;
+  pointer-events: none;
+}
+
+/* ================= Стили темы «Плакат» ================= */
+:root {
+  --font: 'PT Sans Narrow', 'Arial Narrow', Arial, sans-serif;
+  --font-title: 'Russo One', 'PT Sans Narrow', sans-serif;
+  --font-weight: 400;
+  --ag-red: #D7261E;
+  --ag-black: #161210;
+  --ag-paper: #EFE3C8;
+  --ag-live: "ВНИМАНИЕ!";
+}
+
+/* ---------- Карточки: листовка на стене ---------- */
+.div_message {
+  color: var(--ag-black);
+  background: var(--bg, #EFE3C8);
+  border: var(--borderw, 3px) solid var(--ag-black);
+  border-left-width: calc(var(--borderw, 3px) + 0.3em);
+  box-shadow: 5px 5px 0 var(--ag-black);
+  margin-top: 12px;
+  margin-right: 6px;
+}
+
+.ag-grain .div_message {
+  background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22160%22%20height%3D%22160%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.9%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%200.35%20%200%200%200%200%200.25%20%200%200%200%200%200.12%20%200%200%200%200.55%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20filter%3D%22url%28%23n%29%22%2F%3E%3C%2Fsvg%3E");
+  background-blend-mode: multiply;
+}
+
+/* наклон: чётные и нечётные — в разные стороны */
+.ag-tilt .display_message:nth-child(odd) .div_message { transform: rotate(-0.8deg); }
+.ag-tilt .display_message:nth-child(even) .div_message { transform: rotate(0.6deg); }
+
+/* красная диагональ в углу карточки */
+.div_message::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 2.2em;
+  height: 100%;
+  background: linear-gradient(115deg, rgba(0, 0, 0, 0) 52%, var(--ag-red) 52%, var(--ag-red) 72%, rgba(0, 0, 0, 0) 72%);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.div_message {
+  padding-right: calc(var(--pad, 11px) + 1.6em);
+}
+
+.username {
+  font-family: var(--font-title);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-size: 0.92em;
+  color: var(--ag-red);
+}
+
+/* ник на красной ленте-стрелке */
+.ag-ribbon .username {
+  background: var(--accent, #D7261E);
+  padding: 0.12em 0.9em 0.12em 0.45em;
+  margin-right: 0.45em;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.55em) 50%, 100% 100%, 0 100%);
+  box-shadow: inset 0 -0.12em 0 rgba(0, 0, 0, 0.25);
+}
+
+.timestamp {
+  font-family: var(--font-title);
+  color: rgba(22, 18, 16, 0.6);
+}
+
+.avatar img {
+  border: 2px solid var(--ag-black);
+  filter: grayscale(1) contrast(1.25);
+}
+
+.text-message {
+  font-size: 1.05em;
+}
+
+.text-message.reply {
+  font-style: italic;
+  color: #6B2A1A !important;
+}
+
+/* Донат: красная плашка лозунга */
+.text-message.highlighted {
+  color: #FFF4DC !important;
+  background: var(--ag-red);
+  font-family: var(--font-title);
+  text-transform: uppercase;
+  font-size: 0.95em;
+  padding: 0.05em 0.4em;
+  box-shadow: 3px 3px 0 var(--ag-black);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.text-message.deleted {
+  color: rgba(22, 18, 16, 0.45) !important;
+}
+
+.message-image {
+  border: 3px solid var(--ag-black);
+  filter: grayscale(0.6) contrast(1.1);
+}
+
+/* ---------- Live-события: «ВНИМАНИЕ!» с рупором ---------- */
+.live_event {
+  color: var(--ag-paper);
+  background: var(--ag-black);
+  font-family: var(--font-title);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  border-radius: 0;
+  padding-left: calc(var(--pad, 11px) + 1.6em);
+  box-shadow: 5px 5px 0 var(--ag-red);
+  margin-top: 12px;
+  margin-right: 6px;
+}
+
+.live_event::before {
+  content: var(--ag-live);
+  display: inline-block;
+  margin-right: 0.55em;
+  padding: 0.05em 0.4em;
+  background: var(--ag-red);
+  color: #FFF4DC;
+}
+
+html.ag-no-label .live_event::before {
+  display: none;
+}
+
+.live_event::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--pad, 11px) - 0.1em);
+  top: 50%;
+  width: 1.3em;
+  height: 1.3em;
+  margin-top: -0.65em;
+  background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22%23EFE3C8%22%20d%3D%22M3%209h4l10%20-5v16L7%2015H3z%22%2F%3E%3Cpath%20fill%3D%22%23EFE3C8%22%20d%3D%22M6%2015h3l1.5%205H8z%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23EFE3C8%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20d%3D%22M19.5%208.5c1.4%201.8%201.4%205.2%200%207M21.6%206.4c2.4%203%202.4%208.2%200%2011.2%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+}
+
+/* ---------- Лучи солнца ---------- */
+.ag-rays {
+  right: -60vmax;
+  bottom: -60vmax;
+  width: 120vmax;
+  height: 120vmax;
+  z-index: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(215, 38, 30, 0.2) 0deg 7deg, rgba(215, 38, 30, 0) 7deg 15deg);
+  -webkit-mask-image: radial-gradient(circle, #000 25%, rgba(0, 0, 0, 0) 70%);
+  mask-image: radial-gradient(circle, #000 25%, rgba(0, 0, 0, 0) 70%);
+  animation: ag-turn 120s linear infinite;
+}
+
+@keyframes ag-turn {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Конструктивистская композиция ---------- */
+.ag-comp {
+  top: 3vh;
+  right: 3vw;
+  width: 30vmin;
+  height: 30vmin;
+  z-index: 0;
+}
+
+.ag-comp i {
+  position: absolute;
+  display: block;
+}
+
+.ag-comp .circle {
+  right: 0;
+  top: 8%;
+  width: 62%;
+  height: 62%;
+  border-radius: 50%;
+  background: var(--ag-black);
+  box-shadow: inset -0.6vmin -0.6vmin 0 rgba(255, 255, 255, 0.06);
+}
+
+.ag-comp .wedge {
+  left: -6%;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--ag-red);
+  clip-path: polygon(0% 92%, 76% 30%, 82% 44%);
+  animation: ag-stab 4s ease-in-out infinite alternate;
+}
+
+.ag-comp .wedge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%2210%22%3E%3Ccircle%20cx%3D%225%22%20cy%3D%225%22%20r%3D%222.1%22%20fill%3D%22%23161210%22%2F%3E%3C%2Fsvg%3E") 0 0 / 0.9vmin 0.9vmin;
+  opacity: 0.35;
+}
+
+.ag-comp .bar {
+  height: 1.6vmin;
+  background: var(--ag-black);
+  transform-origin: 0 50%;
+}
+
+.ag-comp .b1 { left: 4%; top: 80%; width: 48%; transform: rotate(-34deg); }
+.ag-comp .b2 { left: 18%; top: 96%; width: 30%; height: 0.9vmin; background: var(--ag-red); transform: rotate(-34deg); }
+
+.ag-comp .star {
+  left: 4%;
+  top: 6%;
+  width: 22%;
+  height: 22%;
+  background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-12%20-12%2024%2024%22%3E%3Cpath%20fill%3D%22%23D7261E%22%20stroke%3D%22%23161210%22%20stroke-width%3D%221.2%22%20stroke-linejoin%3D%22round%22%20d%3D%22M0%20-11L2.6%20-3.6H10.5L4.1%201.1L6.5%208.9L0%204.1L-6.5%208.9L-4.1%201.1L-10.5%20-3.6H-2.6Z%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  animation: ag-star 6s ease-in-out infinite;
+}
+
+@keyframes ag-stab {
+  from { transform: translate(-2%, 2%); }
+  to   { transform: translate(1%, -1%); }
+}
+
+@keyframes ag-star {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50%      { transform: rotate(18deg) scale(1.08); }
+}
+
+/* ---------- Штамп при донате ---------- */
+.ag-stamp {
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: ag-stamp-out 2.3s ease-in forwards;
+}
+
+.ag-stamp span {
+  font-family: var(--font-title);
+  font-size: 18vmin;
+  line-height: 1;
+  color: var(--ag-red);
+  text-transform: uppercase;
+  padding: 0.08em 0.3em 0.12em;
+  border: 0.06em solid var(--ag-red);
+  outline: 0.025em solid var(--ag-red);
+  outline-offset: 0.05em;
+  background: rgba(239, 227, 200, 0.92);
+  text-shadow: 0.03em 0.03em 0 rgba(22, 18, 16, 0.35);
+  position: relative;
+  box-shadow: 0 0 0 0.6vmin rgba(239, 227, 200, 0.55), 0 1vmin 3vmin rgba(0, 0, 0, 0.35);
+  transform: rotate(-12deg);
+  animation: ag-slam 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+.ag-stamp span::after {
+  content: "";
+  position: absolute;
+  inset: -0.1em;
+  background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22160%22%20height%3D%22160%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.9%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%200.35%20%200%200%200%200%200.25%20%200%200%200%200%200.12%20%200%200%200%200.55%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20filter%3D%22url%28%23n%29%22%2F%3E%3C%2Fsvg%3E") 0 0 / 7vmin 7vmin;
+  mix-blend-mode: screen;
+  opacity: 0.55;
+}
+
+@keyframes ag-slam {
+  from { transform: rotate(-12deg) scale(3); opacity: 0; }
+  to   { transform: rotate(-12deg) scale(1); opacity: 0.95; }
+}
+
+@keyframes ag-stamp-out {
+  0%, 75% { opacity: 1; }
+  100%    { opacity: 0; }
+}
+
+/* раскладки */
+html.fx-layout-ticker .ag-tilt .div_message,
+html.fx-layout-ticker .div_message { transform: none !important; margin-right: 0; }
+html.fx-layout-ticker .div_message::after { display: none; }
+html.fx-layout-ticker .div_message { padding-right: var(--pad, 11px); box-shadow: 3px 3px 0 var(--ag-black); }
+html.fx-layout-compact .div_message { box-shadow: 3px 3px 0 var(--ag-black); margin-top: 6px; }
