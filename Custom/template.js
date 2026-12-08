@@ -81,18 +81,33 @@
 		mono: "'JetBrains Mono', monospace",
 		lora: "'Lora', serif",
 		yeseva: "'Yeseva One', serif",
-		caveat: "'Caveat', cursive"
+		caveat: "'Caveat', cursive",
+		onest: "'Onest', sans-serif",
+		comfortaa: "'Comfortaa', sans-serif",
+		unbounded: "'Unbounded', sans-serif",
+		tektur: "'Tektur', sans-serif",
+		press: "'Press Start 2P', monospace",
+		ruslan: "'Ruslan Display', serif",
+		neucha: "'Neucha', cursive",
+		marck: "'Marck Script', cursive"
 	};
 	var OPTS = {
 		card: ['solid', 'glass', 'outline', 'bubble', 'sticker', 'line', 'none'],
 		fill: ['flat', 'gradient', 'duo'],
-		pat: ['none', 'dots', 'grid', 'stripes', 'waves'],
+		pat: ['none', 'dots', 'grid', 'stripes', 'waves', 'checker', 'cross', 'zigzag', 'confetti', 'ruled'],
+		bd: ['none', 'shade', 'vignette', 'glow', 'solid'],
 		name: ['plain', 'pill', 'underline'],
 		np: ['inline', 'above'],
 		don: ['glow', 'rainbow', 'gold', 'pulse', 'neon', 'plain'],
 		bp: ['top', 'center', 'chat']
 	};
-	var DEF = { card: 'solid', fill: 'gradient', pat: 'none', name: 'plain', np: 'inline', don: 'glow', bp: 'top' };
+	var DEF = { card: 'solid', fill: 'gradient', pat: 'none', bd: 'none', name: 'plain', np: 'inline', don: 'glow', bp: 'top' };
+
+	/* Свой шрифт с ПК: только безопасные символы, запасной — выбранный из набора */
+	function fontStack(own, base) {
+		own = String(own || '').replace(/[^0-9A-Za-zА-Яа-яЁё _.\-]/g, '').trim().slice(0, 60);
+		return own ? "'" + own + "', " + base : base;
+	}
 
 	/* Тёмный или светлый текст поверх цвета (по яркости) */
 	function onColor(hex) {
@@ -180,7 +195,8 @@
 				var shape = this.AvatarShape || 'round';
 				style['--avradius'] = shape === 'round' ? '50%' : (shape === 'rounded' ? '25%' : '0%');
 
-				style['--font'] = FONTS[this.FontFace] || FONTS.rubik;
+				style['--font'] = fontStack(this.CustomFont, FONTS[this.FontFace] || FONTS.rubik);
+				style['--name-font'] = FONTS[this.NameFont] || null;
 				style['--accent-soft'] = hexToRgba(this.AccentColor || '#7C5CFF', 0.26);
 				style['--accent-line'] = hexToRgba(this.AccentColor || '#7C5CFF', 0.22);
 				style['--on-accent'] = onColor(this.AccentColor || '#7C5CFF');
@@ -233,16 +249,21 @@
 			var apply = function () {
 				var cl = document.documentElement.classList;
 				var cur = { card: pick('card', self.CardStyle), fill: pick('fill', self.CardFill), pat: pick('pat', self.CardPattern),
+					bd: pick('bd', self.ChatBackdrop),
 					name: pick('name', self.NameLook), np: pick('np', self.NamePosition), don: pick('don', self.DonationStyle),
 					bp: pick('bp', self.DonationBannerPosition) };
 				Object.keys(OPTS).forEach(function (kind) {
 					OPTS[kind].forEach(function (v) { cl.toggle('cu-' + kind + '-' + v, cur[kind] === v); });
 				});
+				// фон за чатом рисуется на body — ему нужны цвета темы
+				var rs = document.documentElement.style;
+				rs.setProperty('--cu-bd', self.BackgroundColor || '#15131F');
+				rs.setProperty('--cu-bd-accent', hexToRgba(self.AccentColor || '#7C5CFF', 0.45));
 			};
 			apply();
 			this.$watch(function () {
 				return [self.CardStyle, self.CardFill, self.CardPattern, self.NameLook, self.NamePosition,
-					self.DonationStyle, self.DonationBannerPosition].join('|');
+					self.DonationStyle, self.DonationBannerPosition, self.ChatBackdrop, self.BackgroundColor, self.AccentColor].join('|');
 			}, apply);
 		},
 	});

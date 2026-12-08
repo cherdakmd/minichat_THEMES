@@ -621,6 +621,29 @@
       "Label": "Ники ботов (через запятую)",
       "Value": "Nightbot, Moobot, StreamElements, Streamlabs, Fossabot, Wizebot, Sery_Bot, CommanderRoot"
     },
+    "ServiceIconStyle": {
+      "Type": "Select",
+      "Label": "Вид значков площадок",
+      "Value": "badge",
+      "Enumerate": [
+        {
+          "Value": "badge",
+          "Label": "Плашка цвета площадки"
+        },
+        {
+          "Value": "color",
+          "Label": "Логотип цветом площадки"
+        },
+        {
+          "Value": "theme",
+          "Label": "В цвет текста темы"
+        },
+        {
+          "Value": "original",
+          "Label": "Как в Minichat"
+        }
+      ]
+    },
     "FontFace": {
       "Type": "Select",
       "Label": "Шрифт",
@@ -665,8 +688,128 @@
         {
           "Value": "caveat",
           "Label": "Caveat — рукописный"
+        },
+        {
+          "Value": "onest",
+          "Label": "Onest — современный, чистый"
+        },
+        {
+          "Value": "comfortaa",
+          "Label": "Comfortaa — мягкий, уютный"
+        },
+        {
+          "Value": "unbounded",
+          "Label": "Unbounded — широкий, броский"
+        },
+        {
+          "Value": "tektur",
+          "Label": "Tektur — киберпанк"
+        },
+        {
+          "Value": "press",
+          "Label": "Press Start 2P — 8-бит"
+        },
+        {
+          "Value": "ruslan",
+          "Label": "Ruslan Display — старорусский"
+        },
+        {
+          "Value": "neucha",
+          "Label": "Neucha — от руки, простой"
+        },
+        {
+          "Value": "marck",
+          "Label": "Marck Script — каллиграфия"
         }
       ]
+    },
+    "NameFont": {
+      "Type": "Select",
+      "Label": "Шрифт ника",
+      "Value": "same",
+      "Enumerate": [
+        {
+          "Value": "same",
+          "Label": "Как у текста"
+        },
+        {
+          "Value": "rubik",
+          "Label": "Rubik — округлый гротеск"
+        },
+        {
+          "Value": "jost",
+          "Label": "Jost — геометрический"
+        },
+        {
+          "Value": "exo2",
+          "Label": "Exo 2 — технологичный"
+        },
+        {
+          "Value": "oswald",
+          "Label": "Oswald — узкий, плакатный"
+        },
+        {
+          "Value": "russo",
+          "Label": "Russo One — спортивный"
+        },
+        {
+          "Value": "pixel",
+          "Label": "Pixelify Sans — пиксельный"
+        },
+        {
+          "Value": "mono",
+          "Label": "JetBrains Mono — моноширинный"
+        },
+        {
+          "Value": "lora",
+          "Label": "Lora — книжный с засечками"
+        },
+        {
+          "Value": "yeseva",
+          "Label": "Yeseva One — изящный, заголовки"
+        },
+        {
+          "Value": "caveat",
+          "Label": "Caveat — рукописный"
+        },
+        {
+          "Value": "onest",
+          "Label": "Onest — современный, чистый"
+        },
+        {
+          "Value": "comfortaa",
+          "Label": "Comfortaa — мягкий, уютный"
+        },
+        {
+          "Value": "unbounded",
+          "Label": "Unbounded — широкий, броский"
+        },
+        {
+          "Value": "tektur",
+          "Label": "Tektur — киберпанк"
+        },
+        {
+          "Value": "press",
+          "Label": "Press Start 2P — 8-бит"
+        },
+        {
+          "Value": "ruslan",
+          "Label": "Ruslan Display — старорусский"
+        },
+        {
+          "Value": "neucha",
+          "Label": "Neucha — от руки, простой"
+        },
+        {
+          "Value": "marck",
+          "Label": "Marck Script — каллиграфия"
+        }
+      ]
+    },
+    "CustomFont": {
+      "Type": "Text",
+      "Label": "Свой шрифт с ПК (название, например Comic Sans MS) — вместо выбранного",
+      "Value": ""
     },
     "CardStyle": {
       "Type": "Select",
@@ -746,6 +889,53 @@
         {
           "Value": "waves",
           "Label": "Волны"
+        },
+        {
+          "Value": "checker",
+          "Label": "Шахматка"
+        },
+        {
+          "Value": "cross",
+          "Label": "Косая клетка"
+        },
+        {
+          "Value": "zigzag",
+          "Label": "Зигзаг"
+        },
+        {
+          "Value": "confetti",
+          "Label": "Конфетти"
+        },
+        {
+          "Value": "ruled",
+          "Label": "Линейка, как в тетради"
+        }
+      ]
+    },
+    "ChatBackdrop": {
+      "Type": "Select",
+      "Label": "Фон за чатом",
+      "Value": "none",
+      "Enumerate": [
+        {
+          "Value": "none",
+          "Label": "Нет — прозрачный"
+        },
+        {
+          "Value": "shade",
+          "Label": "Затемнение снизу (для яркой игры)"
+        },
+        {
+          "Value": "vignette",
+          "Label": "Виньетка по краям"
+        },
+        {
+          "Value": "glow",
+          "Label": "Свечение акцента снизу"
+        },
+        {
+          "Value": "solid",
+          "Label": "Сплошной фон цвета карточек"
         }
       ]
     },
@@ -890,6 +1080,11 @@
       "Value": 3,
       "Min": 1,
       "Max": 10
+    },
+    "EnableMeteors": {
+      "Type": "Toggle",
+      "Label": "Падающие звёзды (метеоры)",
+      "Value": false
     },
     "BorderRadius": {
       "Type": "Slider",

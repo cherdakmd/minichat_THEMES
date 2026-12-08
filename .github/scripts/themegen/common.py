@@ -31,9 +31,15 @@ WINTER_ONLY = ['ShowSnowfall', 'SnowfallAmount', 'WindStrength', 'WindDirection'
                'SnowDrift', 'SnowCaps', 'Icicles', 'FrostFlash']
 
 
-# Общие свойства ThemeFX, которые стоят сразу после ShowLive (v1.6 — Live-значки, v1.7 — роли и фильтры)
+# Общие свойства ThemeFX, которые стоят сразу после ShowLive
+# (v1.6 — Live-значки, v1.7 — роли и фильтры, v1.8 — значки площадок)
 FX_SHARED_AFTER_LIVE = ('LiveTypeStyle', 'LiveTypeColors', 'RoleBadges', 'HighlightMentions', 'MentionColor',
-                        'StreamerNames', 'HideCommands', 'HideBots', 'BotNames')
+                        'StreamerNames', 'HideCommands', 'HideBots', 'BotNames', 'ServiceIconStyle')
+
+# Темы со строгой палитрой: значки площадок по умолчанию — в цвет текста
+SERVICE_ICONS_THEME = {'Matrix', 'Mono', 'GameBoy', 'CRT', 'Dos', 'Electronika', 'Noir', 'Blueprint', 'Newspaper'}
+# ... и цвета Live-событий — в цвет темы
+LIVE_COLORS_THEME = SERVICE_ICONS_THEME | {'Gzhel', 'Minimal', 'SplitFlap'}
 
 
 def read(p):
@@ -105,6 +111,12 @@ def make_manifest(d, ru, en, overrides, props, props_en):
     # подсветка обращений по умолчанию — в цвет акцента темы
     if 'MentionColor' in m['Properties'] and 'MentionColor' not in overrides and 'AccentColor' in overrides:
         m['Properties']['MentionColor']['Value'] = overrides['AccentColor'][:7]
+    if 'LiveTypeColors' in m['Properties'] and 'LiveTypeColors' not in overrides:
+        m['Properties']['LiveTypeColors']['Value'] = (
+            'theme' if os.path.basename(os.path.normpath(d)) in LIVE_COLORS_THEME else 'types')
+    if 'ServiceIconStyle' in m['Properties'] and 'ServiceIconStyle' not in overrides:
+        m['Properties']['ServiceIconStyle']['Value'] = (
+            'theme' if os.path.basename(os.path.normpath(d)) in SERVICE_ICONS_THEME else 'badge')
     # свойства темы — сразу после ShowLive (как у остальных тем)
     keys = list(m['Properties'])
     at = keys.index('ShowLive') + 1

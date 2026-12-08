@@ -163,6 +163,12 @@
   .ed-sub { font-size: 11.5px; color: var(--muted); }
   .ed-presets { display: flex; flex-wrap: wrap; gap: 5px; }
   .ed-presets button { flex: 1 1 30%; padding: 5px 6px; }
+  .ed-mine { display: flex; flex-wrap: wrap; gap: 5px; }
+  .ed-mine .mp { flex: 1 1 45%; display: flex; min-width: 0; }
+  .ed-mine .mp button:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-radius: 6px 0 0 6px; }
+  .ed-mine .mp button:last-child { flex: 0 0 auto; padding: 5px 7px; border-left: 0; border-radius: 0 6px 6px 0; color: var(--muted); }
+  .ed-mine .mp button:last-child:hover { color: #ff7b72; }
+  .ed-mine .ed-empty { font-size: 11.5px; color: var(--muted); }
   .theme-btn.builder { border-color: var(--accent2); background: linear-gradient(135deg, rgba(124,92,255,.22), rgba(255,92,154,.14)); }
   .theme-btn.builder.active { background: linear-gradient(135deg, #7C5CFF, #FF5C9A); }
   .ed-hint b { color: var(--text); }
@@ -232,7 +238,7 @@
     <input class="ed-search" id="ed-search" type="text" placeholder="Поиск настройки…">
     <div class="ed-actions">
       <button class="primary" id="ed-download">⬇️ manifest.json</button>
-      <button id="ed-import" title="Импортировать manifest.json">📥 Импорт</button>
+      <button id="ed-import" title="Импорт: manifest.json или скачанный архив темы (.zip)">📥 Импорт</button>
       <button id="ed-random">🎲 Рандом</button>
       <button id="ed-link">🔗 Ссылка-пресет</button>
       <button id="ed-sound-test">🔊 Тест звука</button>
@@ -240,6 +246,9 @@
     <div class="ed-builder">
       <div class="ed-sub">🛠 Пресеты конструктора — отправная точка, дальше крути настройки ниже:</div>
       <div class="ed-presets" id="ed-presets"></div>
+      <div class="ed-sub">⭐ Мои пресеты — хранятся в этом браузере:</div>
+      <div class="ed-mine" id="ed-mine"></div>
+      <button id="ed-save-preset" title="Запомнить текущие настройки конструктора под своим названием">⭐ Сохранить как мой пресет</button>
     </div>
     <div class="ed-zip">
       <div class="ed-sub">📦 Готовая тема одним архивом</div>
@@ -251,7 +260,9 @@
       текущими значениями — положи его в папку темы (заменив старый), и Minichat подхватит
       настройки. «🎲 Рандом» — случайный стиль за секунду. «🔗 Ссылка-пресет» копирует
       адрес с зашитыми настройками — отправь другу. «📦 Скачать тему» — вся папка темы с твоими
-      настройками и названием: распакуй архив в папку тем Minichat.
+      настройками и названием: распакуй архив в папку тем Minichat. «📥 Импорт» понимает и
+      manifest.json, и скачанный архив темы (.zip) — можно вернуться к своей теме и доработать её
+      (файл можно просто перетащить на эту панель).
     </div>
     <div class="ed-list" id="ed-list"></div>
   </aside>
@@ -595,11 +606,12 @@
   }
 
   /* ---------- Конструктор: порядок свойств и пресеты ---------- */
-  var BUILDER_FIRST = ['FontFace', 'CardStyle', 'CardFill', 'CardPattern', 'AccentColor', 'BackgroundColor',
+  var BUILDER_FIRST = ['FontFace', 'NameFont', 'CustomFont', 'CardStyle', 'CardFill', 'CardPattern', 'ChatBackdrop',
+    'AccentColor', 'BackgroundColor',
     'BackgroundOpacity', 'Color', 'ColorUserName', 'UseColorUserName', 'NameLook', 'NamePosition', 'BorderRadius',
     'BorderWidth', 'Padding', 'TextSize', 'FontWeight', 'TextShadow', 'TextShadowColor', 'DonationStyle',
     'DonationBanner', 'DonationBannerText', 'DonationBannerPosition', 'ShowConfetti', 'EnableSnow', 'EnablePetals',
-    'EnableStars', 'EnableBats', 'EnableFireworks'];
+    'EnableStars', 'EnableMeteors', 'EnableBats', 'EnableFireworks'];
 
   function orderedKeys(m) {
     var keys = Object.keys(m.Properties);
@@ -633,6 +645,22 @@
     { name: 'Журнал', values: { FontFace: 'yeseva', CardStyle: 'solid', CardFill: 'duo', CardPattern: 'stripes', AccentColor: '#E8A33D',
       BackgroundColor: '#2A1F17', BackgroundOpacity: 90, Color: '#F7EBDD', ColorUserName: '#F2C27A', UseColorUserName: false,
       NamePosition: 'above', BorderRadius: 2, BorderWidth: 1, DonationStyle: 'gold' } },
+    { name: 'Киберпанк', values: { FontFace: 'tektur', NameFont: 'unbounded', CardStyle: 'sticker', CardFill: 'flat',
+      CardPattern: 'cross', AccentColor: '#FCEE0A', BackgroundColor: '#0B0B14', BackgroundOpacity: 92, Color: '#E9F9FF',
+      ColorUserName: '#00F0FF', UseColorUserName: false, NameLook: 'pill', BorderRadius: 0, BorderWidth: 2,
+      DonationStyle: 'neon', ChatBackdrop: 'shade' } },
+    { name: 'Уют', values: { FontFace: 'comfortaa', CardStyle: 'bubble', CardFill: 'duo', CardPattern: 'confetti',
+      AccentColor: '#F2A65A', BackgroundColor: '#3B2A22', BackgroundOpacity: 90, Color: '#FFF4E6', ColorUserName: '#FFC98B',
+      UseColorUserName: false, BorderRadius: 20, BorderWidth: 0, DonationStyle: 'pulse', EnablePetals: true } },
+    { name: '8-бит', values: { FontFace: 'press', TextSize: 14, CardStyle: 'solid', CardFill: 'flat', CardPattern: 'checker',
+      AccentColor: '#FF4D6D', BackgroundColor: '#0F0F23', BackgroundOpacity: 96, Color: '#FFFFFF', NameLook: 'pill',
+      BorderRadius: 0, BorderWidth: 2, Padding: 9, DonationStyle: 'rainbow', EnableStars: true } },
+    { name: 'Сказка', values: { FontFace: 'lora', NameFont: 'ruslan', CardStyle: 'solid', CardFill: 'duo', CardPattern: 'ruled',
+      AccentColor: '#C9A227', BackgroundColor: '#2B1A12', BackgroundOpacity: 92, Color: '#F6E7C8', ColorUserName: '#E8C15A',
+      UseColorUserName: false, NamePosition: 'above', BorderRadius: 6, BorderWidth: 1, DonationStyle: 'gold',
+      ChatBackdrop: 'vignette', EnableMeteors: true } },
+    { name: 'Поверх игры', values: { FontFace: 'onest', CardStyle: 'none', Color: '#FFFFFF', AccentColor: '#7CFFB2',
+      TextShadow: 'hard', TextShadowColor: '#000000', TextSize: 20, ChatBackdrop: 'shade', NameLook: 'underline' } },
   ];
 
   function applyPreset(p) {
@@ -640,9 +668,10 @@
       if (!m) return;
       // ключи всех пресетов — к значениям по умолчанию, затем значения пресета
       var vals = {};
-      PRESETS.forEach(function (q) {
+      PRESETS.concat(loadMine()).forEach(function (q) {
         Object.keys(q.values).forEach(function (k) { if (m.Properties[k]) vals[k] = m.Properties[k].Value; });
       });
+      Object.keys(editedByTheme.Custom || {}).forEach(function (k) { if (m.Properties[k]) vals[k] = m.Properties[k].Value; });
       Object.keys(p.values).forEach(function (k) { vals[k] = p.values[k]; });
       editedByTheme.Custom = Object.assign({}, p.values);
       postToFrame({ cmd: 'applyMany', values: vals });
@@ -662,6 +691,60 @@
       box.appendChild(b);
     });
   })();
+
+  /* ---------- Мои пресеты (localStorage) ---------- */
+  var MINE_KEY = 'minichatThemes.myPresets';
+  function loadMine() {
+    try {
+      var a = JSON.parse(localStorage.getItem(MINE_KEY) || '[]');
+      return Array.isArray(a) ? a.filter(function (p) { return p && p.name && p.values; }) : [];
+    } catch (e) { return []; }
+  }
+  function saveMine(list) {
+    try { localStorage.setItem(MINE_KEY, JSON.stringify(list)); return true; }
+    catch (e) { alert('Браузер не дал сохранить пресет (приватный режим?).'); return false; }
+  }
+  function renderMine() {
+    var box = document.getElementById('ed-mine');
+    box.innerHTML = '';
+    var list = loadMine();
+    if (!list.length) {
+      box.innerHTML = '<span class="ed-empty">Пока пусто — настрой тему и нажми «Сохранить как мой пресет».</span>';
+      return;
+    }
+    list.forEach(function (p, i) {
+      var wrap = document.createElement('div');
+      wrap.className = 'mp';
+      var b = document.createElement('button');
+      b.textContent = '⭐ ' + p.name;
+      b.title = 'Применить «' + p.name + '»';
+      b.addEventListener('click', function () {
+        applyPreset(p);
+        if (!document.getElementById('ed-name').value) document.getElementById('ed-name').value = p.name;
+      });
+      var x = document.createElement('button');
+      x.textContent = "×";
+      x.title = 'Удалить пресет';
+      x.addEventListener('click', function () {
+        if (!confirm('Удалить пресет «' + p.name + '»?')) return;
+        var l = loadMine(); l.splice(i, 1); saveMine(l); renderMine();
+      });
+      wrap.appendChild(b); wrap.appendChild(x);
+      box.appendChild(wrap);
+    });
+  }
+  document.getElementById('ed-save-preset').addEventListener('click', function () {
+    var vals = Object.assign({}, editedByTheme.Custom || {});
+    if (!Object.keys(vals).length) { alert('Сначала поменяй что-нибудь в настройках или выбери пресет.'); return; }
+    var def = document.getElementById('ed-name').value.trim() || 'Мой пресет ' + (loadMine().length + 1);
+    var name = prompt('Название пресета:', def);
+    if (name === null) return;
+    name = name.trim().slice(0, 40) || def;
+    var list = loadMine().filter(function (p) { return p.name !== name; });
+    list.push({ name: name, values: vals });
+    if (saveMine(list)) renderMine();
+  });
+  renderMine();
 
   /* ---------- Скачать тему целиком (.zip) ---------- */
   function themeTitle(id) {
@@ -774,10 +857,18 @@
     };
     if (current === 'Custom') {
       var pickOne = function (a) { return a[rnd(0, a.length - 1)]; };
-      sets.FontFace = pickOne(['rubik', 'jost', 'exo2', 'oswald', 'russo', 'pixel', 'mono', 'lora', 'yeseva', 'caveat']);
+      var cm = manifestCache.Custom;
+      var opts = function (k, fb) {
+        var pr = cm && cm.Properties && cm.Properties[k];
+        return pr && pr.Enumerate ? pr.Enumerate.map(function (o) { return o.Value; }) : fb;
+      };
+      sets.FontFace = pickOne(opts('FontFace', ['rubik', 'jost', 'exo2', 'oswald', 'lora', 'caveat']));
+      sets.NameFont = Math.random() < 0.6 ? 'same' : pickOne(opts('FontFace', ['rubik']));
+      sets.ChatBackdrop = Math.random() < 0.7 ? 'none' : pickOne(['shade', 'vignette', 'glow']);
+      sets.EnableMeteors = Math.random() < 0.15;
       sets.CardStyle = pickOne(['solid', 'glass', 'outline', 'bubble', 'sticker', 'line']);
       sets.CardFill = pickOne(['flat', 'gradient', 'duo']);
-      sets.CardPattern = pickOne(['none', 'none', 'dots', 'grid', 'stripes', 'waves']);
+      sets.CardPattern = Math.random() < 0.35 ? 'none' : pickOne(opts('CardPattern', ['dots', 'grid', 'stripes', 'waves']).filter(function (v) { return v !== 'none'; }));
       sets.NameLook = pickOne(['plain', 'pill', 'underline']);
       sets.NamePosition = pickOne(['inline', 'above']);
       sets.DonationStyle = pickOne(['glow', 'rainbow', 'gold', 'pulse', 'neon']);
@@ -804,6 +895,9 @@
       alert('В файле нет секции Properties — это не manifest темы Minichat.');
       return;
     }
+    // своя тема из конструктора — вернуть и её название
+    if (current === 'Custom' && imported.Name && imported.Name !== 'Конструктор')
+      document.getElementById('ed-name').value = String(imported.Name).slice(0, 40);
     fetchManifest(current).then(function (m) {
       if (!m) return;
       var applied = 0;
@@ -823,32 +917,37 @@
     });
   }
 
+  /* manifest.json — как есть; .zip (скачанная тема) — достаём из него manifest.json */
+  function importFile(f) {
+    if (!f) return;
+    var isZip = /\.zip$/i.test(f.name) || /zip/.test(f.type || '');
+    var reader = new FileReader();
+    reader.onload = function () {
+      if (!isZip) { importManifestText(String(reader.result)); return; }
+      MiniZip.read(reader.result, function (n) { return /(^|\/)manifest\.json$/i.test(n); }).then(function (r) {
+        if (!r) { alert('В архиве нет manifest.json — это не тема Minichat.'); return; }
+        importManifestText(new TextDecoder().decode(r.data).replace(/^\uFEFF/, ''));
+      }).catch(function (e) { alert('Не получилось прочитать архив: ' + e.message); });
+    };
+    if (isZip) reader.readAsArrayBuffer(f); else reader.readAsText(f);
+  }
+
   document.getElementById('ed-import').addEventListener('click', function () {
     var inp = document.createElement('input');
     inp.type = 'file';
-    inp.accept = '.json,application/json';
-    inp.addEventListener('change', function () {
-      var f = inp.files && inp.files[0];
-      if (!f) return;
-      var reader = new FileReader();
-      reader.onload = function () { importManifestText(String(reader.result)); };
-      reader.readAsText(f);
-    });
+    inp.accept = '.json,application/json,.zip,application/zip';
+    inp.addEventListener('change', function () { importFile(inp.files && inp.files[0]); });
     inp.click();
   });
 
-  // Drag & drop manifest.json на панель редактора
+  // Drag & drop manifest.json или .zip на панель редактора
   var aside = document.getElementById('editor');
   aside.addEventListener('dragover', function (e) { e.preventDefault(); aside.style.outline = '2px dashed var(--accent)'; });
   aside.addEventListener('dragleave', function () { aside.style.outline = ''; });
   aside.addEventListener('drop', function (e) {
     e.preventDefault();
     aside.style.outline = '';
-    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-    if (!f) return;
-    var reader = new FileReader();
-    reader.onload = function () { importManifestText(String(reader.result)); };
-    reader.readAsText(f);
+    importFile(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]);
   });
 
   /* ---------- Панель управления ---------- */
