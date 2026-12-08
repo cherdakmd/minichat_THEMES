@@ -495,6 +495,29 @@
       "Label": "Тишина: фразы (через | — по очереди)",
       "Value": "💬 Чат пуст — напишите сообщение!|👋 Поздоровайтесь со стримером!|🤖 Вас приветствует чат-система стримера. Пишите — всё появится здесь!|❓ Есть вопрос? Задайте его в чате!|🔥 Как вам стрим? Расскажите в чате!"
     },
+    "ColorScheme": {
+      "Type": "Select",
+      "Label": "Палитра темы",
+      "Value": "theme",
+      "Enumerate": [
+        {
+          "Value": "theme",
+          "Label": "Свои цвета (настройки ниже)"
+        },
+        {
+          "Value": "amber|Color=#FFE9C2;ColorUserName=#FFB000;BackgroundColor=#1A1206;AccentColor=#FFB000;MentionColor=#FFB000;TextShadowColor=#4D3300",
+          "Label": "Янтарный HUD"
+        },
+        {
+          "Value": "cyan|Color=#D2F6FF;ColorUserName=#4FE3FF;BackgroundColor=#06161A;AccentColor=#4FE3FF;MentionColor=#4FE3FF;TextShadowColor=#0E3D4D",
+          "Label": "Циан"
+        },
+        {
+          "Value": "red|Color=#FFD9D9;ColorUserName=#FF5A5A;BackgroundColor=#1A0808;AccentColor=#FF5A5A;MentionColor=#FF5A5A;TextShadowColor=#4D1212",
+          "Label": "Красная тревога"
+        }
+      ]
+    },
     "TextSize": {
       "Type": "Slider",
       "Label": "Размер текста",

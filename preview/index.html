@@ -136,6 +136,7 @@
   .ed-group { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 8px 2px -2px; }
   .ed-group:first-child { margin-top: 0; }
   .prop .p-label .p-val { color: var(--text); font-weight: 600; white-space: nowrap; }
+  .prop.p-locked { opacity: .55; }
   .prop input[type=range] { width: 100%; }
   .prop input[type=text], .prop select {
     width: 100%;
@@ -485,7 +486,40 @@
   function fmtVal(v) {
     if (typeof v === 'boolean') return v ? 'вкл' : 'выкл';
     if (typeof v === 'string' && /^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$/.test(v)) return v.toUpperCase();
+    if (typeof v === 'string' && /^[\w-]+\|\w+=/.test(v)) return v.split('|')[0]; // палитра темы
     return String(v);
+  }
+
+  /* Палитра темы: показать её цвета в редакторе и приглушить перекрытые настройки
+     (сами значения настроек не меняются — при «Свои цвета» вернутся прежние). */
+  function showPalette(v) {
+    var map = {};
+    if (typeof v === 'string' && v.indexOf('|') > 0)
+      v.slice(v.indexOf('|') + 1).split(';').forEach(function (pair) {
+        var at = pair.indexOf('=');
+        if (at > 0) map[pair.slice(0, at)] = pair.slice(at + 1);
+      });
+    document.querySelectorAll('#ed-list .prop').forEach(function (wrap) {
+      var inp = wrap.querySelector('[data-key]');
+      if (!inp) return;
+      var k = inp.getAttribute('data-key'), pv = wrap.querySelector('.p-val[data-val]');
+      var locked = Object.prototype.hasOwnProperty.call(map, k);
+      if (locked && !wrap.classList.contains('p-locked')) {
+        wrap.dataset.own = inp.type === 'checkbox' ? '' : inp.value;
+        wrap.dataset.ownLabel = pv ? pv.textContent : '';
+      }
+      if (locked) {
+        if (inp.type === 'color' && /^#[0-9A-Fa-f]{6}/.test(map[k])) inp.value = map[k].slice(0, 7).toLowerCase();
+        else if (inp.type === 'range') inp.value = map[k];
+        else if (inp.tagName === 'SELECT') inp.value = map[k];
+        if (pv) pv.textContent = fmtVal(map[k]);
+      } else if (wrap.classList.contains('p-locked')) {
+        if (wrap.dataset.own !== undefined && inp.type !== 'checkbox') inp.value = wrap.dataset.own;
+        if (pv) pv.textContent = wrap.dataset.ownLabel || '';
+      }
+      wrap.classList.toggle('p-locked', locked);
+      wrap.title = locked ? 'Задано палитрой темы — выберите «Свои цвета», чтобы настроить вручную' : '';
+    });
   }
 
   function buildEditor() {
@@ -568,7 +602,9 @@
             var v = e.target.value;
             setProp(key, v);
             wrap.querySelector('.p-val[data-val]').textContent = fmtVal(v);
+            if (key === 'ColorScheme') showPalette(v);
           });
+          if (key === 'ColorScheme') setTimeout(function () { showPalette(val); }, 0);
         } else { // Text / Font
           wrap.innerHTML = head + '<input type="text" data-key="' + esc(key) + '" value="' + esc(val) + '">';
           var inp = wrap.querySelector('input');

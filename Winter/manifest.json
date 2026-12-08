@@ -495,6 +495,29 @@
       "Label": "Тишина: фразы (через | — по очереди)",
       "Value": "💬 Чат пуст — напишите сообщение!|👋 Поздоровайтесь со стримером!|🤖 Вас приветствует чат-система стримера. Пишите — всё появится здесь!|❓ Есть вопрос? Задайте его в чате!|🔥 Как вам стрим? Расскажите в чате!"
     },
+    "ColorScheme": {
+      "Type": "Select",
+      "Label": "Палитра темы",
+      "Value": "theme",
+      "Enumerate": [
+        {
+          "Value": "theme",
+          "Label": "Свои цвета (настройки ниже)"
+        },
+        {
+          "Value": "polar|ColorUserName=#9DFFCB;BackgroundColor=#0B1A24;AccentColor=#7CFFCB;MentionColor=#7CFFCB",
+          "Label": "Полярная ночь"
+        },
+        {
+          "Value": "rowan|ColorUserName=#FF9EA8;BackgroundColor=#2A0F18;AccentColor=#FF6B7A;MentionColor=#FF6B7A",
+          "Label": "Рябина"
+        },
+        {
+          "Value": "light|Color=#0E2A4A;ColorUserName=#2A6FB0;BackgroundColor=#F2F8FF;AccentColor=#2A6FB0;MentionColor=#2A6FB0;TextShadowColor=#FFFFFF",
+          "Label": "Светлая"
+        }
+      ]
+    },
     "TextSize": {
       "Type": "Slider",
       "Label": "Размер текста",

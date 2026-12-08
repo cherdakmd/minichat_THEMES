@@ -433,6 +433,27 @@
       "Label": "Quiet chat: phrases (separated by |, shown in turn)",
       "Value": "💬 The chat is empty — say something!|👋 Say hi to the streamer!|🤖 Welcome to the streamer's chat system. Type away — it will show up here!|❓ Got a question? Ask it in the chat!|🔥 Enjoying the stream? Tell us in the chat!"
     },
+    "ColorScheme": {
+      "Label": "Theme palette",
+      "Enumerate": [
+        {
+          "Value": "theme",
+          "Label": "Own colours (settings below)"
+        },
+        {
+          "Value": "mars|BackgroundColor=#140805;AccentColor=#FF7A45;MentionColor=#FF7A45;TextShadowColor=#C2410C",
+          "Label": "Mars"
+        },
+        {
+          "Value": "nebula|BackgroundColor=#0C0614;AccentColor=#D08CFF;MentionColor=#D08CFF;TextShadowColor=#8B3DFF",
+          "Label": "Nebula"
+        },
+        {
+          "Value": "sun|BackgroundColor=#141005;AccentColor=#FFD34D;MentionColor=#FFD34D;TextShadowColor=#E0A800",
+          "Label": "Solar"
+        }
+      ]
+    },
     "TextSize": "Text size",
     "Font": "Font",
     "FontWeight": {

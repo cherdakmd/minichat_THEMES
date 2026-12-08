@@ -591,3 +591,11 @@ html.fx-hide-stickers .text-message img.fx-sticker,
 html.fx-hide-stickers .fx-sticker-only {
   display: none !important;
 }
+
+/* ---------- Готовые палитры (ThemeFX v1.11) ----------
+   Цвета палитры попадают в свойства темы; здесь — только то, что темы
+   задают жёстко: цвет обращения к стримеру. */
+html.fx-pal-text .text-message.reply,
+html.fx-pal-text .text-message.reply a {
+  color: var(--accent, inherit) !important;
+}

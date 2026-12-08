@@ -495,6 +495,33 @@
       "Label": "Тишина: фразы (через | — по очереди)",
       "Value": "💬 Чат пуст — напишите сообщение!|👋 Поздоровайтесь со стримером!|🤖 Вас приветствует чат-система стримера. Пишите — всё появится здесь!|❓ Есть вопрос? Задайте его в чате!|🔥 Как вам стрим? Расскажите в чате!"
     },
+    "ColorScheme": {
+      "Type": "Select",
+      "Label": "Палитра темы",
+      "Value": "theme",
+      "Enumerate": [
+        {
+          "Value": "theme",
+          "Label": "Свои цвета (настройки ниже)"
+        },
+        {
+          "Value": "violet|Color=#F2EAFF;ColorUserName=#D29BFF;BackgroundColor=#140B2E;AccentColor=#C77DFF;MentionColor=#C77DFF",
+          "Label": "Фиолетовое сияние"
+        },
+        {
+          "Value": "pink|Color=#FFEAF4;ColorUserName=#FF9BCB;BackgroundColor=#2A0B22;AccentColor=#FF7AB8;MentionColor=#FF7AB8",
+          "Label": "Розовый рассвет"
+        },
+        {
+          "Value": "ice|Color=#EAF8FF;ColorUserName=#9FE8FF;BackgroundColor=#071A26;AccentColor=#6FD6FF;MentionColor=#6FD6FF",
+          "Label": "Ледяное"
+        },
+        {
+          "Value": "light|Color=#1E1B3A;ColorUserName=#6D28D9;BackgroundColor=#F4F1FF;AccentColor=#8B5CF6;MentionColor=#8B5CF6;TextShadowColor=#FFFFFF",
+          "Label": "Светлая"
+        }
+      ]
+    },
     "TextSize": {
       "Type": "Slider",
       "Label": "Размер текста",

@@ -1,5 +1,5 @@
 /* ============================================================
-   ThemeFX v1.10 — общая библиотека эффектов тем Minichat
+   ThemeFX v1.11 — общая библиотека эффектов тем Minichat
    Конфетти, глитч, ЗВУКОВЫЕ СХЕМЫ (WebAudio, без файлов),
    погода на фоне: снег / звёзды / метеоры / летучие мыши /
    фейерверки, авто-цвет ника по хешу имени,
@@ -15,6 +15,7 @@
    выравнивание, направление и масштаб чата; листья и дождь в декоре.
    ОСОБЫЕ СООБЩЕНИЯ И СМАЙЛЫ: объявления, /me, первое сообщение, выделения
    Minichat; крупные смайлы, лимит смайлов, скрытие стикеров.
+   ПАЛИТРЫ: готовые цветовые схемы темы одной настройкой (ColorScheme).
    Подключается в index.html перед template.js:
      <link href="effects.css" rel="stylesheet">
      <script src="effects.js"></script>
@@ -1596,6 +1597,68 @@
 		}, applyPlacement);
 	}
 
+	/* ---------- Готовые палитры (ThemeFX v1.11) ----------
+	   ColorScheme: 'theme' — свои цвета из настроек, иначе 'id|Свойство=значение;…'.
+	   Пока выбрана палитра, её значения главнее настроек; при возврате на
+	   «Свои цвета» прежние значения восстанавливаются. */
+	var palette = { orig: {}, applied: {}, keys: [] };
+
+	function parseScheme(v) {
+		if (typeof v !== 'string' || v.indexOf('|') < 0) return null;
+		var out = {}, n = 0;
+		var pairs = v.slice(v.indexOf('|') + 1).split(';');
+		for (var i = 0; i < pairs.length; i++) {
+			var at = pairs[i].indexOf('=');
+			if (at <= 0) continue;
+			var val = pairs[i].slice(at + 1);
+			out[pairs[i].slice(0, at)] = /^-?\d+(\.\d+)?$/.test(val) ? Number(val) : val;
+			n++;
+		}
+		return n ? out : null;
+	}
+
+	function applyPalette() {
+		var vm = fx.vm;
+		if (!vm) return;
+		var map = parseScheme(vm.ColorScheme);
+		var k, i;
+		// вернуть свойства, которых нет в новой палитре
+		for (i = 0; i < palette.keys.length; i++) {
+			k = palette.keys[i];
+			// значение поменяли снаружи (пользователь в настройках) — это новые «свои цвета»
+			if (k in palette.orig && vm[k] !== palette.applied[k]) palette.orig[k] = vm[k];
+			if (!map || !(k in map)) {
+				if (k in palette.orig) vm[k] = palette.orig[k];
+				delete palette.orig[k];
+				delete palette.applied[k];
+			}
+		}
+		palette.keys = [];
+		var root = document.documentElement;
+		root.classList.toggle('fx-pal', !!map);
+		// палитра меняет цвет текста — обращения к стримеру красим акцентом, а не цветом темы
+		root.classList.toggle('fx-pal-text', !!(map && ('Color' in map || 'BackgroundColor' in map)));
+		if (!map) return;
+		for (k in map) {
+			if (!Object.prototype.hasOwnProperty.call(map, k) || vm[k] === undefined) continue;
+			if (!(k in palette.orig)) palette.orig[k] = vm[k];
+			if (vm[k] !== map[k]) vm[k] = map[k];
+			palette.applied[k] = map[k];
+			palette.keys.push(k);
+		}
+	}
+
+	function watchPalette(vm) {
+		applyPalette();
+		if (!vm || typeof vm.$watch !== 'function') return;
+		vm.$watch(function () {
+			var map = parseScheme(vm.ColorScheme), sig = String(vm.ColorScheme);
+			// если настройки пришли заново (Minichat обновил свойства) — палитра снова главнее
+			if (map) for (var k in map) sig += '|' + vm[k];
+			return sig;
+		}, applyPalette);
+	}
+
 	/* ---------- Значки площадок (ThemeFX v1.8) ----------
 	   ServiceIconStyle: badge — белый логотип на плашке цвета площадки,
 	   color — логотип цветом площадки, theme — логотип цветом текста темы,
@@ -1739,6 +1802,7 @@
 		try { watchChat(vm); } catch (e) {}
 		try { watchServiceIcons(vm); } catch (e) {}
 		try { watchUnified(vm); } catch (e) {}
+		try { watchPalette(vm); } catch (e) {}
 		var w = ensureWeather();
 		if (w) {
 			fitCanvas(w.canvas);
@@ -1764,6 +1828,8 @@
 		parseAmount: parseAmount,
 		donationMuted: donationMuted,
 		markDecor: markDecor,
+		applyPalette: applyPalette,
+		parseScheme: parseScheme,
 		serviceIcon: svcUri,
 		LiveLabels: LIVE_LABELS,
 		Layouts: LAYOUTS,

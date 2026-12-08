@@ -495,6 +495,33 @@
       "Label": "Тишина: фразы (через | — по очереди)",
       "Value": "💬 Чат пуст — напишите сообщение!|👋 Поздоровайтесь со стримером!|🤖 Вас приветствует чат-система стримера. Пишите — всё появится здесь!|❓ Есть вопрос? Задайте его в чате!|🔥 Как вам стрим? Расскажите в чате!"
     },
+    "ColorScheme": {
+      "Type": "Select",
+      "Label": "Палитра темы",
+      "Value": "theme",
+      "Enumerate": [
+        {
+          "Value": "theme",
+          "Label": "Свои цвета (настройки ниже)"
+        },
+        {
+          "Value": "copper|ColorUserName=#E8895A;AccentColor=#D9733B;MentionColor=#D9733B",
+          "Label": "Медь"
+        },
+        {
+          "Value": "verdigris|Color=#E3F0E8;ColorUserName=#7CC9B0;BackgroundColor=#14231F;AccentColor=#5FB49C;MentionColor=#5FB49C",
+          "Label": "Патина"
+        },
+        {
+          "Value": "iron|Color=#EDEDED;ColorUserName=#C9C9CF;BackgroundColor=#1C1C1E;AccentColor=#A8A8B3;MentionColor=#A8A8B3",
+          "Label": "Чугун"
+        },
+        {
+          "Value": "parchment|Color=#3A2414;ColorUserName=#8B4513;BackgroundColor=#EAD9B5;AccentColor=#B5651D;MentionColor=#B5651D;TextShadowColor=#FFFFFF",
+          "Label": "Пергамент (светлая)"
+        }
+      ]
+    },
     "TextSize": {
       "Type": "Slider",
       "Label": "Размер текста",

@@ -42,8 +42,8 @@ html, body {
   word-break: break-all;
   line-height: 1.2;
   letter-spacing: 0.1em;
-  color: #00FF41;
-  text-shadow: 0 0 4px rgba(0, 255, 65, 0.9), 0 0 12px rgba(0, 255, 65, 0.45);
+  color: var(--accent, #00FF41);
+  text-shadow: 0 0 4px var(--accent, #00FF41), 0 0 12px var(--accent-weak, rgba(0, 255, 65, 0.45));
   animation: rain-fall linear infinite;
   will-change: transform;
 }
@@ -124,8 +124,8 @@ html, body {
 }
 
 .text-message.reply {
-  color: #00FF41 !important;
-  text-shadow: 0 0 8px rgba(0, 255, 65, 0.8) !important;
+  color: var(--accent, #00FF41) !important;
+  text-shadow: 0 0 8px var(--accent-weak, rgba(0, 255, 65, 0.8)) !important;
 }
 
 .text-message.highlighted {

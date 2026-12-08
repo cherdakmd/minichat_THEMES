@@ -495,6 +495,33 @@
       "Label": "Тишина: фразы (через | — по очереди)",
       "Value": "💬 Чат пуст — напишите сообщение!|👋 Поздоровайтесь со стримером!|🤖 Вас приветствует чат-система стримера. Пишите — всё появится здесь!|❓ Есть вопрос? Задайте его в чате!|🔥 Как вам стрим? Расскажите в чате!"
     },
+    "Palette": {
+      "Type": "Select",
+      "Label": "Палитра темы",
+      "Value": "gruvbox",
+      "Enumerate": [
+        {
+          "Value": "mono",
+          "Label": "Моно (серая)"
+        },
+        {
+          "Value": "gruvbox",
+          "Label": "Gruvbox"
+        },
+        {
+          "Value": "solarized",
+          "Label": "Solarized"
+        },
+        {
+          "Value": "phosphor",
+          "Label": "Зелёный фосфор"
+        },
+        {
+          "Value": "light",
+          "Label": "Светлая (для светлых сцен)"
+        }
+      ]
+    },
     "TextSize": {
       "Type": "Slider",
       "Label": "Размер текста",
@@ -1064,33 +1091,6 @@
         {
           "Value": "log",
           "Label": "12:34 | ник | текст"
-        }
-      ]
-    },
-    "Palette": {
-      "Type": "Select",
-      "Label": "Палитра",
-      "Value": "gruvbox",
-      "Enumerate": [
-        {
-          "Value": "mono",
-          "Label": "Моно (серая)"
-        },
-        {
-          "Value": "gruvbox",
-          "Label": "Gruvbox"
-        },
-        {
-          "Value": "solarized",
-          "Label": "Solarized"
-        },
-        {
-          "Value": "phosphor",
-          "Label": "Зелёный фосфор"
-        },
-        {
-          "Value": "light",
-          "Label": "Светлая (для светлых сцен)"
         }
       ]
     },

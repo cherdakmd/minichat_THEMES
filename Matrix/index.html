@@ -19,7 +19,7 @@
 
     <body>
         <div class="widget" id="widget">
-            <div class="matrix-rain" v-if="EnableRain" aria-hidden="true">
+            <div class="matrix-rain" v-if="EnableRain" aria-hidden="true" :style="{ '--accent': AccentColor || '#00FF41', '--accent-weak': 'transparent' }">
                 <div class="rain-col" v-for="n in 26" :key="n" :style="RainColStyle(n)">{{ RainColText(n) }}</div>
             </div>
             <div class="live-events" v-if="ShowLive && LiveEvents.length">

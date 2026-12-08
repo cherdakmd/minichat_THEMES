@@ -433,6 +433,27 @@
       "Label": "Quiet chat: phrases (separated by |, shown in turn)",
       "Value": "💬 The chat is empty — say something!|👋 Say hi to the streamer!|🤖 Welcome to the streamer's chat system. Type away — it will show up here!|❓ Got a question? Ask it in the chat!|🔥 Enjoying the stream? Tell us in the chat!"
     },
+    "ColorScheme": {
+      "Label": "Theme palette",
+      "Enumerate": [
+        {
+          "Value": "theme",
+          "Label": "Own colours (settings below)"
+        },
+        {
+          "Value": "blue|Color=#FFFFFF;ColorUserName=#FFFF55;BackgroundColor=#0000AA;AccentColor=#55FFFF;MentionColor=#55FFFF;BackgroundOpacity=100",
+          "Label": "Blue panels (Norton)"
+        },
+        {
+          "Value": "green|Color=#33FF66;ColorUserName=#99FFAA;AccentColor=#33FF66;MentionColor=#33FF66",
+          "Label": "Green terminal"
+        },
+        {
+          "Value": "amber|Color=#FFB000;ColorUserName=#FFD27A;AccentColor=#FFB000;MentionColor=#FFB000",
+          "Label": "Amber terminal"
+        }
+      ]
+    },
     "TextSize": "Text size",
     "Font": "Font",
     "FontWeight": {

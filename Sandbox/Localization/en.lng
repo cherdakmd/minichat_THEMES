@@ -433,6 +433,27 @@
       "Label": "Quiet chat: phrases (separated by |, shown in turn)",
       "Value": "💬 The chat is empty — say something!|👋 Say hi to the streamer!|🤖 Welcome to the streamer's chat system. Type away — it will show up here!|❓ Got a question? Ask it in the chat!|🔥 Enjoying the stream? Tell us in the chat!"
     },
+    "ColorScheme": {
+      "Label": "Theme palette",
+      "Enumerate": [
+        {
+          "Value": "theme",
+          "Label": "Own colours (settings below)"
+        },
+        {
+          "Value": "nether|ColorUserName=#FFB35A;BackgroundColor=#4A1010;AccentColor=#FFB35A;MentionColor=#FFB35A;TextShadowColor=#1A0505",
+          "Label": "Nether"
+        },
+        {
+          "Value": "end|ColorUserName=#E8D5FF;BackgroundColor=#1E1030;AccentColor=#C89BFF;MentionColor=#C89BFF;TextShadowColor=#0A0514",
+          "Label": "The End"
+        },
+        {
+          "Value": "forest|ColorUserName=#C9FF6B;BackgroundColor=#1E4A22;AccentColor=#C9FF6B;MentionColor=#C9FF6B;TextShadowColor=#0A1A0C",
+          "Label": "Forest"
+        }
+      ]
+    },
     "TextSize": "Text size",
     "Font": "Font",
     "FontWeight": {
