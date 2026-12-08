@@ -332,7 +332,7 @@
 				Color: u.color,
 				Roles: [],
 				Reply: false,
-				Meta: { Highlighted: Math.random() < 0.08, FirstMessage: Math.random() < 0.05 },
+				Meta: { Highlighted: Math.random() < 0.08, FirstMessage: Math.random() < 0.05, Me: Math.random() < 0.04 },
 				isDeleted: false,
 				Text: TEXTS[Math.floor(Math.random() * TEXTS.length)],
 			};
@@ -425,6 +425,17 @@
 						Text: c.reply,
 					});
 				}, 900 / (self2.rate || 1));
+			} else if (kind === 'special') {
+				// особые сообщения по очереди: объявление, /me, новичок, смайлы, эмодзи
+				var sm = this.makeChatMessage();
+				sm.Reply = false; sm.Meta = { Highlighted: false }; delete sm.FormattedText;
+				var step = (this.specialStep = ((this.specialStep || 0) + 1) % 5);
+				if (step === 1) { sm.Meta.Announcement = true; sm.Roles = ['Moderator']; sm.Text = 'Розыгрыш в 20:00 — пишите !участвую'; }
+				else if (step === 2) { sm.Meta.Me = true; sm.Text = 'машет всем рукой'; }
+				else if (step === 3) { sm.Meta.FirstMessage = true; sm.Roles = []; sm.Text = 'Привет! Я тут впервые'; }
+				else if (step === 4) { sm.FormattedText = makeEmote(0) + ' ' + makeEmote(1) + ' ' + makeEmote(2); sm.Text = ':emote: :emote: :emote:'; }
+				else { sm.Text = '\uD83D\uDD25\uD83D\uDD25\uD83D\uDD25'; }
+				this.pushMessage(sm);
 			} else if (kind === 'live') {
 				// Demo.trigger('live', 'Raid') — событие конкретного типа
 				var pool = LIVE_EVENTS.filter(function (e) { return !liveType || e.LiveType === liveType; });

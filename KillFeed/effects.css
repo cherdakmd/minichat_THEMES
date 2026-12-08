@@ -488,3 +488,106 @@ html.fx-newtop.fx-layout-vertical .messages {
 html.fx-scaled #widget {
   zoom: var(--fx-scale, 1);
 }
+
+/* ---------- Особые сообщения и смайлы (ThemeFX v1.10) ---------- */
+
+/* объявление (Twitch): значок над текстом и рамка */
+.fx-ann-tag {
+  display: none;
+}
+
+html.fx-sp-ann .fx-ann-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  width: max-content;
+  margin: 0 0 0.3em;
+  padding: 0.18em 0.55em 0.18em 0.4em;
+  border-radius: 0.45em;
+  background: var(--fx-ann, #9147FF);
+  font-size: 0.66em;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: none;
+  color: #FFFFFF;
+}
+
+.fx-ann-tag i {
+  display: block;
+  flex: 0 0 auto;
+  width: 1.25em;
+  height: 1.25em;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23000%22%3E%3Cpath%20d%3D%22M3%209.5v5a1%201%200%200%200%201%201h2.2l5.3%204.2V3.8L6.2%208H4a1%201%200%200%200-1%201.5zM14%208.2v7.6a4.2%204.2%200%200%200%200-7.6zM14%203.3v2.1a6.9%206.9%200%200%201%200%2013.2v2.1a9%209%200%200%200%200-17.4z%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23000%22%3E%3Cpath%20d%3D%22M3%209.5v5a1%201%200%200%200%201%201h2.2l5.3%204.2V3.8L6.2%208H4a1%201%200%200%200-1%201.5zM14%208.2v7.6a4.2%204.2%200%200%200%200-7.6zM14%203.3v2.1a6.9%206.9%200%200%201%200%2013.2v2.1a9%209%200%200%200%200-17.4z%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+}
+
+.fx-ann-tag b {
+  font-weight: inherit;
+}
+
+html.fx-sp-ann .fx-announce .div_message,
+html.fx-sp-ann .fx-announce .bubble,
+html.fx-sp-ann .fx-announce.fx-nocard {
+  outline: 0.18em solid var(--fx-ann, #9147FF) !important;
+  outline-offset: 0.1em;
+}
+
+html.fx-layout-ticker.fx-sp-ann .fx-ann-tag {
+  display: inline-flex;
+  margin: 0 0.4em 0 0;
+}
+
+/* /me — курсивом, цветом ника */
+html.fx-sp-me .fx-me .text-message:not(.deleted) {
+  font-style: italic;
+}
+
+html.fx-sp-me-name .fx-me .text-message:not(.deleted) {
+  color: var(--fx-me-color, inherit) !important;
+}
+
+/* первое сообщение зрителя */
+html.fx-sp-first .fx-first-msg .div_message,
+html.fx-sp-first .fx-first-msg .bubble,
+html.fx-sp-first .fx-first-msg.fx-nocard {
+  outline: 0.15em dashed #38BDF8;
+  outline-offset: 0.1em;
+}
+
+/* выделения из настроек Minichat (ники, фразы) */
+html.fx-sp-flag .fx-flagged .div_message,
+html.fx-sp-flag .fx-flagged .bubble,
+html.fx-sp-flag .fx-flagged.fx-nocard {
+  outline: 0.15em solid var(--fx-mention, var(--accent, #FFC83D));
+  outline-offset: 0.1em;
+}
+
+/* сообщение только из смайлов — крупно */
+html.fx-big-emotes:not(.fx-layout-ticker) .fx-emote-only .text-message:not(.deleted) img:not(.fx-sticker) {
+  height: var(--fx-emote-h, 3em) !important;
+  width: auto !important;
+  max-height: none !important;
+  max-width: none !important;
+  margin-bottom: 0 !important;
+  vertical-align: middle;
+}
+
+html.fx-big-emotes:not(.fx-layout-ticker) .fx-emoji-only .text-message:not(.deleted) {
+  font-size: calc(var(--fx-emote-h, 3em) * 0.75);
+  line-height: 1.15;
+  vertical-align: middle;
+}
+
+/* лимит смайлов и скрытие стикеров */
+.text-message img.fx-emote-over {
+  display: none !important;
+}
+
+html.fx-hide-stickers .text-message img.fx-sticker,
+html.fx-hide-stickers .fx-sticker-only {
+  display: none !important;
+}

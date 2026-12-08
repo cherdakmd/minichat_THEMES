@@ -286,7 +286,7 @@ html .service-icon img.fx-svc-theme { --fx-si-color: var(--accent); }
 ## Единые настройки (ThemeFX v1.9)
 
 Во всех темах один набор общих свойств и один порядок групп:
-**Чат → Текст и цвета → Карточки → Донаты и события → Роли и фильтры → Декор → Звук → Производительность → Настройки темы**
+**Чат → Текст и цвета → Карточки → Донаты и события → Роли и фильтры → Особые сообщения → Смайлы → Декор → Звук → Производительность → Настройки темы**
 (свои свойства темы — в конце). Порядок, подписи и значения по умолчанию задаёт `.github/scripts/themegen/unify.py`:
 `python3 .github/scripts/themegen/unify.py` приводит все темы (свои значения тем не трогает), `--check` — проверка для CI.
 Генераторы тем (`common.make_manifest`) вызывают его сами. Префиксы подписей: «Тишина:», «Донат:», «Декор:».
@@ -306,6 +306,16 @@ html .service-icon img.fx-svc-theme { --fx-si-color: var(--accent); }
 Сумма — из поля `Amount` (или `Data.Amount`) действия либо последнего доната в `Messages`, иначе — число из текста
 («500 ₽», «1 000 руб», «$5»). Если сумму узнать нельзя, эффекты остаются. Глитч на таких сообщениях снимает класс
 `.fx-don-quiet` (ThemeFX ставит его на `.display_message`). Свой обработчик доната в теме ничего дополнительно проверять не должен.
+
+**Особые сообщения и смайлы (ThemeFX v1.10).** Группы «Особые сообщения» (`SpecialAnnouncements`, `AnnouncementColor`,
+`SpecialMe` — Select `name` / `italic` / `off`, `SpecialFirst`, `SpecialHighlights`) и «Смайлы» (`BigEmotes`,
+`BigEmoteSize` 150–500 %, `MaxEmotes` 0–30, `HideStickers`). ThemeFX ставит на `.display_message` классы по данным
+сообщения: `fx-announce` (и вставляет `.fx-ann-tag` первым элементом карточки), `fx-me` (+ переменная `--fx-me-color`),
+`fx-first-msg`, `fx-flagged`, `fx-emote-only`, `fx-emoji-only`, `fx-sticker-only`; картинкам в `.text-message` —
+`fx-sticker` и `fx-emote-over`. Включённость — классы на `<html>`: `fx-sp-ann`, `fx-sp-me`, `fx-sp-me-name`, `fx-sp-first`,
+`fx-sp-flag`, `fx-big-emotes`, `fx-hide-stickers`; высота крупных смайлов — `--fx-emote-h`. Смайлом считается любой `<img>`
+в `.text-message`, кроме `.message-image`; служебные элементы печатающихся тем (`.typed-cursor`, `.cursor`, `[aria-hidden]`)
+текстом не считаются. Своё оформление пишите под эти классы.
 
 **Декор темы.** ThemeFX обходит `#widget` и помечает `data-fxd` каждый элемент, внутри которого нет `.messages` и `.live-events`;
 в `html.fx-nodeco` они скрыты вместе с `.fx-deco` (кроме разовых `.fx-oneshot`). Если элемент без чата нужно оставить, дайте ему класс `fx-keep`.
