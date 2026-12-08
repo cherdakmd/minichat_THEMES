@@ -433,6 +433,27 @@
       "Label": "Quiet chat: phrases (separated by |, shown in turn)",
       "Value": "💬 The chat is empty — say something!|👋 Say hi to the streamer!|🤖 Welcome to the streamer's chat system. Type away — it will show up here!|❓ Got a question? Ask it in the chat!|🔥 Enjoying the stream? Tell us in the chat!"
     },
+    "ColorScheme": {
+      "Label": "Theme palette",
+      "Enumerate": [
+        {
+          "Value": "theme",
+          "Label": "Own colours (settings below)"
+        },
+        {
+          "Value": "potion|Color=#EFFFE6;ColorUserName=#B6FF5C;BackgroundColor=#0F1A0B;AccentColor=#7CFF3A;MentionColor=#7CFF3A",
+          "Label": "Witch potion"
+        },
+        {
+          "Value": "blood|Color=#FFE9EC;ColorUserName=#FF6B6B;BackgroundColor=#1A0508;AccentColor=#E01E37;MentionColor=#E01E37",
+          "Label": "Blood"
+        },
+        {
+          "Value": "ghost|Color=#EEF6FF;ColorUserName=#BFE3FF;BackgroundColor=#0F1420;AccentColor=#8FD3FF;MentionColor=#8FD3FF",
+          "Label": "Ghostly"
+        }
+      ]
+    },
     "TextSize": "Text size",
     "Font": "Font",
     "FontWeight": {

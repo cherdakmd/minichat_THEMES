@@ -495,6 +495,29 @@
       "Label": "Тишина: фразы (через | — по очереди)",
       "Value": "💬 Чат пуст — напишите сообщение!|👋 Поздоровайтесь со стримером!|🤖 Вас приветствует чат-система стримера. Пишите — всё появится здесь!|❓ Есть вопрос? Задайте его в чате!|🔥 Как вам стрим? Расскажите в чате!"
     },
+    "ColorScheme": {
+      "Type": "Select",
+      "Label": "Палитра темы",
+      "Value": "theme",
+      "Enumerate": [
+        {
+          "Value": "theme",
+          "Label": "Свои цвета (настройки ниже)"
+        },
+        {
+          "Value": "mars|BackgroundColor=#140805;AccentColor=#FF7A45;MentionColor=#FF7A45;TextShadowColor=#C2410C",
+          "Label": "Марс"
+        },
+        {
+          "Value": "nebula|BackgroundColor=#0C0614;AccentColor=#D08CFF;MentionColor=#D08CFF;TextShadowColor=#8B3DFF",
+          "Label": "Туманность"
+        },
+        {
+          "Value": "sun|BackgroundColor=#141005;AccentColor=#FFD34D;MentionColor=#FFD34D;TextShadowColor=#E0A800",
+          "Label": "Солнечная"
+        }
+      ]
+    },
     "TextSize": {
       "Type": "Slider",
       "Label": "Размер текста",

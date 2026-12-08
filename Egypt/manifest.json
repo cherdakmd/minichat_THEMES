@@ -495,6 +495,29 @@
       "Label": "Тишина: фразы (через | — по очереди)",
       "Value": "💬 Чат пуст — напишите сообщение!|👋 Поздоровайтесь со стримером!|🤖 Вас приветствует чат-система стримера. Пишите — всё появится здесь!|❓ Есть вопрос? Задайте его в чате!|🔥 Как вам стрим? Расскажите в чате!"
     },
+    "ColorScheme": {
+      "Type": "Select",
+      "Label": "Палитра темы",
+      "Value": "theme",
+      "Enumerate": [
+        {
+          "Value": "theme",
+          "Label": "Свои цвета (настройки ниже)"
+        },
+        {
+          "Value": "turquoise|ColorUserName=#0E7C7B;AccentColor=#14A39A;MentionColor=#14A39A",
+          "Label": "Бирюза"
+        },
+        {
+          "Value": "granite|Color=#2A140C;ColorUserName=#7A1E12;BackgroundColor=#D9B8A0;AccentColor=#8B2E1A;MentionColor=#8B2E1A",
+          "Label": "Красный гранит"
+        },
+        {
+          "Value": "night|Color=#F2E6C8;ColorUserName=#7FB2FF;BackgroundColor=#1A1630;AccentColor=#E0B84A;MentionColor=#E0B84A;TextShadowColor=#000000",
+          "Label": "Ночь над Нилом"
+        }
+      ]
+    },
     "TextSize": {
       "Type": "Slider",
       "Label": "Размер текста",

@@ -495,6 +495,33 @@
       "Label": "Тишина: фразы (через | — по очереди)",
       "Value": "💬 Чат пуст — напишите сообщение!|👋 Поздоровайтесь со стримером!|🤖 Вас приветствует чат-система стримера. Пишите — всё появится здесь!|❓ Есть вопрос? Задайте его в чате!|🔥 Как вам стрим? Расскажите в чате!"
     },
+    "ColorScheme": {
+      "Type": "Select",
+      "Label": "Палитра темы",
+      "Value": "theme",
+      "Enumerate": [
+        {
+          "Value": "theme",
+          "Label": "Свои цвета (настройки ниже)"
+        },
+        {
+          "Value": "deep|ColorUserName=#5FB8FF;BackgroundColor=#04162B;AccentColor=#3BA0FF;MentionColor=#3BA0FF",
+          "Label": "Глубина"
+        },
+        {
+          "Value": "tropic|ColorUserName=#7CFFD9;BackgroundColor=#0B4F4A;AccentColor=#2EE6B6;MentionColor=#2EE6B6",
+          "Label": "Тропики"
+        },
+        {
+          "Value": "coral|Color=#FFF0EC;ColorUserName=#FF9E8A;BackgroundColor=#2A1438;AccentColor=#FF7A6B;MentionColor=#FF7A6B",
+          "Label": "Коралловый риф"
+        },
+        {
+          "Value": "light|Color=#0B2A3A;ColorUserName=#0369A1;BackgroundColor=#E6F6FF;AccentColor=#0EA5E9;MentionColor=#0EA5E9;TextShadowColor=#FFFFFF",
+          "Label": "Светлая (лагуна)"
+        }
+      ]
+    },
     "TextSize": {
       "Type": "Slider",
       "Label": "Размер текста",

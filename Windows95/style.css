@@ -173,7 +173,7 @@ html, body {
 /* Ссылки как в Win95 */
 .text-message,
 .text-message a {
-  color: #000;
+  color: var(--text, #000);
 }
 
 .text-message a {

@@ -495,6 +495,29 @@
       "Label": "Тишина: фразы (через | — по очереди)",
       "Value": "💬 Чат пуст — напишите сообщение!|👋 Поздоровайтесь со стримером!|🤖 Вас приветствует чат-система стримера. Пишите — всё появится здесь!|❓ Есть вопрос? Задайте его в чате!|🔥 Как вам стрим? Расскажите в чате!"
     },
+    "ColorScheme": {
+      "Type": "Select",
+      "Label": "Палитра темы",
+      "Value": "theme",
+      "Enumerate": [
+        {
+          "Value": "theme",
+          "Label": "Свои цвета (настройки ниже)"
+        },
+        {
+          "Value": "ember|Color=#F2E6DF;ColorUserName=#FFD2B8;BackgroundColor=#1A0D0B;AccentColor=#FF8A5B;MentionColor=#FF8A5B",
+          "Label": "Тлеющие угли"
+        },
+        {
+          "Value": "void|Color=#ECE8F6;ColorUserName=#E3D4FF;BackgroundColor=#120B1F;AccentColor=#B69CFF;MentionColor=#B69CFF",
+          "Label": "Фиолетовая пустота"
+        },
+        {
+          "Value": "moss|Color=#E6F0E6;ColorUserName=#D8FFD8;BackgroundColor=#0B140F;AccentColor=#9FE3A6;MentionColor=#9FE3A6",
+          "Label": "Мох"
+        }
+      ]
+    },
     "TextSize": {
       "Type": "Slider",
       "Label": "Размер текста",

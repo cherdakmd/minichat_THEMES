@@ -433,6 +433,31 @@
       "Label": "Quiet chat: phrases (separated by |, shown in turn)",
       "Value": "💬 The chat is empty — say something!|👋 Say hi to the streamer!|🤖 Welcome to the streamer's chat system. Type away — it will show up here!|❓ Got a question? Ask it in the chat!|🔥 Enjoying the stream? Tell us in the chat!"
     },
+    "Palette": {
+      "Label": "Theme palette",
+      "Enumerate": [
+        {
+          "Value": "mono",
+          "Label": "Mono (grey)"
+        },
+        {
+          "Value": "gruvbox",
+          "Label": "Gruvbox"
+        },
+        {
+          "Value": "solarized",
+          "Label": "Solarized"
+        },
+        {
+          "Value": "phosphor",
+          "Label": "Green phosphor"
+        },
+        {
+          "Value": "light",
+          "Label": "Light (for light scenes)"
+        }
+      ]
+    },
     "TextSize": "Text size",
     "Font": "Font",
     "FontWeight": {
@@ -703,31 +728,6 @@
         {
           "Value": "log",
           "Label": "12:34 | nick | text"
-        }
-      ]
-    },
-    "Palette": {
-      "Label": "Palette",
-      "Enumerate": [
-        {
-          "Value": "mono",
-          "Label": "Mono (grey)"
-        },
-        {
-          "Value": "gruvbox",
-          "Label": "Gruvbox"
-        },
-        {
-          "Value": "solarized",
-          "Label": "Solarized"
-        },
-        {
-          "Value": "phosphor",
-          "Label": "Green phosphor"
-        },
-        {
-          "Value": "light",
-          "Label": "Light (for light scenes)"
         }
       ]
     },

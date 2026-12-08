@@ -495,6 +495,29 @@
       "Label": "Тишина: фразы (через | — по очереди)",
       "Value": "💬 Чат пуст — напишите сообщение!|👋 Поздоровайтесь со стримером!|🤖 Вас приветствует чат-система стримера. Пишите — всё появится здесь!|❓ Есть вопрос? Задайте его в чате!|🔥 Как вам стрим? Расскажите в чате!"
     },
+    "ColorScheme": {
+      "Type": "Select",
+      "Label": "Палитра темы",
+      "Value": "theme",
+      "Enumerate": [
+        {
+          "Value": "theme",
+          "Label": "Свои цвета (настройки ниже)"
+        },
+        {
+          "Value": "green|Color=#B8FFC8;ColorUserName=#39FF6E;BackgroundColor=#020A04;AccentColor=#39FF6E;MentionColor=#39FF6E;TextShadowColor=#39FF6E",
+          "Label": "Зелёный люминофор"
+        },
+        {
+          "Value": "amber|Color=#FFD9A0;ColorUserName=#FFB000;BackgroundColor=#0A0602;AccentColor=#FFB000;MentionColor=#FFB000;TextShadowColor=#FF9900",
+          "Label": "Янтарный"
+        },
+        {
+          "Value": "blue|Color=#DCE8FF;ColorUserName=#8FB8FF;BackgroundColor=#020614;AccentColor=#6FA0FF;MentionColor=#6FA0FF;TextShadowColor=#3A7BFF",
+          "Label": "Синий кинескоп"
+        }
+      ]
+    },
     "TextSize": {
       "Type": "Slider",
       "Label": "Размер текста",

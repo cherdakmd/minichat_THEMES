@@ -16,6 +16,9 @@ import json
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from palettes import KEYS as PAL_KEYS, PALETTES, scheme_prop  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 
@@ -23,7 +26,7 @@ GROUPS = [
     ('Чат', ['HideMessages', 'MaxMessages', 'DeleteMessageText', 'ShowEffect', 'HideEffect', 'Layout',
              'VerticalOffset', 'VerticalHeight', 'ChatAlign', 'NewestOnTop', 'ChatScale',
              'IdlePrompt', 'IdleMinutes', 'IdleSeconds', 'IdleTexts']),
-    ('Текст и цвета', ['TextSize', 'Font', 'FontWeight', 'LetterSpacing', 'Color', 'ColorUserName',
+    ('Текст и цвета', ['ColorScheme', 'Palette', 'TextSize', 'Font', 'FontWeight', 'LetterSpacing', 'Color', 'ColorUserName',
                        'UseColorUserName', 'AutoNameColor', 'TextShadow', 'TextShadowColor']),
     ('Карточки', ['ShowServiceIcons', 'ServiceIconStyle', 'ShowAvatars', 'AvatarSize', 'AvatarShape', 'ShowBadges',
                   'ShowTimestamps', 'BorderRadius', 'BorderWidth', 'BackgroundColor', 'BackgroundOpacity',
@@ -147,6 +150,24 @@ def unify(theme, props, en):
             props[k] = p
         if k not in en:
             en[k] = json.loads(json.dumps(e))
+    # готовые палитры (v1.15): пункты всегда из palettes.py, выбранная палитра сохраняется по id
+    if theme in PALETTES:
+        for _pid, _ru, _en, kv in PALETTES[theme]:
+            for k in kv:
+                assert PAL_KEYS.get(k, k) in props, (theme, _pid, k)
+        sp, se = scheme_prop(theme, props)
+        old = props.get('ColorScheme', {}).get('Value', 'theme')
+        ids = {v['Value'].split('|')[0]: v['Value'] for v in sp['Enumerate']}
+        sp['Value'] = ids.get(str(old).split('|')[0], 'theme')
+        props['ColorScheme'] = sp
+        en['ColorScheme'] = se
+    else:  # генераторы копируют манифест Winter — чужая палитра не нужна
+        props.pop('ColorScheme', None)
+        en.pop('ColorScheme', None)
+    if 'Palette' in props:
+        props['Palette']['Label'] = 'Палитра темы'
+        if isinstance(en.get('Palette'), dict):
+            en['Palette']['Label'] = 'Theme palette'
     for k, (ru, eng) in LABELS.items():
         if k in props:
             props[k]['Label'] = ru

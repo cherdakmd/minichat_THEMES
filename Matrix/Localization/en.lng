@@ -433,6 +433,27 @@
       "Label": "Quiet chat: phrases (separated by |, shown in turn)",
       "Value": "💬 The chat is empty — say something!|👋 Say hi to the streamer!|🤖 Welcome to the streamer's chat system. Type away — it will show up here!|❓ Got a question? Ask it in the chat!|🔥 Enjoying the stream? Tell us in the chat!"
     },
+    "ColorScheme": {
+      "Label": "Theme palette",
+      "Enumerate": [
+        {
+          "Value": "theme",
+          "Label": "Own colours (settings below)"
+        },
+        {
+          "Value": "red|Color=#FFE0E0;ColorUserName=#FF6464;BackgroundColor=#0A0101;AccentColor=#FF6464;MentionColor=#FF6464",
+          "Label": "Red pill"
+        },
+        {
+          "Value": "blue|Color=#D6E8FF;ColorUserName=#3B9BFF;BackgroundColor=#01040A;AccentColor=#3B9BFF;MentionColor=#3B9BFF",
+          "Label": "Blue pill"
+        },
+        {
+          "Value": "gold|Color=#FFF1C9;ColorUserName=#FFC400;BackgroundColor=#0A0701;AccentColor=#FFC400;MentionColor=#FFC400",
+          "Label": "Golden code"
+        }
+      ]
+    },
     "TextSize": "Text size",
     "Font": "Font",
     "FontWeight": {

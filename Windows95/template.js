@@ -85,6 +85,7 @@ shadow = 'none';
 				style['--msgw'] = Number(this.MaxWidth) === 100 ? '100%' : 'auto';
 				style['--pad'] = (Number(this.Padding) || 0) + 'px';
 				style['--accent'] = this.AccentColor || '#000080';
+				style['--text'] = this.Color || '#000000';
 				style['--accent-weak'] = hexToRgba(this.AccentColor || '#000080', 0.5);
 				style['--bg'] = hexToRgba(this.BackgroundColor || '#000000', (Number(this.BackgroundOpacity) || 0) / 100);
 				style['--bgc'] = style['--bg'];

@@ -433,6 +433,27 @@
       "Label": "Quiet chat: phrases (separated by |, shown in turn)",
       "Value": "💬 The chat is empty — say something!|👋 Say hi to the streamer!|🤖 Welcome to the streamer's chat system. Type away — it will show up here!|❓ Got a question? Ask it in the chat!|🔥 Enjoying the stream? Tell us in the chat!"
     },
+    "ColorScheme": {
+      "Label": "Theme palette",
+      "Enumerate": [
+        {
+          "Value": "theme",
+          "Label": "Own colours (settings below)"
+        },
+        {
+          "Value": "cobalt|Color=#001A66;ColorUserName=#0033CC;BackgroundColor=#FFFFFF;AccentColor=#0033CC;MentionColor=#0033CC",
+          "Label": "Cobalt"
+        },
+        {
+          "Value": "gold|AccentColor=#C9A227;MentionColor=#C9A227",
+          "Label": "With gold"
+        },
+        {
+          "Value": "night|Color=#E8EEFF;ColorUserName=#9DB8FF;BackgroundColor=#0E1F4D;AccentColor=#9DB8FF;MentionColor=#9DB8FF;TextShadowColor=#000000",
+          "Label": "Night gzhel"
+        }
+      ]
+    },
     "TextSize": "Text size",
     "Font": "Font",
     "FontWeight": {

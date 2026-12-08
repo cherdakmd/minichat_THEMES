@@ -433,6 +433,31 @@
       "Label": "Quiet chat: phrases (separated by |, shown in turn)",
       "Value": "💬 The chat is empty — say something!|👋 Say hi to the streamer!|🤖 Welcome to the streamer's chat system. Type away — it will show up here!|❓ Got a question? Ask it in the chat!|🔥 Enjoying the stream? Tell us in the chat!"
     },
+    "ColorScheme": {
+      "Label": "Theme palette",
+      "Enumerate": [
+        {
+          "Value": "theme",
+          "Label": "Own colours (settings below)"
+        },
+        {
+          "Value": "pencil|Color=#3A3A3A;ColorUserName=#111111;AccentColor=#555555;MentionColor=#555555",
+          "Label": "Pencil"
+        },
+        {
+          "Value": "green|Color=#1E6B3A;ColorUserName=#1F3A93;AccentColor=#1F3A93;MentionColor=#1F3A93",
+          "Label": "Green pen"
+        },
+        {
+          "Value": "violet|Color=#5B2A86",
+          "Label": "Violet pen"
+        },
+        {
+          "Value": "chalk|Color=#F2F2F2;ColorUserName=#FFE08A;BackgroundColor=#1F3A2C;AccentColor=#FFE08A;MentionColor=#FFE08A;TextShadowColor=#000000",
+          "Label": "Chalkboard (dark)"
+        }
+      ]
+    },
     "TextSize": "Text size",
     "Font": "Font",
     "FontWeight": {

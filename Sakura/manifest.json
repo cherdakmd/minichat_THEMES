@@ -495,6 +495,29 @@
       "Label": "Тишина: фразы (через | — по очереди)",
       "Value": "💬 Чат пуст — напишите сообщение!|👋 Поздоровайтесь со стримером!|🤖 Вас приветствует чат-система стримера. Пишите — всё появится здесь!|❓ Есть вопрос? Задайте его в чате!|🔥 Как вам стрим? Расскажите в чате!"
     },
+    "ColorScheme": {
+      "Type": "Select",
+      "Label": "Палитра темы",
+      "Value": "theme",
+      "Enumerate": [
+        {
+          "Value": "theme",
+          "Label": "Свои цвета (настройки ниже)"
+        },
+        {
+          "Value": "matcha|Color=#2F3A28;ColorUserName=#4E8A3A;AccentColor=#6BAA4E;MentionColor=#6BAA4E;TextShadowColor=#DDEED0",
+          "Label": "Матча"
+        },
+        {
+          "Value": "plum|Color=#3A1F3A;ColorUserName=#8E3A8A;AccentColor=#8E3A8A;MentionColor=#8E3A8A;TextShadowColor=#E9C8E9",
+          "Label": "Слива"
+        },
+        {
+          "Value": "night|Color=#FBE6EF;ColorUserName=#FF9EC0;BackgroundColor=#1E1020;AccentColor=#FF9EC0;MentionColor=#FF9EC0;TextShadowColor=#3A1028",
+          "Label": "Ночная сакура"
+        }
+      ]
+    },
     "TextSize": {
       "Type": "Slider",
       "Label": "Размер текста",

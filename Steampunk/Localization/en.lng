@@ -433,6 +433,31 @@
       "Label": "Quiet chat: phrases (separated by |, shown in turn)",
       "Value": "💬 The chat is empty — say something!|👋 Say hi to the streamer!|🤖 Welcome to the streamer's chat system. Type away — it will show up here!|❓ Got a question? Ask it in the chat!|🔥 Enjoying the stream? Tell us in the chat!"
     },
+    "ColorScheme": {
+      "Label": "Theme palette",
+      "Enumerate": [
+        {
+          "Value": "theme",
+          "Label": "Own colours (settings below)"
+        },
+        {
+          "Value": "copper|ColorUserName=#E8895A;AccentColor=#D9733B;MentionColor=#D9733B",
+          "Label": "Copper"
+        },
+        {
+          "Value": "verdigris|Color=#E3F0E8;ColorUserName=#7CC9B0;BackgroundColor=#14231F;AccentColor=#5FB49C;MentionColor=#5FB49C",
+          "Label": "Verdigris"
+        },
+        {
+          "Value": "iron|Color=#EDEDED;ColorUserName=#C9C9CF;BackgroundColor=#1C1C1E;AccentColor=#A8A8B3;MentionColor=#A8A8B3",
+          "Label": "Cast iron"
+        },
+        {
+          "Value": "parchment|Color=#3A2414;ColorUserName=#8B4513;BackgroundColor=#EAD9B5;AccentColor=#B5651D;MentionColor=#B5651D;TextShadowColor=#FFFFFF",
+          "Label": "Parchment (light)"
+        }
+      ]
+    },
     "TextSize": "Text size",
     "Font": "Font",
     "FontWeight": {

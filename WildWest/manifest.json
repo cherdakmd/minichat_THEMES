@@ -495,6 +495,33 @@
       "Label": "Тишина: фразы (через | — по очереди)",
       "Value": "💬 Чат пуст — напишите сообщение!|👋 Поздоровайтесь со стримером!|🤖 Вас приветствует чат-система стримера. Пишите — всё появится здесь!|❓ Есть вопрос? Задайте его в чате!|🔥 Как вам стрим? Расскажите в чате!"
     },
+    "ColorScheme": {
+      "Type": "Select",
+      "Label": "Палитра темы",
+      "Value": "theme",
+      "Enumerate": [
+        {
+          "Value": "theme",
+          "Label": "Свои цвета (настройки ниже)"
+        },
+        {
+          "Value": "night|ColorUserName=#FFB35A;BackgroundColor=#1F2238;AccentColor=#FFB35A;MentionColor=#FFB35A",
+          "Label": "Ночь в прерии"
+        },
+        {
+          "Value": "sheriff|ColorUserName=#E3E6EA;BackgroundColor=#3A3A3A;AccentColor=#C9CED6;MentionColor=#C9CED6",
+          "Label": "Шериф (серебро)"
+        },
+        {
+          "Value": "canyon|ColorUserName=#FFE0A0;BackgroundColor=#8E3B1E;AccentColor=#FFE0A0;MentionColor=#FFE0A0",
+          "Label": "Каньон"
+        },
+        {
+          "Value": "poster|Color=#3A2414;ColorUserName=#7A2E12;BackgroundColor=#E8D3A8;AccentColor=#8B4513;MentionColor=#8B4513;TextShadowColor=#FFFFFF",
+          "Label": "Плакат «Разыскивается» (светлая)"
+        }
+      ]
+    },
     "TextSize": {
       "Type": "Slider",
       "Label": "Размер текста",

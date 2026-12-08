@@ -199,7 +199,7 @@ Nothing else to install: fonts, effects and sounds live inside the theme and wor
 
 ## ⚙️ What themes can do
 
-**75+ settings in every theme**, right in Minichat: corner rounding, text shadows (5 styles + color),
+**85+ settings in every theme**, right in Minichat: corner rounding, text shadows (5 styles + color),
 translucent backdrop, accent color, timestamps, avatar size and shape, animation speed,
 letter spacing, message limit and lifetime, entry and exit effects.
 
@@ -271,6 +271,14 @@ Chat → Text & colours → Cards → Donations & events → Roles & filters →
 - **emote-only** messages are shown big (size is configurable), an **emote limit** per message, **hide stickers**.
 
 <p align="center"><img src="docs/special-messages.jpg" width="820" alt="Announcement, /me, first-timer, big emotes, emote limit and a highlighted phrase: Winter, Neon, Messenger"></p>
+
+**🎨 Ready-made palettes**: the "Theme palette" setting at the top of "Text & colours" gives every theme 3–4 colour
+schemes in one click. Neon: pink / cyan / acid / orange, Matrix: red and blue pills, Winter: rowan and light;
+light themes get a dark variant (Messenger, Newspaper, Metro, Windows 95…), many dark ones get a light variant (Winter, Autumn,
+Lo-fi, Blueprint, Ocean, New Year…). "Own colours" brings back the colours from the settings; they are kept while a palette is on.
+Game Boy, Mono and Khokhloma already had their own "Theme palette"; the Constructor is fully customisable anyway.
+
+<p align="center"><img src="docs/palettes.jpg" width="820" alt="Palettes: Neon, Matrix, Winter, Messenger, three schemes each"></p>
 
 **🐢 Weak PC?** Turn on "Light mode": endless background animations (leaves, Matrix rain, static, flicker) are paused,
 snow and confetti are halved and capped at 20 frames per second. "Effects frame rate" defaults to 30 — looks the same, half the CPU.

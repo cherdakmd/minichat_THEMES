@@ -433,6 +433,31 @@
       "Label": "Quiet chat: phrases (separated by |, shown in turn)",
       "Value": "💬 The chat is empty — say something!|👋 Say hi to the streamer!|🤖 Welcome to the streamer's chat system. Type away — it will show up here!|❓ Got a question? Ask it in the chat!|🔥 Enjoying the stream? Tell us in the chat!"
     },
+    "ColorScheme": {
+      "Label": "Theme palette",
+      "Enumerate": [
+        {
+          "Value": "theme",
+          "Label": "Own colours (settings below)"
+        },
+        {
+          "Value": "deep|ColorUserName=#5FB8FF;BackgroundColor=#04162B;AccentColor=#3BA0FF;MentionColor=#3BA0FF",
+          "Label": "The deep"
+        },
+        {
+          "Value": "tropic|ColorUserName=#7CFFD9;BackgroundColor=#0B4F4A;AccentColor=#2EE6B6;MentionColor=#2EE6B6",
+          "Label": "Tropics"
+        },
+        {
+          "Value": "coral|Color=#FFF0EC;ColorUserName=#FF9E8A;BackgroundColor=#2A1438;AccentColor=#FF7A6B;MentionColor=#FF7A6B",
+          "Label": "Coral reef"
+        },
+        {
+          "Value": "light|Color=#0B2A3A;ColorUserName=#0369A1;BackgroundColor=#E6F6FF;AccentColor=#0EA5E9;MentionColor=#0EA5E9;TextShadowColor=#FFFFFF",
+          "Label": "Light (lagoon)"
+        }
+      ]
+    },
     "TextSize": "Text size",
     "Font": "Font",
     "FontWeight": {

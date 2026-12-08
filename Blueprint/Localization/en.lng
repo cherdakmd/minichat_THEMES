@@ -433,6 +433,31 @@
       "Label": "Quiet chat: phrases (separated by |, shown in turn)",
       "Value": "💬 The chat is empty — say something!|👋 Say hi to the streamer!|🤖 Welcome to the streamer's chat system. Type away — it will show up here!|❓ Got a question? Ask it in the chat!|🔥 Enjoying the stream? Tell us in the chat!"
     },
+    "ColorScheme": {
+      "Label": "Theme palette",
+      "Enumerate": [
+        {
+          "Value": "theme",
+          "Label": "Own colours (settings below)"
+        },
+        {
+          "Value": "night|Color=#EAF4FF;ColorUserName=#7FD3FF;BackgroundColor=#0A1F44;AccentColor=#7FD3FF;MentionColor=#7FD3FF",
+          "Label": "Night blueprint"
+        },
+        {
+          "Value": "sepia|Color=#FFF4E6;ColorUserName=#FFD9A0;BackgroundColor=#5A3A1A;AccentColor=#FFD9A0;MentionColor=#FFD9A0",
+          "Label": "Sepia"
+        },
+        {
+          "Value": "teal|Color=#EFFFFC;ColorUserName=#FFE08A;BackgroundColor=#0E5A57;AccentColor=#FFE08A;MentionColor=#FFE08A",
+          "Label": "Teal print"
+        },
+        {
+          "Value": "paper|Color=#0A1F44;ColorUserName=#1D4ED8;BackgroundColor=#F4F8FF;AccentColor=#1D4ED8;MentionColor=#1D4ED8;TextShadowColor=#FFFFFF",
+          "Label": "White tracing paper (light)"
+        }
+      ]
+    },
     "TextSize": "Text size",
     "Font": "Font",
     "FontWeight": {

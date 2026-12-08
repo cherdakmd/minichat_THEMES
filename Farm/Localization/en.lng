@@ -433,6 +433,27 @@
       "Label": "Quiet chat: phrases (separated by |, shown in turn)",
       "Value": "💬 The chat is empty — say something!|👋 Say hi to the streamer!|🤖 Welcome to the streamer's chat system. Type away — it will show up here!|❓ Got a question? Ask it in the chat!|🔥 Enjoying the stream? Tell us in the chat!"
     },
+    "ColorScheme": {
+      "Label": "Theme palette",
+      "Enumerate": [
+        {
+          "Value": "theme",
+          "Label": "Own colours (settings below)"
+        },
+        {
+          "Value": "spring|Color=#233016;ColorUserName=#2E7D32;BackgroundColor=#E6F5C9;AccentColor=#7CB342;MentionColor=#7CB342",
+          "Label": "Spring"
+        },
+        {
+          "Value": "winter|Color=#1A2633;ColorUserName=#1E5AA8;BackgroundColor=#E8F1FA;AccentColor=#6FA8DC;MentionColor=#6FA8DC",
+          "Label": "Winter"
+        },
+        {
+          "Value": "night|Color=#F2E8D0;ColorUserName=#FFC857;BackgroundColor=#2A2140;AccentColor=#FFC857;MentionColor=#FFC857;TextShadowColor=#000000",
+          "Label": "Night"
+        }
+      ]
+    },
     "TextSize": "Text size",
     "Font": "Font",
     "FontWeight": {

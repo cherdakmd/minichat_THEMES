@@ -495,6 +495,29 @@
       "Label": "Тишина: фразы (через | — по очереди)",
       "Value": "💬 Чат пуст — напишите сообщение!|👋 Поздоровайтесь со стримером!|🤖 Вас приветствует чат-система стримера. Пишите — всё появится здесь!|❓ Есть вопрос? Задайте его в чате!|🔥 Как вам стрим? Расскажите в чате!"
     },
+    "ColorScheme": {
+      "Type": "Select",
+      "Label": "Палитра темы",
+      "Value": "theme",
+      "Enumerate": [
+        {
+          "Value": "theme",
+          "Label": "Свои цвета (настройки ниже)"
+        },
+        {
+          "Value": "nether|ColorUserName=#FFB35A;BackgroundColor=#4A1010;AccentColor=#FFB35A;MentionColor=#FFB35A;TextShadowColor=#1A0505",
+          "Label": "Незер"
+        },
+        {
+          "Value": "end|ColorUserName=#E8D5FF;BackgroundColor=#1E1030;AccentColor=#C89BFF;MentionColor=#C89BFF;TextShadowColor=#0A0514",
+          "Label": "Энд"
+        },
+        {
+          "Value": "forest|ColorUserName=#C9FF6B;BackgroundColor=#1E4A22;AccentColor=#C9FF6B;MentionColor=#C9FF6B;TextShadowColor=#0A1A0C",
+          "Label": "Лес"
+        }
+      ]
+    },
     "TextSize": {
       "Type": "Slider",
       "Label": "Размер текста",

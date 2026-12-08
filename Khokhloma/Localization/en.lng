@@ -433,6 +433,23 @@
       "Label": "Quiet chat: phrases (separated by |, shown in turn)",
       "Value": "💬 The chat is empty — say something!|👋 Say hi to the streamer!|🤖 Welcome to the streamer's chat system. Type away — it will show up here!|❓ Got a question? Ask it in the chat!|🔥 Enjoying the stream? Tell us in the chat!"
     },
+    "Palette": {
+      "Label": "Theme palette",
+      "Enumerate": [
+        {
+          "Value": "black",
+          "Label": "Black lacquer — classic"
+        },
+        {
+          "Value": "red",
+          "Label": "Cinnabar — red background"
+        },
+        {
+          "Value": "gold",
+          "Label": "Gold background"
+        }
+      ]
+    },
     "TextSize": "Text size",
     "Font": "Font",
     "FontWeight": {
@@ -689,23 +706,6 @@
       ]
     },
     "LightMode": "Light mode for weak PCs (no background animations)",
-    "Palette": {
-      "Label": "Painting (card background)",
-      "Enumerate": [
-        {
-          "Value": "black",
-          "Label": "Black lacquer — classic"
-        },
-        {
-          "Value": "red",
-          "Label": "Cinnabar — red background"
-        },
-        {
-          "Value": "gold",
-          "Label": "Gold background"
-        }
-      ]
-    },
     "CornerOrnament": "Grass ornament in the screen corners",
     "CardOrnament": "Berry sprig on cards",
     "GoldBorder": "Golden ornamental border on cards",

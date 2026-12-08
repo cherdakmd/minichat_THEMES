@@ -433,6 +433,27 @@
       "Label": "Quiet chat: phrases (separated by |, shown in turn)",
       "Value": "💬 The chat is empty — say something!|👋 Say hi to the streamer!|🤖 Welcome to the streamer's chat system. Type away — it will show up here!|❓ Got a question? Ask it in the chat!|🔥 Enjoying the stream? Tell us in the chat!"
     },
+    "ColorScheme": {
+      "Label": "Theme palette",
+      "Enumerate": [
+        {
+          "Value": "theme",
+          "Label": "Own colours (settings below)"
+        },
+        {
+          "Value": "matcha|Color=#2F3A28;ColorUserName=#4E8A3A;AccentColor=#6BAA4E;MentionColor=#6BAA4E;TextShadowColor=#DDEED0",
+          "Label": "Matcha"
+        },
+        {
+          "Value": "plum|Color=#3A1F3A;ColorUserName=#8E3A8A;AccentColor=#8E3A8A;MentionColor=#8E3A8A;TextShadowColor=#E9C8E9",
+          "Label": "Plum"
+        },
+        {
+          "Value": "night|Color=#FBE6EF;ColorUserName=#FF9EC0;BackgroundColor=#1E1020;AccentColor=#FF9EC0;MentionColor=#FF9EC0;TextShadowColor=#3A1028",
+          "Label": "Night sakura"
+        }
+      ]
+    },
     "TextSize": "Text size",
     "Font": "Font",
     "FontWeight": {

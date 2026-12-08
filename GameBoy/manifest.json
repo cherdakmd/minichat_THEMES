@@ -495,6 +495,33 @@
       "Label": "Тишина: фразы (через | — по очереди)",
       "Value": "💬 Чат пуст — напишите сообщение!|👋 Поздоровайтесь со стримером!|🤖 Вас приветствует чат-система стримера. Пишите — всё появится здесь!|❓ Есть вопрос? Задайте его в чате!|🔥 Как вам стрим? Расскажите в чате!"
     },
+    "Palette": {
+      "Type": "Select",
+      "Label": "Палитра темы",
+      "Value": "dmg",
+      "Enumerate": [
+        {
+          "Value": "dmg",
+          "Label": "Классический DMG (зелёный)"
+        },
+        {
+          "Value": "pocket",
+          "Label": "Pocket (серый)"
+        },
+        {
+          "Value": "light",
+          "Label": "Light (бирюзовый)"
+        },
+        {
+          "Value": "virtual",
+          "Label": "Virtual (красный)"
+        },
+        {
+          "Value": "custom",
+          "Label": "Своя (цвета ниже)"
+        }
+      ]
+    },
     "TextSize": {
       "Type": "Slider",
       "Label": "Размер текста",
@@ -1047,33 +1074,6 @@
       "Type": "Toggle",
       "Label": "Лёгкий режим для слабых ПК (без фоновых анимаций)",
       "Value": false
-    },
-    "Palette": {
-      "Type": "Select",
-      "Label": "Палитра",
-      "Value": "dmg",
-      "Enumerate": [
-        {
-          "Value": "dmg",
-          "Label": "Классический DMG (зелёный)"
-        },
-        {
-          "Value": "pocket",
-          "Label": "Pocket (серый)"
-        },
-        {
-          "Value": "light",
-          "Label": "Light (бирюзовый)"
-        },
-        {
-          "Value": "virtual",
-          "Label": "Virtual (красный)"
-        },
-        {
-          "Value": "custom",
-          "Label": "Своя (цвета ниже)"
-        }
-      ]
     },
     "ShowPixelGrid": {
       "Type": "Toggle",
