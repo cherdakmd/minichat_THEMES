@@ -226,6 +226,21 @@
 		{ LiveType: 'WatchStreak', EventText: 'Пельмень смотрит стримы 10 дней подряд' },
 	];
 
+	// Роли (Roles в API Minichat) и !команды с ответами бота — для демонстрации
+	// значков ролей, подсветки обращений и фильтра команд/ботов (ThemeFX v1.7)
+	var ROLES = [
+		{ p: 0.10, roles: ['Moderator'] },
+		{ p: 0.08, roles: ['VIP'] },
+		{ p: 0.03, roles: ['Owner'] },
+	];
+	var COMMANDS = [
+		{ cmd: '!discord', reply: 'Наш Discord: discord.gg/stream — заходите!' },
+		{ cmd: '!tg', reply: 'Telegram стримера: t.me/stream' },
+		{ cmd: '!uptime', reply: 'Стрим идёт 2 ч 14 мин' },
+		{ cmd: '!розыгрыш', reply: 'Розыгрыш в 21:00 — пишите !участвую' },
+	];
+	var MENTIONS = ['@стример привет! Как настроение?', 'стример, а когда следующий стрим?', '@стример спасибо за стрим!'];
+
 	var SERVICES = ['twitch', 'youtube', 'telegram', 'vk', 'trovo'];
 	var BADGES = ['mod', 'sub', 'vip', 'prime'];
 
@@ -296,6 +311,7 @@
 			var r = Math.random();
 			if (r < 0.07) this.trigger('live');
 			else if (r < 0.15) this.trigger('donation');
+			else if (r < 0.21) this.trigger('command');
 			else this.pushMessage(this.makeChatMessage());
 			// Иногда "удаляем" случайное сообщение
 			if (!window.__previewNoDeletion && Math.random() < 0.18) this.simulateDeletion(); // флаг ставит screenshots.js
@@ -314,11 +330,23 @@
 				badges: badges,
 				UserName: u.name,
 				Color: u.color,
-				Reply: Math.random() < 0.12,
-				Meta: { Highlighted: Math.random() < 0.08 },
+				Roles: [],
+				Reply: false,
+				Meta: { Highlighted: Math.random() < 0.08, FirstMessage: Math.random() < 0.05 },
 				isDeleted: false,
 				Text: TEXTS[Math.floor(Math.random() * TEXTS.length)],
 			};
+			var rr = Math.random(), acc = 0;
+			for (var ri = 0; ri < ROLES.length; ri++) {
+				acc += ROLES[ri].p;
+				if (rr < acc) { msg.Roles = ROLES[ri].roles.slice(); break; }
+			}
+			// «Reply» в API — сообщение обращается к владельцу канала
+			if (Math.random() < 0.1) {
+				msg.Reply = true;
+				msg.Text = MENTIONS[Math.floor(Math.random() * MENTIONS.length)];
+				delete msg.FormattedText;
+			}
 			if (Math.random() < 0.25) {
 				msg.FormattedText = makeEmoteText();
 				msg.Text = msg.FormattedText.replace(/<[^>]*>/g, '').trim() || ':emote:';
@@ -371,6 +399,29 @@
 					Donation: true,
 					Text: '💰 Донат ' + (50 * (1 + Math.floor(Math.random() * 20))) + '₽ — ' + TEXTS[Math.floor(Math.random() * TEXTS.length)],
 				});
+			} else if (kind === 'command') {
+				// зритель пишет !команду, через секунду отвечает бот
+				var c = COMMANDS[Math.floor(Math.random() * COMMANDS.length)];
+				var cm = this.makeChatMessage();
+				cm.Text = c.cmd; cm.FormattedText = null; cm.Reply = false; cm.Meta.Highlighted = false;
+				this.pushMessage(cm);
+				var self2 = this;
+				setTimeout(function () {
+					self2.pushMessage({
+						GUID: nextGUID(),
+						Time: new Date().toISOString(),
+						Service: 'twitch',
+						Avatar: { Default: '' },
+						badges: [],
+						Roles: ['Moderator'],
+						UserName: 'Nightbot',
+						Meta: { Login: 'nightbot', Highlighted: false },
+						Color: '#8E8E9A',
+						Reply: false,
+						isDeleted: false,
+						Text: c.reply,
+					});
+				}, 900 / (self2.rate || 1));
 			} else if (kind === 'live') {
 				// Demo.trigger('live', 'Raid') — событие конкретного типа
 				var pool = LIVE_EVENTS.filter(function (e) { return !liveType || e.LiveType === liveType; });

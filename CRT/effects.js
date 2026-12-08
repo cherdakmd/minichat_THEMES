@@ -1,5 +1,5 @@
 /* ============================================================
-   ThemeFX v1.6 — общая библиотека эффектов тем Minichat
+   ThemeFX v1.7 — общая библиотека эффектов тем Minichat
    Конфетти, глитч, ЗВУКОВЫЕ СХЕМЫ (WebAudio, без файлов),
    погода на фоне: снег / звёзды / метеоры / летучие мыши /
    фейерверки, авто-цвет ника по хешу имени,
@@ -7,7 +7,9 @@
    TikTok) / лента в одну строку / компактная,
    ОГРАНИЧЕНИЕ FPS и ЛЁГКИЙ РЕЖИМ для слабых ПК,
    ПОДСКАЗКИ В ТИШИНЕ («чат пуст — напишите!»),
-   ТИП LIVE-СОБЫТИЯ: значок и цвет (фоллов, подписка, подарок, рейд…).
+   ТИП LIVE-СОБЫТИЯ: значок и цвет (фоллов, подписка, подарок, рейд…),
+   РОЛИ И ФИЛЬТРЫ ЧАТА: значки стримера / модератора / VIP / новичка,
+   подсветка обращений к стримеру, скрытие !команд и ботов.
    Подключается в index.html перед template.js:
      <link href="effects.css" rel="stylesheet">
      <script src="effects.js"></script>
@@ -1020,6 +1022,178 @@
 		}
 	} catch (e) {}
 
+	/* ---------- Чат: роли, обращения к стримеру, фильтр !команд и ботов ----------
+	   Настройки: RoleBadges (icon / label / off), HighlightMentions + MentionColor,
+	   StreamerNames (ники стримера через запятую), HideCommands, HideBots + BotNames.
+	   Отфильтрованные сообщения удаляются из Messages до отрисовки, поэтому не
+	   занимают места в ленте. Роли и подсветка — классы на .display_message
+	   (у него id = GUID сообщения) и значок <span class="fx-role"> перед ником. */
+
+	var ROLE_LABELS = { owner: 'Стример', mod: 'Модер', vip: 'VIP', first: 'Новичок' };
+	var ROLE_ORDER = ['owner', 'mod', 'vip', 'first'];
+	var ROLE_MAP = {
+		owner: 'owner', broadcaster: 'owner', streamer: 'owner', channelowner: 'owner',
+		moderator: 'mod', mod: 'mod', globalmoderator: 'mod', admin: 'mod', staff: 'mod',
+		vip: 'vip'
+	};
+	var ROLE_WORDS = [[/broadcaster|стример|владел/i, 'owner'], [/moderator|модер/i, 'mod'], [/\bvip\b/i, 'vip']];
+
+	function listOf(v) {
+		return String(v || '').split(/[,;\n]+/).map(function (x) { return x.trim().replace(/^@/, '').toLowerCase(); })
+			.filter(function (x) { return x; });
+	}
+
+	function plainText(m) {
+		if (!m) return '';
+		if (typeof m.Text === 'string' && m.Text) return m.Text;
+		var kit = m.MessageKit || m.messageKit;
+		if (kit && kit.length) {
+			return kit.map(function (k) { return (k && k.Data && (k.Data.Text || '')) || ''; }).join('');
+		}
+		if (typeof m.FormattedText === 'string') return m.FormattedText.replace(/<[^>]*>/g, ' ');
+		return '';
+	}
+
+	function messageRoles(m) {
+		var out = {};
+		var roles = m.Roles || m.roles || [];
+		if (typeof roles === 'string') roles = roles.split(/[,\s]+/);
+		for (var i = 0; i < roles.length; i++) {
+			var r = ROLE_MAP[String(roles[i] || '').toLowerCase().replace(/[^a-z]/g, '')];
+			if (r) out[r] = true;
+		}
+		var badges = m.Badges || m.badges || [];
+		for (var j = 0; j < badges.length; j++) {
+			var t = badges[j] && (badges[j].Text || badges[j].Title || badges[j].Name);
+			if (!t) continue;
+			for (var k = 0; k < ROLE_WORDS.length; k++)
+				if (ROLE_WORDS[k][0].test(t)) out[ROLE_WORDS[k][1]] = true;
+		}
+		if (m.Meta && m.Meta.FirstMessage) out.first = true;
+		return ROLE_ORDER.filter(function (r) { return out[r]; });
+	}
+
+	function escRe(s) {
+		return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+	}
+
+	function isMention(vm, m) {
+		if (m.Reply === true) return true;
+		var names = listOf(vm.StreamerNames);
+		if (!names.length) return false;
+		var kit = m.MessageKit || m.messageKit || [];
+		for (var i = 0; i < kit.length; i++) {
+			if (kit[i] && kit[i].Type === 'Mention' && kit[i].Data &&
+				names.indexOf(String(kit[i].Data.Text || '').replace(/^@/, '').toLowerCase()) >= 0) return true;
+		}
+		var text = plainText(m);
+		for (var j = 0; j < names.length; j++) {
+			var re = new RegExp('(^|[^0-9A-Za-zА-Яа-яЁё_])@?' + escRe(names[j]) + '($|[^0-9A-Za-zА-Яа-яЁё_])', 'i');
+			if (re.test(text)) return true;
+		}
+		return false;
+	}
+
+	function isCommand(m) {
+		var f = m.Flags && m.Flags.Filters;
+		if (f && f.indexOf && f.indexOf('Command') >= 0) return true;
+		return /^\s*!\S/.test(plainText(m));
+	}
+
+	function isBot(vm, m) {
+		var bots = listOf(vm.BotNames);
+		if (!bots.length) return false;
+		var name = String(m.UserName || '').toLowerCase();
+		var login = String((m.Meta && m.Meta.Login) || '').toLowerCase();
+		return bots.indexOf(name) >= 0 || (login && bots.indexOf(login) >= 0);
+	}
+
+	function filtered(vm, m) {
+		if (!m || m.type) return false; // Live-события не трогаем
+		if (vm.HideCommands === true && isCommand(m)) return true;
+		if (vm.HideBots === true && isBot(vm, m)) return true;
+		return false;
+	}
+
+	function pruneMessages() {
+		var vm = fx.vm;
+		if (!vm || !vm.Messages || (vm.HideCommands !== true && vm.HideBots !== true)) return;
+		var list = vm.Messages;
+		for (var i = list.length - 1; i >= 0; i--)
+			if (filtered(vm, list[i])) list.splice(i, 1);
+	}
+
+	var ROLE_STYLES = ['icon', 'label', 'off'];
+
+	function applyChatClasses() {
+		var vm = fx.vm;
+		if (!vm) return;
+		var root = document.documentElement;
+		var st = ROLE_STYLES.indexOf(vm.RoleBadges) >= 0 ? vm.RoleBadges : 'icon';
+		for (var i = 0; i < ROLE_STYLES.length; i++)
+			root.classList.toggle('fx-rb-' + ROLE_STYLES[i], ROLE_STYLES[i] === st);
+		root.classList.toggle('fx-mentions', vm.HighlightMentions !== false);
+		if (/^#[0-9A-Fa-f]{3,8}$/.test(String(vm.MentionColor || '')))
+			root.style.setProperty('--fx-mention', vm.MentionColor);
+		else
+			root.style.removeProperty('--fx-mention');
+	}
+
+	function tagMessages(force) {
+		var vm = fx.vm;
+		if (!vm || !vm.Messages) return;
+		var byId = {};
+		for (var i = 0; i < vm.Messages.length; i++) {
+			var m = vm.Messages[i];
+			if (m && m.GUID != null) byId[m.GUID] = m;
+		}
+		var els = document.querySelectorAll('.display_message[id]');
+		for (var j = 0; j < els.length; j++) {
+			var el = els[j], msg = byId[el.id];
+			if (!msg || (el.__fxTag === msg && !force)) continue;
+			el.__fxTag = msg;
+			el.classList.toggle('fx-mention', isMention(vm, msg));
+			if (!el.querySelector('.div_message, .bubble')) el.classList.add('fx-nocard');
+			if (!el.__fxRoles) {
+				el.__fxRoles = true;
+				var roles = messageRoles(msg);
+				if (roles.length) {
+					var name = el.querySelector('.username');
+					var host = name ? name.parentNode : (el.querySelector('.div_message') || el);
+					for (var k = 0; k < roles.length; k++) {
+						var tag = document.createElement('span');
+						tag.className = 'fx-role fx-role-' + roles[k];
+						tag.setAttribute('aria-hidden', 'true');
+						tag.innerHTML = '<i></i><b>' + ROLE_LABELS[roles[k]] + '</b>';
+						host.insertBefore(tag, name || host.firstChild);
+					}
+					el.classList.add('fx-has-role');
+					el.classList.add('fx-is-' + roles[0]);
+				}
+			}
+		}
+	}
+
+	function watchChat(vm) {
+		applyChatClasses();
+		if (!vm || typeof vm.$watch !== 'function') return;
+		var key = function () {
+			var l = vm.Messages || [];
+			return l.length + '|' + (l.length ? l[l.length - 1].GUID : '');
+		};
+		// до отрисовки: убрать !команды и ботов
+		vm.$watch(key, function () { pruneMessages(); vm.$nextTick(function () { tagMessages(false); }); });
+		vm.$watch(function () {
+			return [vm.HideCommands, vm.HideBots, vm.BotNames].join('|');
+		}, pruneMessages);
+		vm.$watch(function () {
+			return [vm.RoleBadges, vm.HighlightMentions, vm.MentionColor].join('|');
+		}, applyChatClasses);
+		vm.$watch(function () { return String(vm.StreamerNames || ''); }, function () { tagMessages(true); });
+		pruneMessages();
+		vm.$nextTick(function () { tagMessages(false); });
+	}
+
 	/* ---------- Инициализация ---------- */
 
 	function init(vm) {
@@ -1033,6 +1207,7 @@
 		try { watchPerf(vm); } catch (e) {}
 		try { watchIdle(vm); } catch (e) {}
 		try { watchLiveTypes(vm); } catch (e) {}
+		try { watchChat(vm); } catch (e) {}
 		var w = ensureWeather();
 		if (w) {
 			fitCanvas(w.canvas);
@@ -1051,6 +1226,9 @@
 		showIdle: function () { return showIdle(true); },
 		hideIdle: hideIdle,
 		liveKind: liveKind,
+		messageRoles: messageRoles,
+		isCommand: isCommand,
+		tagMessages: tagMessages,
 		LiveLabels: LIVE_LABELS,
 		Layouts: LAYOUTS,
 		Schemes: SCHEMES,

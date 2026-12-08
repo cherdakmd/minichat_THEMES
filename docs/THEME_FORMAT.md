@@ -232,6 +232,39 @@ CSS-переменные `--fx-lc` и `--fx-li` (SVG-маска), их можн�
 
 Для отладки: `ThemeFX.liveKind(event)`; в превью — `Demo.trigger('live', 'Raid')` в консоли кадра темы.
 
+## Роли и фильтры чата (ThemeFX v1.7)
+
+Свойства стоят сразу после `LiveTypeColors`:
+
+| Свойство | Тип | По умолчанию | Что делает |
+|---|---|---|---|
+| `RoleBadges` | Select | `icon` | значки ролей перед ником: `icon` / `label` (с подписью) / `off` |
+| `HighlightMentions` | Toggle | `true` | рамка вокруг обращений к стримеру |
+| `MentionColor` | Color | акцент темы | цвет рамки |
+| `StreamerNames` | Text | пусто | ники стримера через запятую — подсвечиваются и сообщения, где они упомянуты |
+| `HideCommands` | Toggle | `false` | убирать сообщения, начинающиеся с `!` (или с флагом `Command` от Minichat) |
+| `HideBots` | Toggle | `false` | убирать сообщения ботов |
+| `BotNames` | Text | Nightbot, Moobot… | ники ботов через запятую (сверяются с `UserName` и `Meta.Login`) |
+
+Разметку темы менять не нужно — ThemeFX работает со стандартной: `.display_message` с `:id="message.GUID"`,
+внутри `.username`. Что он делает:
+
+- отфильтрованные сообщения удаляет из `Messages` до отрисовки;
+- перед `.username` вставляет `<span class="fx-role fx-role-owner|mod|vip|first"><i></i><b>Модер</b></span>`
+  (цвет и значок — переменные `--fx-rc` и `--fx-ri`), а на `.display_message` ставит `fx-has-role` и `fx-is-<роль>`;
+- обращению ставит класс `fx-mention` (рамка — `outline` у `.div_message` / `.bubble`, у тем без карточки —
+  у самой строки, класс `fx-nocard`).
+
+Роли — из `Roles` сообщения (`Owner`/`Broadcaster` → стример, `Moderator` → модер, `VIP`), новичок — `Meta.FirstMessage`.
+Обращение — `Reply: true` (Minichat так отмечает сообщения владельцу канала) или ник из `StreamerNames` в тексте / `MessageKit` типа `Mention`.
+
+Свой вид в `style.css` темы, например:
+
+```css
+.fx-role-mod { --fx-rc: #2E7D32; }
+html.fx-mentions .fx-mention .div_message { outline-style: dashed; }
+```
+
 Общие файлы ThemeFX во всех темах одинаковые. Правят их в `Autumn/`, а затем копируют во все темы командой
 `python3 .github/scripts/sync_effects.py` (CI проверяет это через `--check`).
 

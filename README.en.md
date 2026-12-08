@@ -223,12 +223,26 @@ letter spacing, message limit and lifetime, entry and exit effects.
 | 🔊 **Sound** for donations and events — WebAudio, no files | 🎵 **5 sound schemes** — Classic, Retro, Bubbles, Crystal, Spooky | 🌈 **Name color** by nickname hash, like Twitch |
 | ❄️ **Snowfall** in any theme | 🌸 **Sakura petals** in any theme | 🦇 **Bats** and 🎆 **fireworks** |
 | 🎞 **FPS cap** for effects — 60 / 30 / 20 / 15 | 🐢 **Light mode** for weak PCs — background animations paused | 💤 **Quiet-chat prompt** — "The chat is empty — say something!" |
+| 🏷 **Live event icons** — follow, sub, gift, raid, reward each get their own icon and colour | 🛡 **Role badges** — streamer, moderator, VIP, first-timer | 📣 **Mentions of the streamer** highlighted; **!commands and bots** hidden with one checkbox |
 
 Plus signature effects: stars and meteors in Space, static in CRT, a CHAT vs DONATIONS scoreboard in Stadium, a radar in Tactical HUD…
 
 **💤 Quiet-chat prompt** — when nobody has written for N minutes, the theme shows a plate styled like its Live events:
 "The chat is empty — say something!", "Say hi to the streamer!", "Welcome to the streamer's chat system…".
 Your own phrases, separated by `|`, shown in turn; the plate disappears with the first new message. Enable it in the theme settings.
+
+**🏷 Live event icons** — every Live event gets an icon of its type: follow, subscription, gift sub, donation, channel-points reward,
+support (Boosty etc.), raid, host, giveaway win, watch streak. Icon only / icon with a label / off; colour per type or in the theme colour.
+
+**🛡 Chat roles and filters** — the same in every theme:
+
+- **role badges** before the username: streamer, moderator, VIP and first-timer (a viewer's first message) — icon, icon with a label, or off;
+- **messages addressed to the streamer** get an outline (theme accent colour by default). Minichat marks messages addressed to the channel owner itself,
+  and you can list your usernames in "Your usernames to highlight" to catch plain mentions too;
+- **"Hide !commands"** — messages like `!discord`, `!uptime` never reach the feed;
+- **"Hide bot messages"** — editable list (Nightbot, Moobot, StreamElements, Streamlabs, Fossabot, Wizebot… by default).
+
+<p align="center"><img src="docs/chat-roles.jpg" width="760" alt="Role badges and mention highlight: Winter and Comic"></p>
 
 **🐢 Weak PC?** Turn on "Light mode": endless background animations (leaves, Matrix rain, static, flicker) are paused,
 snow and confetti are halved and capped at 20 frames per second. "Effects frame rate" defaults to 30 — looks the same, half the CPU.

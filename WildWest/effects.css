@@ -308,3 +308,68 @@ html.fx-lt-icon.fx-lt-mono .fx-lk .fx-live-tag {
 .fx-lk-winner { --fx-lc: #EAB308; --fx-li: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23000%22%20fill-rule%3D%22evenodd%22%3E%3Cpath%20d%3D%22M7%203h10v5.5a5%205%200%200%201-10%200zM4.4%204.4H6.2v3.8c-1.2-.2-1.8-1-1.8-2.1zM17.8%204.4h1.8v1.7c0%201.1-.6%201.9-1.8%202.1zM10.7%2013.4h2.6v3.4h-2.6zM7.8%2017.8h8.4V21H7.8z%22%2F%3E%3C%2Fsvg%3E"); }
 .fx-lk-streak { --fx-lc: #FB923C; --fx-li: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23000%22%20fill-rule%3D%22evenodd%22%3E%3Cpath%20d%3D%22M12.4%202c1%203.6%205.6%205.6%205.6%2011.2A6%206%200%200%201%206%2013.2c0-2.7%201.4-4.5%202.8-5.9.2%201.9%201%203%202.1%203.5-.6-3.3.3-6.3%201.5-8.8z%22%2F%3E%3C%2Fsvg%3E"); }
 .fx-lk-custom { --fx-lc: #94A3B8; --fx-li: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23000%22%20fill-rule%3D%22evenodd%22%3E%3Cpath%20d%3D%22M12%203c-3%200-5%202.3-5%205.2v3.6L5%2015v1.5h14V15l-2-3.2V8.2C17%205.3%2015%203%2012%203zM9.8%2018h4.4a2.2%202.2%200%200%201-4.4%200z%22%2F%3E%3C%2Fsvg%3E"); }
+
+/* ---------- Чат: роли и обращения к стримеру (ThemeFX v1.7) ----------
+   RoleBadges: icon — значок, label — значок с подписью, off — выключено;
+   HighlightMentions — рамка цвета MentionColor вокруг обращения к стримеру. */
+.fx-role {
+  display: none;
+}
+
+html.fx-rb-icon .fx-role,
+html.fx-rb-label .fx-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28em;
+  margin-right: 0.3em;
+  padding: 0.14em;
+  vertical-align: 0.08em;
+  font-family: inherit;
+  font-size: 0.7em;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  text-shadow: none;
+  white-space: nowrap;
+  color: #FFFFFF;
+  background: var(--fx-rc, #64748B);
+  border-radius: 0.35em;
+  box-shadow: inset 0 0 0 0.07em rgba(255, 255, 255, 0.3);
+}
+
+html.fx-rb-label .fx-role {
+  padding: 0.14em 0.45em 0.14em 0.28em;
+}
+
+.fx-role i {
+  display: block;
+  flex: 0 0 auto;
+  width: 1.1em;
+  height: 1.1em;
+  background: currentColor;
+  -webkit-mask: var(--fx-ri) center / contain no-repeat;
+  mask: var(--fx-ri) center / contain no-repeat;
+}
+
+.fx-role b {
+  font-weight: inherit;
+}
+
+html.fx-rb-icon .fx-role b {
+  display: none;
+}
+
+.fx-role-owner { --fx-rc: #EF4444; --fx-ri: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23000%22%20fill-rule%3D%22evenodd%22%3E%3Cpath%20d%3D%22M2.5%206.5h12a2%202%200%200%201%202%202v1.6l5-3v9.8l-5-3v1.6a2%202%200%200%201-2%202h-12a2%202%200%200%201-2-2v-7a2%202%200%200%201%202-2z%22%2F%3E%3C%2Fsvg%3E"); }
+.fx-role-mod { --fx-rc: #22C55E; --fx-ri: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23000%22%20fill-rule%3D%22evenodd%22%3E%3Cpath%20d%3D%22M12%202.2l8%203v6.2c0%205-3.4%208.7-8%2010.4-4.6-1.7-8-5.4-8-10.4V5.2zM10.6%2015.6l6-6-1.6-1.6-4.4%204.4-2.1-2.1-1.6%201.6z%22%2F%3E%3C%2Fsvg%3E"); }
+.fx-role-vip { --fx-rc: #E040FB; --fx-ri: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23000%22%20fill-rule%3D%22evenodd%22%3E%3Cpath%20d%3D%22M6.5%203.5h11l4.3%205.4L12%2021%202.2%208.9zM8.2%209.4H5.6l4.6%206.1zM18.4%209.4h-2.6l-2%206.1zM9.9%209.4l2.1%207%202.1-7z%22%2F%3E%3C%2Fsvg%3E"); }
+.fx-role-first { --fx-rc: #38BDF8; --fx-ri: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23000%22%20fill-rule%3D%22evenodd%22%3E%3Cpath%20d%3D%22M11%2021v-7.6C11%209.6%208.3%207%204.2%207H2.6v1.6c0%203.8%202.6%206.5%206.4%206.6V21zM13%2021v-9.2c.2-3.9%203-6.5%207-6.5h1.4v1.4c0%203.9-2.7%206.6-6.6%206.7V21z%22%2F%3E%3C%2Fsvg%3E"); }
+
+/* обращение к стримеру */
+html.fx-mentions .fx-mention .div_message,
+html.fx-mentions .fx-mention .bubble,
+html.fx-mentions .fx-mention.fx-nocard {
+  outline: 0.15em solid var(--fx-mention, var(--accent, #FFC83D));
+  outline-offset: 0.1em;
+}
