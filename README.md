@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/cover.svg" alt="Minichat THEMES — 39 тем-оверлеев для чата стрима" width="100%">
+<img src="docs/cover.svg" alt="Minichat THEMES — 45 тем-оверлеев для чата стрима" width="100%">
 
-### Темы-оверлеи для чата [Minichat](https://minichat.pro) — 39 стилей для OBS
+### Темы-оверлеи для чата [Minichat](https://minichat.pro) — 45 стилей для OBS
 
 От терминала «Матрицы» и Game Boy до табло аэропорта и газеты.<br>
 Каждая тема — готовая папка: **скопировал → выбрал в Minichat → стримишь.**
@@ -16,7 +16,7 @@
 </h3>
 
 [![релиз](https://img.shields.io/github/v/release/cherdakmd/minichat_THEMES?style=for-the-badge&label=релиз&color=4F8CFF)](https://github.com/cherdakmd/minichat_THEMES/releases/latest)
-![темы](https://img.shields.io/badge/темы-39-B967FF?style=for-the-badge)
+![темы](https://img.shields.io/badge/темы-45-B967FF?style=for-the-badge)
 ![кириллица](https://img.shields.io/badge/кириллица-да-43AA8B?style=for-the-badge)
 [![CI](https://img.shields.io/github/actions/workflow/status/cherdakmd/minichat_THEMES/ci.yml?style=for-the-badge&label=CI)](https://github.com/cherdakmd/minichat_THEMES/actions/workflows/ci.yml)
 ![лицензия](https://img.shields.io/badge/лицензия-MIT-F5A623?style=for-the-badge)
@@ -98,6 +98,16 @@
 <tr>
 <td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Metro"><img src="docs/screens/Metro.jpg" alt="Метро"></a><br><img src="Metro/icon.svg" width="16" height="16"> <b>Метро</b><br><sub>🚇 схема линий</sub></td>
 <td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Winter"><img src="docs/screens/Winter.jpg" alt="Зима"></a><br><img src="Winter/icon.svg" width="16" height="16"> <b>Зима</b><br><sub>❄️ морозный вечер</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Khokhloma"><img src="docs/screens/Khokhloma.jpg" alt="Хохлома"></a><br><img src="Khokhloma/icon.svg" width="16" height="16"> <b>Хохлома</b><br><sub>🍒 золото и киноварь</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Agitprop"><img src="docs/screens/Agitprop.jpg" alt="Плакат"></a><br><img src="Agitprop/icon.svg" width="16" height="16"> <b>Плакат</b><br><sub>📢 агитка 20-х</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Farm"><img src="docs/screens/Farm.jpg" alt="Ферма"></a><br><img src="Farm/icon.svg" width="16" height="16"> <b>Ферма</b><br><sub>🐔 пиксельная ферма</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=PixelRPG"><img src="docs/screens/PixelRPG.jpg" alt="Пиксельная RPG"></a><br><img src="PixelRPG/icon.svg" width="16" height="16"> <b>Пиксельная RPG</b><br><sub>❤️ диалоги ретро-RPG</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Glass"><img src="docs/screens/Glass.jpg" alt="Стекло"></a><br><img src="Glass/icon.svg" width="16" height="16"> <b>Стекло</b><br><sub>🫧 матовое стекло</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Minimal"><img src="docs/screens/Minimal.jpg" alt="Минимализм"></a><br><img src="Minimal/icon.svg" width="16" height="16"> <b>Минимализм</b><br><sub>— только текст</sub></td>
 <td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Dos"><img src="docs/screens/Dos.jpg" alt="DOS"></a><br><img src="Dos/icon.svg" width="16" height="16"> <b>DOS</b><br><sub>классика</sub></td>
 </tr>
 </table>
@@ -145,6 +155,12 @@
 | <img src="Noir/icon.svg" width="40"> | **Нуар** | 🕵️ детектив 40-х | тени жалюзи, косой дождь, сигаретный дым, плёночное зерно, единственный цвет — донат, Cousine |
 | <img src="Metro/icon.svg" width="40"> | **Метро** | 🚇 схема линий | у каждого зрителя своя «линия» с цветом и номером, табло станции с часами, Golos Text |
 | <img src="Winter/icon.svg" width="40"> | **Зима** | ❄️ морозный вечер | снегопад с настраиваемым ветром (сила и направление), карточки «ледяное стекло» со снежными шапками и сосульками, луна, морозные узоры по углам, сугробы, морозная вспышка на донат, Philosopher + Manrope |
+| <img src="Khokhloma/icon.svg" width="40"> | **Хохлома** | 🍒 золото и киноварь | роспись «травка» и ягоды по углам и на карточках, три палитры (чёрная / красная / золотая), золотая кайма, падающие листья, расцветающий узор на донат, Ruslan Display + Lora |
+| <img src="Agitprop/icon.svg" width="40"> | **Плакат** | 📢 агитка 20-х | лучи и конструктивистские фигуры, бумага с зерном, наклонные карточки, ник на ленте, плашка «ВНИМАНИЕ!» у Live-событий (свой текст), штамп «УРА!» на донат, Russo One + PT Sans Narrow |
+| <img src="Farm/icon.svg" width="40"> | **Ферма** | 🐔 пиксельная ферма | деревянные рамки, времена года (авто по дате), часы с днём недели, счётчик золота за сообщения и донаты, трава и курочка, дождь монет на донат, Tiny5 |
+| <img src="PixelRPG/icon.svg" width="40"> | **Пиксельная RPG** | ❤️ диалоги ретро-RPG | чёрные окна диалога, текст печатается по буквам (с «бипом»), портрет-аватар, «* » перед репликой, сердечко-душа, дрожащие буквы доната, полоска героя с LV и HP (донат лечит), мигание сердца, DotGothic16 |
+| <img src="Glass/icon.svg" width="40"> | **Стекло** | 🫧 матовое стекло | карточки из матового стекла (тёмное / светлое, настраиваемое размытие), плавающие цветные пятна, Live-события как уведомления iOS, «остров» с именем донатера, Onest |
+| <img src="Minimal/icon.svg" width="40"> | **Минимализм** | — только текст | без плашек — только типографика, тёмный или светлый текст, ник над сообщением или в строку, монохромные ники, тонкая акцентная линия, полоса через экран на донат, Commissioner |
 | <img src="Dos/icon.svg" width="40"> | **DOS** | классика | оригинальная тема — эталон формата (FixedSys Excelsior, typed.js) |
 
 </details>
@@ -288,6 +304,12 @@ python3 preview/serve.py
 | Cousine | Нуар | SIL OFL (@fontsource) |
 | Golos Text | Метро | SIL OFL (@fontsource) |
 | Philosopher + Manrope | Зима | SIL OFL (@fontsource) |
+| Ruslan Display + Lora | Хохлома | SIL OFL (@fontsource) |
+| Russo One + PT Sans Narrow | Плакат | SIL OFL (@fontsource) |
+| Tiny5 | Ферма | SIL OFL (@fontsource) |
+| DotGothic16 | Пиксельная RPG | SIL OFL (@fontsource) |
+| Onest | Стекло | SIL OFL (@fontsource) |
+| Commissioner | Минимализм | SIL OFL (@fontsource) |
 | Monocraft | Minecraft | SIL OFL ([Monocraft](https://github.com/IdreesInc/Monocraft)) |
 
 Шрифты подключены через `@font-face` c `unicode-range` — кириллица поддерживается

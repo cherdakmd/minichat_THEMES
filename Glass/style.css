@@ -1,0 +1,396 @@
+* {
+  margin: 0;
+  padding: 0;
+  outline: 0 none;
+  vertical-align: baseline;
+}
+
+html, body {
+  background-color: transparent;
+  margin: 0px;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+#widget {
+  font-size: 1.655em;
+  position: absolute;
+  width: 100%;
+  bottom: 0px;
+  vertical-align: bottom;
+  padding: 0 8px 6px;
+  box-sizing: border-box;
+}
+
+.messages,
+.live-events {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font);
+  font-weight: var(--font-weight);
+}
+
+.div_message {
+  width: var(--msgw, 100%);
+  max-width: var(--maxw, 100%);
+  border-radius: var(--radius, 8px);
+  padding: var(--pad, 12px);
+  margin: 8px auto 0;
+  position: relative;
+  word-wrap: break-word;
+  box-sizing: border-box;
+  display: inline-table;
+  word-break: break-word;
+}
+
+.div_message img {
+  height: 1em;
+  width: auto;
+  margin-bottom: -0.15em;
+  margin-right: 0.2em;
+}
+
+.avatar img {
+  border-radius: var(--avradius, 50%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  aspect-ratio: 1;
+  object-fit: cover;
+  width: var(--avsize, 1em);
+  height: var(--avsize, 1em);
+}
+
+.no-avatar {
+  display: none !important;
+}
+
+/* Кастомные смайлики (FormattedText отдаёт <picture>/<img class="emoticon">) */
+.div_message img.emoticon,
+.div_message .emoticon {
+  height: 1.5em;
+  width: auto;
+  margin-bottom: -0.4em;
+  margin-right: 0.1em;
+}
+
+.username {
+  display: inline-block;
+  margin: 0 0.35em 0 0;
+}
+
+.timestamp {
+  margin-right: 0.35em;
+  font-size: 0.76em;
+}
+
+.no-image-in-message .message-image {
+  display: none !important;
+}
+
+.message-image {
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 50vh;
+  border-radius: var(--radius, 8px);
+}
+
+.text-message.deleted {
+  text-decoration: line-through;
+}
+
+.live_event {
+  position: relative;
+  margin-top: 8px;
+  padding: var(--pad, 12px);
+  border-radius: var(--radius, 8px);
+  word-break: break-word;
+}
+
+/* Декорации темы: фиксированные слои, не перехватывают клики */
+.fx-deco {
+  position: fixed;
+  pointer-events: none;
+}
+
+/* ================= Стили темы «Стекло» ================= */
+:root {
+  --font: 'Onest', -apple-system, 'Segoe UI', Arial, sans-serif;
+  --font-weight: 400;
+  --gl-blur: 16px;
+  --gl-tint: rgba(255, 255, 255, 0.1);
+  --gl-edge: rgba(255, 255, 255, 0.28);
+  --gl-text2: rgba(255, 255, 255, 0.6);
+  --gl-notif: rgba(40, 40, 52, 0.55);
+}
+
+html.gl-light {
+  --gl-tint: rgba(255, 255, 255, 0.62);
+  --gl-edge: rgba(255, 255, 255, 0.75);
+  --gl-text2: rgba(20, 20, 30, 0.55);
+  --gl-notif: rgba(250, 250, 255, 0.72);
+}
+
+/* ---------- Карточки: матовое стекло ---------- */
+.div_message {
+  color: #FFFFFF;
+  background:
+    linear-gradient(180deg, var(--gl-tint), rgba(255, 255, 255, 0.02)),
+    var(--bg, rgba(28, 29, 43, 0.38));
+  border: var(--borderw, 1px) solid var(--gl-edge);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 8px 28px rgba(0, 0, 0, 0.22);
+  -webkit-backdrop-filter: blur(var(--gl-blur)) saturate(180%);
+  backdrop-filter: blur(var(--gl-blur)) saturate(180%);
+  margin-top: 10px;
+  line-height: 1.35;
+}
+
+.username {
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.timestamp {
+  color: var(--gl-text2);
+  font-size: 0.72em;
+  font-weight: 600;
+}
+
+.avatar img {
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.6);
+}
+
+.text-message.reply {
+  color: #C9D2FF !important;
+}
+
+/* Донат: капсула с градиентом */
+.text-message.highlighted {
+  color: #FFFFFF !important;
+  font-weight: 600;
+  background: linear-gradient(120deg, var(--accent, #7C8CFF), #C46BFF);
+  padding: 0.08em 0.55em;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(124, 140, 255, 0.45);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.text-message.deleted {
+  opacity: 0.45;
+}
+
+.message-image {
+  border-radius: 14px;
+}
+
+/* светлое стекло — тёмный текст */
+html.gl-light .div_message {
+  color: #15151F;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 28px rgba(0, 0, 0, 0.16);
+}
+
+html.gl-light .text-message:not(.highlighted) {
+  color: #15151F !important;
+}
+
+html.gl-light .div_message {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.5));
+}
+
+html.gl-light .username {
+  color: #3A3F9E !important;
+}
+
+/* ---------- Live-события ---------- */
+.live_event {
+  color: #FFFFFF;
+  font-weight: 600;
+  background: linear-gradient(120deg, rgba(124, 140, 255, 0.55), rgba(196, 107, 255, 0.45));
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+  -webkit-backdrop-filter: blur(var(--gl-blur)) saturate(180%);
+  backdrop-filter: blur(var(--gl-blur)) saturate(180%);
+  margin-top: 10px;
+}
+
+/* как уведомление iOS: значок приложения, заголовок и «сейчас» */
+html.gl-notify .live_event {
+  background: var(--gl-notif);
+  border-color: var(--gl-edge);
+  font-weight: 400;
+  padding: calc(var(--pad, 12px) + 1.25em) var(--pad, 12px) var(--pad, 12px) calc(var(--pad, 12px) + 2.5em);
+  border-radius: 22px;
+}
+
+html.gl-notify .live_event::before {
+  content: "";
+  position: absolute;
+  left: var(--pad, 12px);
+  top: 50%;
+  width: 1.9em;
+  height: 1.9em;
+  margin-top: -0.95em;
+  border-radius: 0.45em;
+  background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%238E9BFF%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23C46BFF%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%226%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M12%205.2c-2.6%200%20-4.4%202%20-4.4%204.6v2.7l-1.4%202.2c-.3%20.5%200%201.1%20.6%201.1h10.4c.6%200%20.9%20-.6%20.6%20-1.1l-1.4%20-2.2V9.8c0%20-2.6%20-1.8%20-4.6%20-4.4%20-4.6z%22%2F%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M10.2%2017h3.6a1.8%201.8%200%200%201%20-3.6%200z%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+html.gl-notify .live_event::after {
+  content: "MINICHAT  ·  сейчас";
+  white-space: pre;
+  position: absolute;
+  left: calc(var(--pad, 12px) + 2.5em);
+  top: calc(var(--pad, 12px) - 0.05em);
+  font-size: 0.66em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--gl-text2);
+}
+
+html.gl-light.gl-notify .live_event {
+  color: #15151F;
+}
+
+/* ---------- Цветные пятна ---------- */
+.gl-blobs {
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.gl-blobs i {
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.gl-blobs .b1 {
+  left: -20vmax;
+  top: -25vmax;
+  background: radial-gradient(circle, var(--gl-accent, #7C8CFF) 0%, rgba(124, 140, 255, 0) 65%);
+  animation: gl-drift1 26s ease-in-out infinite alternate;
+}
+
+.gl-blobs .b2 {
+  right: -25vmax;
+  top: 10vh;
+  background: radial-gradient(circle, #FF6FB5 0%, rgba(255, 111, 181, 0) 65%);
+  animation: gl-drift2 32s ease-in-out infinite alternate;
+}
+
+.gl-blobs .b3 {
+  left: 10vw;
+  bottom: -40vmax;
+  background: radial-gradient(circle, #5BE7FF 0%, rgba(91, 231, 255, 0) 65%);
+  animation: gl-drift3 38s ease-in-out infinite alternate;
+}
+
+@keyframes gl-drift1 { to { transform: translate(18vw, 14vh) scale(1.15); } }
+@keyframes gl-drift2 { to { transform: translate(-22vw, 18vh) scale(0.9); } }
+@keyframes gl-drift3 { to { transform: translate(16vw, -16vh) scale(1.1); } }
+
+/* ---------- «Остров» при донате ---------- */
+.gl-island {
+  top: 2.2vh;
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  height: 2.6em;
+  padding: 0 0.6em;
+  font-family: var(--font);
+  font-size: clamp(14px, 2.5vmin, 30px);
+  color: #FFFFFF;
+  background: #000000;
+  border-radius: 999px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  animation: gl-island 4.2s cubic-bezier(0.3, 1.25, 0.4, 1) forwards;
+}
+
+.gl-coin {
+  flex: 0 0 auto;
+  width: 1.7em;
+  height: 1.7em;
+  background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2211%22%20fill%3D%22%23FFD25A%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%228%22%20fill%3D%22none%22%20stroke%3D%22%23C98A12%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20fill%3D%22%239A6408%22%20d%3D%22M10%207h3.2a3%203%200%200%201%200%206H11.6v1.4H14v1.4h-2.4V18H10v-2.2H8.8v-1.4H10V13H8.8v-1.5H10zm1.6%201.5v3h1.6a1.5%201.5%200%200%200%200%20-3z%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  animation: gl-coin 1.2s ease-in-out infinite;
+}
+
+.gl-island-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  min-width: 0;
+  animation: gl-fade 4.2s ease forwards;
+}
+
+.gl-island-text b {
+  font-weight: 700;
+  font-size: 0.85em;
+}
+
+.gl-island-text small {
+  font-size: 0.72em;
+  color: rgba(255, 255, 255, 0.65);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gl-wave {
+  display: flex;
+  align-items: center;
+  gap: 0.14em;
+  margin-left: auto;
+  padding-right: 0.3em;
+  height: 1.2em;
+  animation: gl-fade 4.2s ease forwards;
+}
+
+.gl-wave i {
+  width: 0.18em;
+  height: 100%;
+  border-radius: 1em;
+  background: var(--accent, #7C8CFF);
+  animation: gl-bar 0.9s ease-in-out infinite alternate;
+}
+
+.gl-wave i:nth-child(2) { animation-delay: -0.3s; background: #A07CFF; }
+.gl-wave i:nth-child(3) { animation-delay: -0.6s; background: #C46BFF; }
+.gl-wave i:nth-child(4) { animation-delay: -0.15s; background: #E46BD8; }
+.gl-wave i:nth-child(5) { animation-delay: -0.45s; background: #FF6FB5; }
+
+@keyframes gl-island {
+  0%   { width: 6em; opacity: 0; }
+  8%   { width: 6em; opacity: 1; }
+  22%  { width: 17em; }
+  85%  { width: 17em; opacity: 1; }
+  100% { width: 6em; opacity: 0; }
+}
+
+@keyframes gl-fade {
+  0%, 15% { opacity: 0; }
+  25%, 80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes gl-bar {
+  from { transform: scaleY(0.3); }
+  to   { transform: scaleY(1); }
+}
+
+@keyframes gl-coin {
+  50% { transform: rotateY(180deg); }
+}
+
+/* раскладки */
+html.fx-layout-ticker.gl-notify .live_event { padding-top: var(--pad, 12px); }
+html.fx-layout-ticker.gl-notify .live_event::after { display: none; }
+html.fx-layout-vertical .gl-island { top: 9vh; }

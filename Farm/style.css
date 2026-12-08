@@ -1,0 +1,410 @@
+* {
+  margin: 0;
+  padding: 0;
+  outline: 0 none;
+  vertical-align: baseline;
+}
+
+html, body {
+  background-color: transparent;
+  margin: 0px;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+#widget {
+  font-size: 1.655em;
+  position: absolute;
+  width: 100%;
+  bottom: 0px;
+  vertical-align: bottom;
+  padding: 0 8px 6px;
+  box-sizing: border-box;
+}
+
+.messages,
+.live-events {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font);
+  font-weight: var(--font-weight);
+}
+
+.div_message {
+  width: var(--msgw, 100%);
+  max-width: var(--maxw, 100%);
+  border-radius: var(--radius, 8px);
+  padding: var(--pad, 12px);
+  margin: 8px auto 0;
+  position: relative;
+  word-wrap: break-word;
+  box-sizing: border-box;
+  display: inline-table;
+  word-break: break-word;
+}
+
+.div_message img {
+  height: 1em;
+  width: auto;
+  margin-bottom: -0.15em;
+  margin-right: 0.2em;
+}
+
+.avatar img {
+  border-radius: var(--avradius, 50%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  aspect-ratio: 1;
+  object-fit: cover;
+  width: var(--avsize, 1em);
+  height: var(--avsize, 1em);
+}
+
+.no-avatar {
+  display: none !important;
+}
+
+/* Кастомные смайлики (FormattedText отдаёт <picture>/<img class="emoticon">) */
+.div_message img.emoticon,
+.div_message .emoticon {
+  height: 1.5em;
+  width: auto;
+  margin-bottom: -0.4em;
+  margin-right: 0.1em;
+}
+
+.username {
+  display: inline-block;
+  margin: 0 0.35em 0 0;
+}
+
+.timestamp {
+  margin-right: 0.35em;
+  font-size: 0.76em;
+}
+
+.no-image-in-message .message-image {
+  display: none !important;
+}
+
+.message-image {
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 50vh;
+  border-radius: var(--radius, 8px);
+}
+
+.text-message.deleted {
+  text-decoration: line-through;
+}
+
+.live_event {
+  position: relative;
+  margin-top: 8px;
+  padding: var(--pad, 12px);
+  border-radius: var(--radius, 8px);
+  word-break: break-word;
+}
+
+/* Декорации темы: фиксированные слои, не перехватывают клики */
+.fx-deco {
+  position: fixed;
+  pointer-events: none;
+}
+
+/* ================= Стили темы «Ферма» ================= */
+:root {
+  --font: 'Tiny5', 'Courier New', monospace;
+  --font-weight: 400;
+  --fa-chicken: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2014%2014%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23E0322B%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23E0322B%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%225%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23F29A1F%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%225%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F29A1F%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%225%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%227%22%20width%3D%229%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%228%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D9D2C4%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%229%22%20width%3D%225%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D9D2C4%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%229%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2210%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2211%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F29A1F%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F29A1F%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2213%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23F29A1F%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2213%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23F29A1F%22%2F%3E%3C%2Fsvg%3E");
+  --fa-coin: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%23F5B82E%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F5B82E%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%23FFE27A%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F5B82E%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F5B82E%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFE27A%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23F5B82E%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFE27A%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F5B82E%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F5B82E%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFE27A%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23F5B82E%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFE27A%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F5B82E%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F5B82E%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%23FFE27A%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F5B82E%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%23F5B82E%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3C%2Fsvg%3E");
+}
+
+/* пиксельные «срезанные» углы рамок */
+.div_message,
+.live_event,
+.fa-clock,
+.fa-gold {
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px), 0 4px, 4px 4px);
+}
+
+/* ---------- Карточки: окно диалога в деревянной раме ---------- */
+.display_message {
+  filter: drop-shadow(3px 4px 0 rgba(40, 20, 6, 0.55));
+}
+
+.div_message {
+  color: #3B1F0E;
+  background: var(--bg, #F9DFA4);
+  background-image: linear-gradient(rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0) 40%, rgba(160, 90, 30, 0.12));
+  padding: calc(var(--pad, 10px) + 7px) calc(var(--pad, 10px) + 9px);
+  line-height: 1.25;
+  border-radius: 0;
+
+  border: var(--borderw, 3px) solid #4A2A10;
+  box-shadow:
+    inset 0 0 0 3px #E08A3C,
+    inset 0 0 0 6px #B05A22,
+    inset 0 0 0 8px #6A3412;
+}
+
+.username {
+  letter-spacing: 0.02em;
+}
+
+.timestamp {
+  color: #8A5A2B;
+}
+
+.avatar img {
+  border: 2px solid #4A2A10;
+  image-rendering: pixelated;
+  background: #F2C27A;
+}
+
+.text-message.reply {
+  color: #6A4A9A !important;
+}
+
+/* Донат: золотая звезда качества */
+.text-message.highlighted {
+  color: #4A2A10 !important;
+  background: linear-gradient(#FFE27A, #F5B82E);
+  padding: 0.02em 0.4em 0.02em 1.55em;
+  box-shadow: 0 0 0 2px #6B3A0E;
+  position: relative;
+}
+
+.text-message.highlighted::before {
+  content: "";
+  position: absolute;
+  left: 0.3em;
+  top: 0.12em;
+  width: 1em;
+  height: 1em;
+  background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%209%2010%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F5B82E%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F5B82E%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23F5B82E%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23F5B82E%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFF2B0%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23F5B82E%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%225%22%20height%3D%221%22%20fill%3D%22%23F5B82E%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23F5B82E%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23F5B82E%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23F5B82E%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F5B82E%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23F5B82E%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%229%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%229%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%236B3A0E%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  animation: fa-twinkle 1.2s steps(2) infinite;
+}
+
+@keyframes fa-twinkle {
+  50% { transform: scale(1.25); }
+}
+
+.text-message.deleted {
+  color: rgba(59, 31, 14, 0.45) !important;
+}
+
+.message-image {
+  border: 3px solid #4A2A10;
+  image-rendering: pixelated;
+}
+
+/* ---------- Live-события: деревянная табличка с «!» ---------- */
+.live_event {
+  color: #FFF3D6;
+  background:
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, 0) 0 calc(0.95em - 2px), rgba(74, 42, 16, 0.55) calc(0.95em - 2px) 0.95em),
+    linear-gradient(#C46A2A, #A3521D);
+  padding: calc(var(--pad, 10px) + 7px) calc(var(--pad, 10px) + 9px) calc(var(--pad, 10px) + 7px) calc(var(--pad, 10px) + 2em);
+  text-shadow: 2px 2px 0 #4A2A10;
+  border-radius: 0;
+  margin-top: 10px;
+  border: 3px solid #4A2A10;
+  box-shadow: inset 0 0 0 3px #E08A3C, inset 0 0 0 5px #6A3412;
+}
+
+.live_event::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--pad, 10px) + 6px);
+  top: 50%;
+  width: 0.8em;
+  height: 1.45em;
+  margin-top: -0.72em;
+  background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%206%2011%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%221%22%20y%3D%220%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%23FFD43B%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%23FFD43B%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%23FFD43B%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23FFD43B%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23FFD43B%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23FFD43B%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%228%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%229%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23FFD43B%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2210%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%233B2414%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  animation: fa-bob 0.8s steps(2) infinite;
+}
+
+@keyframes fa-bob {
+  50% { transform: translateY(-0.15em); }
+}
+
+/* ---------- Часы и золото ---------- */
+.fa-hud {
+  top: 2vh;
+  right: 2vw;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4em;
+  font-family: var(--font);
+  font-size: clamp(14px, 2.6vmin, 30px);
+  filter: drop-shadow(3px 4px 0 rgba(40, 20, 6, 0.55));
+}
+
+.fa-clock,
+.fa-gold {
+  background: #F9DFA4;
+  color: #3B1F0E;
+  padding: 0.55em 0.8em;
+
+  border: var(--borderw, 3px) solid #4A2A10;
+  box-shadow:
+    inset 0 0 0 3px #E08A3C,
+    inset 0 0 0 6px #B05A22,
+    inset 0 0 0 8px #6A3412;
+}
+
+.fa-clock {
+  text-align: center;
+  min-width: 5.6em;
+}
+
+.fa-date {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  padding-bottom: 0.25em;
+  border-bottom: 2px solid rgba(106, 52, 18, 0.35);
+}
+
+.fa-season {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  background: center / contain no-repeat;
+}
+
+.fa-season.fa-spring { background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%237A2B4E%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237A2B4E%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23FF8FC0%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237A2B4E%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237A2B4E%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%23FF8FC0%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237A2B4E%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237A2B4E%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23FF8FC0%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23FFE14D%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23FF8FC0%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237A2B4E%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237A2B4E%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23FF8FC0%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23FFE14D%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23FF8FC0%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237A2B4E%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237A2B4E%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%23FF8FC0%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237A2B4E%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237A2B4E%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23FF8FC0%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237A2B4E%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%237A2B4E%22%2F%3E%3C%2Fsvg%3E"); }
+.fa-season.fa-summer { background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FF8A1A%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FF8A1A%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FF8A1A%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FF8A1A%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23FF8A1A%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FF8A1A%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%23FFC21A%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FF8A1A%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%23FFC21A%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FF8A1A%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FF8A1A%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%23FFC21A%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FF8A1A%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%23FFC21A%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FF8A1A%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23FF8A1A%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FF8A1A%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FF8A1A%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FF8A1A%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FF8A1A%22%2F%3E%3C%2Fsvg%3E"); }
+.fa-season.fa-autumn { background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%235A2A08%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%235A2A08%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E3741E%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%235A2A08%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%235A2A08%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23E3741E%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%235A2A08%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%235A2A08%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23E3741E%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFB347%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E3741E%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%235A2A08%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%235A2A08%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23E3741E%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFB347%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23E3741E%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%235A2A08%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%235A2A08%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23E3741E%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFB347%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23E3741E%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%235A2A08%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%235A2A08%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E3741E%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFB347%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E3741E%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%235A2A08%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%235A2A08%22%2F%3E%3C%2Fsvg%3E"); }
+.fa-season.fa-winter { background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%208%208%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238FD3FF%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238FD3FF%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238FD3FF%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238FD3FF%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%238FD3FF%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%238FD3FF%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%238FD3FF%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%238FD3FF%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238FD3FF%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238FD3FF%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238FD3FF%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%238FD3FF%22%2F%3E%3C%2Fsvg%3E"); }
+
+.fa-time {
+  font-size: 1.35em;
+  padding-top: 0.15em;
+}
+
+.fa-gold {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.12em;
+  padding: 0.45em 0.6em;
+}
+
+.fa-coin {
+  width: 1em;
+  height: 1em;
+  margin-right: 0.25em;
+  background: var(--fa-coin) center / contain no-repeat;
+}
+
+.fa-digit {
+  display: inline-block;
+  width: 0.8em;
+  text-align: center;
+  background: #FFF0C8;
+  box-shadow: inset 0 0 0 1px rgba(106, 52, 18, 0.35);
+  color: #9A2E12;
+  line-height: 1.25;
+}
+
+.fa-plus {
+  position: absolute;
+  right: 0.6em;
+  bottom: 100%;
+  color: #FFE27A;
+  font-weight: 400;
+  text-shadow: 2px 2px 0 #4A2A10;
+  animation: fa-pop 1.4s steps(8) forwards;
+}
+
+@keyframes fa-pop {
+  from { transform: translateY(0.8em); opacity: 1; }
+  to   { transform: translateY(-0.6em); opacity: 0; }
+}
+
+/* ---------- Травка и курочка ---------- */
+.fa-grass {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 7vh;
+  z-index: 0;
+  background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2010%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236CCB47%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236CCB47%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236CCB47%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236CCB47%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236CCB47%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233E9B33%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236CCB47%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236CCB47%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233E9B33%22%2F%3E%3Crect%20x%3D%2216%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236CCB47%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236CCB47%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233E9B33%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236CCB47%22%2F%3E%3Crect%20x%3D%2227%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236CCB47%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233E9B33%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%233E9B33%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233E9B33%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236CCB47%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%223%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%233E9B33%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236CCB47%22%2F%3E%3Crect%20x%3D%2216%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233E9B33%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%223%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%233E9B33%22%2F%3E%3Crect%20x%3D%2225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236CCB47%22%2F%3E%3Crect%20x%3D%2227%22%20y%3D%223%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%233E9B33%22%2F%3E%3Crect%20x%3D%2230%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236CCB47%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236CCB47%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%233E9B33%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236CCB47%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%233E9B33%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236CCB47%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%233E9B33%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236CCB47%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%233E9B33%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236CCB47%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%224%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%233E9B33%22%2F%3E%3Crect%20x%3D%2223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236CCB47%22%2F%3E%3Crect%20x%3D%2225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233E9B33%22%2F%3E%3Crect%20x%3D%2227%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%233E9B33%22%2F%3E%3Crect%20x%3D%2229%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236CCB47%22%2F%3E%3Crect%20x%3D%2231%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%233E9B33%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%236CCB47%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%2231%22%20height%3D%221%22%20fill%3D%22%233E9B33%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%2232%22%20height%3D%221%22%20fill%3D%22%233E9B33%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%233E9B33%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2324661F%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%233E9B33%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2324661F%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%227%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%233E9B33%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2324661F%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%227%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%233E9B33%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2324661F%22%2F%3E%3Crect%20x%3D%2229%22%20y%3D%227%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%233E9B33%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%228%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%233E9B33%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2324661F%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%229%22%20height%3D%221%22%20fill%3D%22%233E9B33%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%2324661F%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%228%22%20width%3D%2214%22%20height%3D%221%22%20fill%3D%22%233E9B33%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%229%22%20width%3D%2232%22%20height%3D%221%22%20fill%3D%22%2324661F%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23FFE14D%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23FF6B3D%22%2F%3E%3Crect%20x%3D%2227%22%20y%3D%221%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%237FB7FF%22%2F%3E%3C%2Fsvg%3E") left bottom / auto 100% repeat-x;
+  image-rendering: pixelated;
+}
+
+.fa-grass.fa-spring { background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2010%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237DD957%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237DD957%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237DD957%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237DD957%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237DD957%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%234FAF3A%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237DD957%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237DD957%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%234FAF3A%22%2F%3E%3Crect%20x%3D%2216%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237DD957%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237DD957%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%234FAF3A%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237DD957%22%2F%3E%3Crect%20x%3D%2227%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237DD957%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%234FAF3A%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%234FAF3A%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%234FAF3A%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237DD957%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%223%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%234FAF3A%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237DD957%22%2F%3E%3Crect%20x%3D%2216%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%234FAF3A%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%223%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%234FAF3A%22%2F%3E%3Crect%20x%3D%2225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237DD957%22%2F%3E%3Crect%20x%3D%2227%22%20y%3D%223%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%234FAF3A%22%2F%3E%3Crect%20x%3D%2230%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237DD957%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237DD957%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%234FAF3A%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237DD957%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%234FAF3A%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237DD957%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%234FAF3A%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237DD957%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%234FAF3A%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237DD957%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%224%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%234FAF3A%22%2F%3E%3Crect%20x%3D%2223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237DD957%22%2F%3E%3Crect%20x%3D%2225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%234FAF3A%22%2F%3E%3Crect%20x%3D%2227%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%234FAF3A%22%2F%3E%3Crect%20x%3D%2229%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237DD957%22%2F%3E%3Crect%20x%3D%2231%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%234FAF3A%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237DD957%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%2231%22%20height%3D%221%22%20fill%3D%22%234FAF3A%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%2232%22%20height%3D%221%22%20fill%3D%22%234FAF3A%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%234FAF3A%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232E7D27%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%234FAF3A%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232E7D27%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%227%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%234FAF3A%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232E7D27%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%227%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%234FAF3A%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232E7D27%22%2F%3E%3Crect%20x%3D%2229%22%20y%3D%227%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%234FAF3A%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%228%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%234FAF3A%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232E7D27%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%229%22%20height%3D%221%22%20fill%3D%22%234FAF3A%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232E7D27%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%228%22%20width%3D%2214%22%20height%3D%221%22%20fill%3D%22%234FAF3A%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%229%22%20width%3D%2232%22%20height%3D%221%22%20fill%3D%22%232E7D27%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23FF8FC0%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23FFE14D%22%2F%3E%3Crect%20x%3D%2227%22%20y%3D%221%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23FFFFFF%22%2F%3E%3C%2Fsvg%3E"); }
+.fa-grass.fa-autumn { background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2010%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D9B347%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D9B347%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D9B347%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D9B347%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D9B347%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23B08A2C%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D9B347%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D9B347%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23B08A2C%22%2F%3E%3Crect%20x%3D%2216%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D9B347%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D9B347%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23B08A2C%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D9B347%22%2F%3E%3Crect%20x%3D%2227%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D9B347%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23B08A2C%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23B08A2C%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23B08A2C%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D9B347%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%223%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23B08A2C%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D9B347%22%2F%3E%3Crect%20x%3D%2216%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23B08A2C%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%223%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23B08A2C%22%2F%3E%3Crect%20x%3D%2225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D9B347%22%2F%3E%3Crect%20x%3D%2227%22%20y%3D%223%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23B08A2C%22%2F%3E%3Crect%20x%3D%2230%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D9B347%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D9B347%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23B08A2C%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D9B347%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23B08A2C%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D9B347%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23B08A2C%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D9B347%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23B08A2C%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D9B347%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%224%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23B08A2C%22%2F%3E%3Crect%20x%3D%2223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D9B347%22%2F%3E%3Crect%20x%3D%2225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23B08A2C%22%2F%3E%3Crect%20x%3D%2227%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23B08A2C%22%2F%3E%3Crect%20x%3D%2229%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D9B347%22%2F%3E%3Crect%20x%3D%2231%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23B08A2C%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23D9B347%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%2231%22%20height%3D%221%22%20fill%3D%22%23B08A2C%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%2232%22%20height%3D%221%22%20fill%3D%22%23B08A2C%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23B08A2C%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237A5A17%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%23B08A2C%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237A5A17%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%227%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%23B08A2C%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237A5A17%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%227%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%23B08A2C%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237A5A17%22%2F%3E%3Crect%20x%3D%2229%22%20y%3D%227%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23B08A2C%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%228%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%23B08A2C%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237A5A17%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%229%22%20height%3D%221%22%20fill%3D%22%23B08A2C%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%237A5A17%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%228%22%20width%3D%2214%22%20height%3D%221%22%20fill%3D%22%23B08A2C%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%229%22%20width%3D%2232%22%20height%3D%221%22%20fill%3D%22%237A5A17%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23E3741E%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23C0392B%22%2F%3E%3Crect%20x%3D%2227%22%20y%3D%221%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23FFB347%22%2F%3E%3C%2Fsvg%3E"); }
+.fa-grass.fa-winter { background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2010%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8F4FF%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8F4FF%22%2F%3E%3Crect%20x%3D%2216%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8F4FF%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%2227%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8F4FF%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23E8F4FF%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8F4FF%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%223%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23E8F4FF%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%2216%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8F4FF%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%223%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23E8F4FF%22%2F%3E%3Crect%20x%3D%2225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%2227%22%20y%3D%223%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23E8F4FF%22%2F%3E%3Crect%20x%3D%2230%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23E8F4FF%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23E8F4FF%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23E8F4FF%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23E8F4FF%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%224%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23E8F4FF%22%2F%3E%3Crect%20x%3D%2223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%2225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8F4FF%22%2F%3E%3Crect%20x%3D%2227%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23E8F4FF%22%2F%3E%3Crect%20x%3D%2229%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%2231%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23E8F4FF%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%2231%22%20height%3D%221%22%20fill%3D%22%23E8F4FF%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%2232%22%20height%3D%221%22%20fill%3D%22%23E8F4FF%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23E8F4FF%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23A9C7E0%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%23E8F4FF%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23A9C7E0%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%227%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%23E8F4FF%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23A9C7E0%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%227%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%23E8F4FF%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23A9C7E0%22%2F%3E%3Crect%20x%3D%2229%22%20y%3D%227%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23E8F4FF%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%228%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%23E8F4FF%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23A9C7E0%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%229%22%20height%3D%221%22%20fill%3D%22%23E8F4FF%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23A9C7E0%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%228%22%20width%3D%2214%22%20height%3D%221%22%20fill%3D%22%23E8F4FF%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%229%22%20width%3D%2232%22%20height%3D%221%22%20fill%3D%22%23A9C7E0%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%238FD3FF%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%220%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%2227%22%20y%3D%221%22%20width%3D%222%22%20height%3D%222%22%20fill%3D%22%23FFFFFF%22%2F%3E%3C%2Fsvg%3E"); }
+
+.fa-chicken-path {
+  left: 0;
+  right: 0;
+  bottom: 3.2vh;
+  height: 6vh;
+  z-index: 0;
+}
+
+.fa-chicken {
+  position: absolute;
+  bottom: 0;
+  width: 6vh;
+  height: 6vh;
+  background: var(--fa-chicken) center / contain no-repeat;
+  image-rendering: pixelated;
+  animation: fa-walk 46s linear infinite, fa-hop 0.5s steps(2) infinite;
+}
+
+@keyframes fa-walk {
+  0%    { left: -8vh; transform: scaleX(1); }
+  44%   { left: calc(100% + 2vh); transform: scaleX(1); }
+  45%   { left: calc(100% + 2vh); transform: scaleX(-1); }
+  50%   { left: calc(100% + 2vh); transform: scaleX(-1); }
+  94%   { left: -8vh; transform: scaleX(-1); }
+  95%, 100% { left: -8vh; transform: scaleX(1); }
+}
+
+@keyframes fa-hop {
+  50% { bottom: 0.5vh; }
+}
+
+/* ---------- Дождь из монет ---------- */
+.fa-coins {
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+}
+
+.fa-coins i {
+  position: absolute;
+  top: -40px;
+  width: var(--size, 24px);
+  height: var(--size, 24px);
+  background: var(--fa-coin) center / contain no-repeat;
+  image-rendering: pixelated;
+  animation-name: fa-coin-fall;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.9, 0.6);
+  animation-fill-mode: both;
+}
+
+@keyframes fa-coin-fall {
+  0%   { transform: translateY(0) scaleX(1); }
+  25%  { transform: translateY(27vh) scaleX(0.2); }
+  50%  { transform: translateY(54vh) scaleX(1); }
+  75%  { transform: translateY(81vh) scaleX(0.2); }
+  100% { transform: translateY(110vh) scaleX(1); }
+}
+
+/* раскладки: в ленте — тонкая рама, часы не мешают */
+html.fx-layout-ticker .div_message {
+  padding: calc(var(--pad, 10px) + 4px) calc(var(--pad, 10px) + 6px);
+}
+html.fx-layout-ticker .fa-chicken-path { display: none; }
+html.fx-layout-vertical .fa-hud { top: 8vh; }
