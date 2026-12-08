@@ -475,6 +475,35 @@
         }
       ]
     },
+    "RoleBadges": {
+      "Label": "Role badges: streamer, moderator, VIP, first-timer",
+      "Enumerate": [
+        {
+          "Value": "icon",
+          "Label": "Icon"
+        },
+        {
+          "Value": "label",
+          "Label": "Icon with label"
+        },
+        {
+          "Value": "off",
+          "Label": "Hidden"
+        }
+      ]
+    },
+    "HighlightMentions": "Highlight messages addressed to the streamer",
+    "MentionColor": "Mention highlight colour",
+    "StreamerNames": {
+      "Label": "Your usernames to highlight (comma-separated)",
+      "Value": ""
+    },
+    "HideCommands": "Hide !commands",
+    "HideBots": "Hide bot messages",
+    "BotNames": {
+      "Label": "Bot usernames (comma-separated)",
+      "Value": "Nightbot, Moobot, StreamElements, Streamlabs, Fossabot, Wizebot, Sery_Bot, CommanderRoot"
+    },
     "Spores": "Glowing spores drift upwards",
     "SporeAmount": "Spore amount",
     "SoulVessel": "Soul vessel and masks (fills with messages)",

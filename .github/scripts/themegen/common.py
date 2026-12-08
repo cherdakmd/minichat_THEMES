@@ -31,6 +31,11 @@ WINTER_ONLY = ['ShowSnowfall', 'SnowfallAmount', 'WindStrength', 'WindDirection'
                'SnowDrift', 'SnowCaps', 'Icicles', 'FrostFlash']
 
 
+# Общие свойства ThemeFX, которые стоят сразу после ShowLive (v1.6 — Live-значки, v1.7 — роли и фильтры)
+FX_SHARED_AFTER_LIVE = ('LiveTypeStyle', 'LiveTypeColors', 'RoleBadges', 'HighlightMentions', 'MentionColor',
+                        'StreamerNames', 'HideCommands', 'HideBots', 'BotNames')
+
+
 def read(p):
     return open(p, encoding='utf-8-sig').read()
 
@@ -97,11 +102,14 @@ def make_manifest(d, ru, en, overrides, props, props_en):
         if pr.get('Type') == 'Select':
             assert v in [x['Value'] for x in pr['Enumerate']], (k, v)
         pr['Value'] = v
+    # подсветка обращений по умолчанию — в цвет акцента темы
+    if 'MentionColor' in m['Properties'] and 'MentionColor' not in overrides and 'AccentColor' in overrides:
+        m['Properties']['MentionColor']['Value'] = overrides['AccentColor'][:7]
     # свойства темы — сразу после ShowLive (как у остальных тем)
     keys = list(m['Properties'])
     at = keys.index('ShowLive') + 1
-    while at < len(keys) and keys[at].startswith('LiveType'):
-        at += 1  # общие свойства ThemeFX v1.6 идут сразу за ShowLive
+    while at < len(keys) and keys[at] in FX_SHARED_AFTER_LIVE:
+        at += 1  # общие свойства ThemeFX v1.6+ идут сразу за ShowLive
     newp, newe = {}, {}
     for k in keys[:at]:
         newp[k] = m['Properties'][k]
@@ -113,7 +121,7 @@ def make_manifest(d, ru, en, overrides, props, props_en):
         newp[k] = m['Properties'][k]
     ekeys = list(e['Properties'])
     eat = ekeys.index('ShowLive') + 1 if 'ShowLive' in ekeys else len(ekeys)
-    while eat < len(ekeys) and ekeys[eat].startswith('LiveType'):
+    while eat < len(ekeys) and ekeys[eat] in FX_SHARED_AFTER_LIVE:
         eat += 1
     for k in ekeys[:eat]:
         newe[k] = e['Properties'][k]

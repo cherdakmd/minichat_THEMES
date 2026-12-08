@@ -572,6 +572,55 @@
         }
       ]
     },
+    "RoleBadges": {
+      "Type": "Select",
+      "Label": "Значки ролей: стример, модератор, VIP, новичок",
+      "Value": "icon",
+      "Enumerate": [
+        {
+          "Value": "icon",
+          "Label": "Значок"
+        },
+        {
+          "Value": "label",
+          "Label": "Значок с подписью"
+        },
+        {
+          "Value": "off",
+          "Label": "Не показывать"
+        }
+      ]
+    },
+    "HighlightMentions": {
+      "Type": "Toggle",
+      "Label": "Подсвечивать обращения к стримеру",
+      "Value": true
+    },
+    "MentionColor": {
+      "Type": "Color",
+      "Label": "Цвет подсветки обращений",
+      "Value": "#FFE14D"
+    },
+    "StreamerNames": {
+      "Type": "Text",
+      "Label": "Ваши ники для подсветки (через запятую)",
+      "Value": ""
+    },
+    "HideCommands": {
+      "Type": "Toggle",
+      "Label": "Скрывать !команды",
+      "Value": false
+    },
+    "HideBots": {
+      "Type": "Toggle",
+      "Label": "Скрывать сообщения ботов",
+      "Value": false
+    },
+    "BotNames": {
+      "Type": "Text",
+      "Label": "Ники ботов (через запятую)",
+      "Value": "Nightbot, Moobot, StreamElements, Streamlabs, Fossabot, Wizebot, Sery_Bot, CommanderRoot"
+    },
     "Typewriter": {
       "Type": "Toggle",
       "Label": "Текст печатается по буквам",
