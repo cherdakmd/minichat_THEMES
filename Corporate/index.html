@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <title>Minichat — Корпоративная</title>
+        <link href="../../Additions/animate.css" rel="stylesheet" type="text/css">
+        <link rel="stylesheet" href="../../Additions/base-style.css">
+        <link href="fonts/fonts.css" rel="stylesheet" type="text/css">
+        <link href="style.css" rel="stylesheet" type="text/css">
+        <link href="effects.css" rel="stylesheet" type="text/css">
+        <script src="../../Additions/vue.global.js"></script>
+        <script src="../../Additions/widget.js"></script>
+        <script src="effects.js"></script>
+        <script src="template.js"></script>
+    </head>
+
+    <body>
+        <div class="widget" id="widget">
+            <div class="fx-deco co-plate" v-if="CompanyPlate" aria-hidden="true"><i></i><span>{{ CompanyName || 'ООО «Стрим и партнёры»' }}</span></div>
+            <div class="fx-deco co-kpi" v-if="ShowKPI" aria-hidden="true">
+                <div class="co-kpi-head"><span>Вовлечённость чата</span><b :class="KpiDelta >= 0 ? 'up' : 'down'">{{ KpiDelta >= 0 ? '+' : '−' }}{{ Math.abs(KpiDelta) }}%</b></div>
+                <div class="co-bars"><i v-for="(v, i) in KpiBars" :key="i" :style="{ height: v + '%' }" :class="{ now: i === KpiBars.length - 1 }"></i></div>
+                <div class="co-kpi-foot"><span>−7 мин</span><span>сейчас · {{ PerMinute[PerMinute.length - 1] }} сообщ./мин</span></div>
+            </div>
+            <div class="live-events" v-if="ShowLive && LiveEvents.length">
+                <div class="live_event" v-for="event in LiveEvents" v-bind:key="event.GUID">{{ FormattedMessage(event) }}</div>
+            </div>
+            <div class="messages" :class="MessagesClass" :style="TextStyle">
+                <transition-group :enter-active-class="'animate__animated animate__' + ShowEffect" :leave-active-class="'animate__animated animate__' + HideEffect">
+                        <div class="display_message" v-for="(message, idx) in ChatMessages" v-bind:key="message.GUID" :id="message.GUID">
+                            <div class="div_message">
+                                <span v-if="ShowServiceIcons" class="service-icon"><img :src="'../../Images/' + message.Service + '.png'" /></span>
+                                <span class="timestamp" v-if="ShowTimestamps">{{ MessageTime(message) }}</span>
+                                <span class="avatar" :class="{ 'no-avatar': NoAvatar(message) }">
+                                    <img :src="message.Avatar.Default" loading="lazy" onerror='this.style.display="none"' onload="this.style.opacity=1" />
+                                </span>
+                                <span class="badges" v-if="ShowBadges && message.badges && message.badges.length">
+                                    <img v-for="badge in message.badges" v-bind:key="badge" :src="badge.Image.Default" />
+                                </span>
+                                <span class="username" :style="NameStyle(message)">{{ message.UserName }}:</span>
+                                <span class="text-message" :style="{ color: Color }" :class="{ 'reply': message.Reply && !message.isDeleted, 'highlighted': message.Meta && message.Meta.Highlighted && !message.isDeleted, 'deleted': message.isDeleted }, 'no-image-in-message'" v-html="FormattedMessage(message)"></span>
+                            </div>
+                        </div>
+                </transition-group>
+            </div>
+            <div class="fx-deco co-award" v-if="FlashOn && EmployeeOfMonth" :key="FlashKey" aria-hidden="true">
+                <i class="co-star"></i>
+                <small>{{ AwardTitle || 'Сотрудник месяца' }}</small>
+                <b>{{ DonorName || 'Коллега' }}</b>
+                <span>за вклад в развитие стрима</span>
+            </div>
+        </div>
+    </body>
+
+</html>

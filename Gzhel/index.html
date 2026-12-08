@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <title>Minichat — Гжель</title>
+        <link href="../../Additions/animate.css" rel="stylesheet" type="text/css">
+        <link rel="stylesheet" href="../../Additions/base-style.css">
+        <link href="fonts/fonts.css" rel="stylesheet" type="text/css">
+        <link href="style.css" rel="stylesheet" type="text/css">
+        <link href="effects.css" rel="stylesheet" type="text/css">
+        <script src="../../Additions/vue.global.js"></script>
+        <script src="../../Additions/widget.js"></script>
+        <script src="effects.js"></script>
+        <script src="template.js"></script>
+    </head>
+
+    <body>
+        <div class="widget" id="widget">
+            <div class="fx-deco gz-tiles" v-if="Tiles" :style="{ opacity: TileOpacity * 0.03 }" aria-hidden="true"></div>
+            <div class="fx-deco gz-corner gz-tl" v-if="CornerRoses" aria-hidden="true"></div>
+            <div class="fx-deco gz-corner gz-br" v-if="CornerRoses" aria-hidden="true"></div>
+            <div class="live-events" v-if="ShowLive && LiveEvents.length">
+                <div class="live_event" v-for="event in LiveEvents" v-bind:key="event.GUID">{{ FormattedMessage(event) }}</div>
+            </div>
+            <div class="messages" :class="MessagesClass" :style="TextStyle">
+                <transition-group :enter-active-class="'animate__animated animate__' + ShowEffect" :leave-active-class="'animate__animated animate__' + HideEffect">
+                        <div class="display_message" v-for="(message, idx) in ChatMessages" v-bind:key="message.GUID" :id="message.GUID">
+                            <div class="div_message">
+                                <span v-if="ShowServiceIcons" class="service-icon"><img :src="'../../Images/' + message.Service + '.png'" /></span>
+                                <span class="timestamp" v-if="ShowTimestamps">{{ MessageTime(message) }}</span>
+                                <span class="avatar" :class="{ 'no-avatar': NoAvatar(message) }">
+                                    <img :src="message.Avatar.Default" loading="lazy" onerror='this.style.display="none"' onload="this.style.opacity=1" />
+                                </span>
+                                <span class="badges" v-if="ShowBadges && message.badges && message.badges.length">
+                                    <img v-for="badge in message.badges" v-bind:key="badge" :src="badge.Image.Default" />
+                                </span>
+                                <span class="username" :style="NameStyle(message)">{{ message.UserName }}:</span>
+                                <span class="text-message" :style="{ color: Color }" :class="{ 'reply': message.Reply && !message.isDeleted, 'highlighted': message.Meta && message.Meta.Highlighted && !message.isDeleted, 'deleted': message.isDeleted }, 'no-image-in-message'" v-html="FormattedMessage(message)"></span>
+                            </div>
+                        </div>
+                </transition-group>
+            </div>
+            <div class="fx-deco gz-bloom" v-if="FlashOn && DonationRose" :key="FlashKey" aria-hidden="true">
+                <svg viewBox="-40 -40 80 80"><defs><radialGradient id="gzb" cx="50%" cy="90%" r="85%"><stop offset="0" stop-color="#0E2466"/><stop offset="0.55" stop-color="#2F57C2"/><stop offset="1" stop-color="#E4ECFF"/></radialGradient></defs>
+                    <circle class="gz-plate" r="38"/>
+                    <path class="gz-p gz-leaf" pathLength="1" d="M0 0 C8 -9 24 -9 34 0 C24 9 8 9 0 0z" transform="translate(6 10) rotate(30)"/>
+                    <path class="gz-p gz-leaf" pathLength="1" d="M0 0 C8 -9 24 -9 34 0 C24 9 8 9 0 0z" transform="translate(-6 10) rotate(150)"/>
+                    <ellipse class="gz-p" pathLength="1" cx="0" cy="-15" rx="13" ry="17" transform="rotate(0)" style="animation-delay:0.00s"/><ellipse class="gz-p" pathLength="1" cx="0" cy="-15" rx="13" ry="17" transform="rotate(72)" style="animation-delay:0.12s"/><ellipse class="gz-p" pathLength="1" cx="0" cy="-15" rx="13" ry="17" transform="rotate(144)" style="animation-delay:0.24s"/><ellipse class="gz-p" pathLength="1" cx="0" cy="-15" rx="13" ry="17" transform="rotate(216)" style="animation-delay:0.36s"/><ellipse class="gz-p" pathLength="1" cx="0" cy="-15" rx="13" ry="17" transform="rotate(288)" style="animation-delay:0.48s"/><ellipse class="gz-p gz-in" pathLength="1" cx="0" cy="-9" rx="9" ry="12" transform="rotate(36)" style="animation-delay:0.60s"/><ellipse class="gz-p gz-in" pathLength="1" cx="0" cy="-9" rx="9" ry="12" transform="rotate(108)" style="animation-delay:0.68s"/><ellipse class="gz-p gz-in" pathLength="1" cx="0" cy="-9" rx="9" ry="12" transform="rotate(180)" style="animation-delay:0.76s"/><ellipse class="gz-p gz-in" pathLength="1" cx="0" cy="-9" rx="9" ry="12" transform="rotate(252)" style="animation-delay:0.84s"/><ellipse class="gz-p gz-in" pathLength="1" cx="0" cy="-9" rx="9" ry="12" transform="rotate(324)" style="animation-delay:0.92s"/>
+                    <circle class="gz-core" r="8"/>
+                    <path class="gz-spiral" pathLength="1" d="M-4 1 a4 4 0 1 1 6 -3 a2.4 2.4 0 1 1 -3 2"/>
+                </svg>
+            </div>
+        </div>
+    </body>
+
+</html>

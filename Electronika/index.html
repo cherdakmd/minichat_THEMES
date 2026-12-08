@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <title>Minichat — Ну, погоди!</title>
+        <link href="../../Additions/animate.css" rel="stylesheet" type="text/css">
+        <link rel="stylesheet" href="../../Additions/base-style.css">
+        <link href="fonts/fonts.css" rel="stylesheet" type="text/css">
+        <link href="style.css" rel="stylesheet" type="text/css">
+        <link href="effects.css" rel="stylesheet" type="text/css">
+        <script src="../../Additions/vue.global.js"></script>
+        <script src="../../Additions/widget.js"></script>
+        <script src="effects.js"></script>
+        <script src="template.js"></script>
+    </head>
+
+    <body>
+        <div class="widget" id="widget">
+            <div class="fx-deco el-coop" v-if="ShowChutes" :class="{ 'el-rolling': RollingEggs }" aria-hidden="true">
+                <div class="el-chute el-tl"><i class="el-hen"></i><b class="el-rail"><em class="el-egg" style="animation-duration:5.2s;animation-delay:-1.3s"></em></b></div>
+                <div class="el-chute el-bl"><i class="el-hen"></i><b class="el-rail"><em class="el-egg" style="animation-duration:6.4s;animation-delay:-3.9s"></em></b></div>
+                <div class="el-chute el-tr"><i class="el-hen"></i><b class="el-rail"><em class="el-egg" style="animation-duration:5.8s;animation-delay:-2.6s"></em></b></div>
+                <div class="el-chute el-br"><i class="el-hen"></i><b class="el-rail"><em class="el-egg" style="animation-duration:7.0s;animation-delay:-0.4s"></em></b></div>
+            </div>
+            <div class="fx-deco el-board" v-if="ShowScore || ShowClock" aria-hidden="true">
+                <span class="el-cell" v-if="ShowClock"><small>ВРЕМЯ</small><span class="el-seg"><s>88:88</s>{{ ClockText }}</span></span>
+                <span class="el-cell" v-if="ShowScore"><small>ОЧКИ</small><span class="el-seg" :key="ScoreKey" :class="{ 'el-up': ScoreKey > 0 }"><s>8888</s>{{ ScoreText }}</span></span>
+            </div>
+            <div class="live-events" v-if="ShowLive && LiveEvents.length">
+                <div class="live_event" v-for="event in LiveEvents" v-bind:key="event.GUID">{{ FormattedMessage(event) }}</div>
+            </div>
+            <div class="messages" :class="MessagesClass" :style="TextStyle">
+                <transition-group :enter-active-class="'animate__animated animate__' + ShowEffect" :leave-active-class="'animate__animated animate__' + HideEffect">
+                        <div class="display_message" v-for="(message, idx) in ChatMessages" v-bind:key="message.GUID" :id="message.GUID">
+                            <div class="div_message">
+                                <span v-if="ShowServiceIcons" class="service-icon"><img :src="'../../Images/' + message.Service + '.png'" /></span>
+                                <span class="timestamp" v-if="ShowTimestamps">{{ MessageTime(message) }}</span>
+                                <span class="avatar" :class="{ 'no-avatar': NoAvatar(message) }">
+                                    <img :src="message.Avatar.Default" loading="lazy" onerror='this.style.display="none"' onload="this.style.opacity=1" />
+                                </span>
+                                <span class="badges" v-if="ShowBadges && message.badges && message.badges.length">
+                                    <img v-for="badge in message.badges" v-bind:key="badge" :src="badge.Image.Default" />
+                                </span>
+                                <span class="username" :style="NameStyle(message)">{{ message.UserName }}:</span>
+                                <span class="text-message" :style="{ color: Color }" :class="{ 'reply': message.Reply && !message.isDeleted, 'highlighted': message.Meta && message.Meta.Highlighted && !message.isDeleted, 'deleted': message.isDeleted }, 'no-image-in-message'" v-html="FormattedMessage(message)"></span>
+                            </div>
+                        </div>
+                </transition-group>
+            </div>
+            <div class="fx-deco el-catch" v-if="FlashOn && CatchOnDonation" :key="FlashKey" aria-hidden="true">
+                <b class="el-big-rail"><em></em></b><i class="el-basket"></i><span class="el-plus">+10</span>
+            </div>
+        </div>
+    </body>
+
+</html>

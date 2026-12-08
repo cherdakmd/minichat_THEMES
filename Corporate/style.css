@@ -1,0 +1,395 @@
+* {
+  margin: 0;
+  padding: 0;
+  outline: 0 none;
+  vertical-align: baseline;
+}
+
+html, body {
+  background-color: transparent;
+  margin: 0px;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+#widget {
+  font-size: 1.655em;
+  position: absolute;
+  width: 100%;
+  bottom: 0px;
+  vertical-align: bottom;
+  padding: 0 8px 6px;
+  box-sizing: border-box;
+}
+
+.messages,
+.live-events {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font);
+  font-weight: var(--font-weight);
+}
+
+.div_message {
+  width: var(--msgw, 100%);
+  max-width: var(--maxw, 100%);
+  border-radius: var(--radius, 8px);
+  padding: var(--pad, 12px);
+  margin: 8px auto 0;
+  position: relative;
+  word-wrap: break-word;
+  box-sizing: border-box;
+  display: inline-table;
+  word-break: break-word;
+}
+
+.div_message img {
+  height: 1em;
+  width: auto;
+  margin-bottom: -0.15em;
+  margin-right: 0.2em;
+}
+
+.avatar img {
+  border-radius: var(--avradius, 50%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  aspect-ratio: 1;
+  object-fit: cover;
+  width: var(--avsize, 1em);
+  height: var(--avsize, 1em);
+}
+
+.no-avatar {
+  display: none !important;
+}
+
+/* Кастомные смайлики (FormattedText отдаёт <picture>/<img class="emoticon">) */
+.div_message img.emoticon,
+.div_message .emoticon {
+  height: 1.5em;
+  width: auto;
+  margin-bottom: -0.4em;
+  margin-right: 0.1em;
+}
+
+.username {
+  display: inline-block;
+  margin: 0 0.35em 0 0;
+}
+
+.timestamp {
+  margin-right: 0.35em;
+  font-size: 0.76em;
+}
+
+.no-image-in-message .message-image {
+  display: none !important;
+}
+
+.message-image {
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 50vh;
+  border-radius: var(--radius, 8px);
+}
+
+.text-message.deleted {
+  text-decoration: line-through;
+}
+
+.live_event {
+  position: relative;
+  margin-top: 8px;
+  padding: var(--pad, 12px);
+  border-radius: var(--radius, 8px);
+  word-break: break-word;
+}
+
+/* Декорации темы: фиксированные слои, не перехватывают клики */
+.fx-deco {
+  position: fixed;
+  pointer-events: none;
+}
+
+/* ================= Стили темы «Корпоративная» ================= */
+:root {
+  --font: 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif;
+  --font-weight: 400;
+  --co-blue: #2F6FEB;
+}
+
+/* ---------- Сообщение как в рабочем мессенджере ---------- */
+.div_message {
+  color: #1F2937;
+  background: var(--bg, rgba(255, 255, 255, 0.97));
+  border: var(--borderw, 1px) solid #E2E6EE;
+  border-left: 4px solid var(--co-blue);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08), 0 6px 16px rgba(16, 24, 40, 0.12);
+  margin-top: 9px;
+  line-height: 1.4;
+}
+
+.username {
+  font-weight: 600;
+}
+
+/* отдел — плашка после ника */
+.co-depts .username::after {
+  display: inline-block;
+  margin-left: 0.45em;
+  padding: 0.05em 0.5em;
+  font-size: 0.68em;
+  font-weight: 600;
+  line-height: 1.5;
+  vertical-align: 0.15em;
+  border-radius: 0.4em;
+}
+
+.co-depts .co-d0 .username::after { content: "Отдел продаж"; color: #2F6FEB; background: #2F6FEB1A; }
+.co-depts .co-d0 .div_message { border-left-color: #2F6FEB; }
+.co-depts .co-d1 .username::after { content: "Бухгалтерия"; color: #16A34A; background: #16A34A1A; }
+.co-depts .co-d1 .div_message { border-left-color: #16A34A; }
+.co-depts .co-d2 .username::after { content: "HR"; color: #DB2777; background: #DB27771A; }
+.co-depts .co-d2 .div_message { border-left-color: #DB2777; }
+.co-depts .co-d3 .username::after { content: "ИТ-отдел"; color: #7C3AED; background: #7C3AED1A; }
+.co-depts .co-d3 .div_message { border-left-color: #7C3AED; }
+.co-depts .co-d4 .username::after { content: "Маркетинг"; color: #EA580C; background: #EA580C1A; }
+.co-depts .co-d4 .div_message { border-left-color: #EA580C; }
+.co-depts .co-d5 .username::after { content: "Юротдел"; color: #0F766E; background: #0F766E1A; }
+.co-depts .co-d5 .div_message { border-left-color: #0F766E; }
+.co-depts .co-d6 .username::after { content: "Логистика"; color: #CA8A04; background: #CA8A041A; }
+.co-depts .co-d6 .div_message { border-left-color: #CA8A04; }
+.co-depts .co-d7 .username::after { content: "Совет директоров"; color: #111827; background: #1118271A; }
+.co-depts .co-d7 .div_message { border-left-color: #111827; }
+
+.timestamp {
+  float: right;
+  margin: 0.1em 0 0 0.6em;
+  color: #8A94A6;
+  font-size: 0.72em;
+}
+
+.avatar img {
+  box-shadow: 0 0 0 1.5px #FFFFFF, 0 0 0 2.5px #D5DAE3;
+}
+
+.text-message.reply {
+  color: #4B5563 !important;
+  border-left: 2px solid #D5DAE3;
+  padding-left: 0.4em;
+}
+
+/* Донат: «важное» — как помеченное сообщение */
+.text-message.highlighted {
+  color: #1F2937 !important;
+  font-weight: 600;
+  background: #FFF4CC;
+  padding: 0.05em 0.4em;
+  border-radius: 0.3em;
+  box-shadow: inset 0 0 0 1px #F5D565;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.text-message.deleted {
+  color: #9CA3AF !important;
+}
+
+.message-image {
+  border-radius: 6px;
+  border: 1px solid #E2E6EE;
+}
+
+/* ---------- Live-события: напоминание о встрече ---------- */
+.live_event {
+  color: #1F2937;
+  background: #FFFFFF;
+  border: 1px solid #C7D2FE;
+  border-left: 4px solid var(--co-blue);
+  border-radius: var(--radius, 8px);
+  box-shadow: 0 6px 16px rgba(16, 24, 40, 0.14);
+  padding: calc(var(--pad, 11px) + 1.15em) var(--pad, 11px) var(--pad, 11px) calc(var(--pad, 11px) + 2.1em);
+  margin-top: 9px;
+}
+
+.live_event::before {
+  content: "";
+  position: absolute;
+  left: var(--pad, 11px);
+  top: 50%;
+  width: 1.5em;
+  height: 1.5em;
+  margin-top: -0.75em;
+  background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%222.5%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%232F6FEB%22%20stroke-width%3D%221.6%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%2218%22%20height%3D%225%22%20rx%3D%222.5%22%20fill%3D%22%232F6FEB%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%228%22%20width%3D%2218%22%20height%3D%222%22%20fill%3D%22%232F6FEB%22%2F%3E%3Cpath%20d%3D%22M8%203v4M16%203v4%22%20stroke%3D%22%232F6FEB%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%2F%3E%3Crect%20x%3D%226.5%22%20y%3D%2212.5%22%20width%3D%223%22%20height%3D%222.5%22%20rx%3D%220.5%22%20fill%3D%22%232F6FEB%22%2F%3E%3Crect%20x%3D%2210.5%22%20y%3D%2212.5%22%20width%3D%223%22%20height%3D%222.5%22%20rx%3D%220.5%22%20fill%3D%22%23C7D2FE%22%2F%3E%3Crect%20x%3D%2214.5%22%20y%3D%2212.5%22%20width%3D%223%22%20height%3D%222.5%22%20rx%3D%220.5%22%20fill%3D%22%23C7D2FE%22%2F%3E%3Crect%20x%3D%226.5%22%20y%3D%2216.3%22%20width%3D%223%22%20height%3D%222.5%22%20rx%3D%220.5%22%20fill%3D%22%23C7D2FE%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+}
+
+.live_event::after {
+  content: "Напоминание · сейчас";
+  position: absolute;
+  left: calc(var(--pad, 11px) + 2.1em);
+  top: calc(var(--pad, 11px) - 0.1em);
+  font-size: 0.68em;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--co-blue);
+  text-transform: uppercase;
+}
+
+/* ---------- Табличка компании ---------- */
+.co-plate {
+  top: 2.5vh;
+  left: 2.5vw;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.4em 0.8em 0.4em 0.5em;
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: clamp(13px, 2.3vmin, 28px);
+  color: #111827;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 0.5em;
+  box-shadow: 0 4px 14px rgba(16, 24, 40, 0.16);
+}
+
+.co-plate i {
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 0.35em;
+  background: linear-gradient(135deg, #5B8EF2, var(--co-blue));
+  box-shadow: inset 0 0 0 0.3em rgba(255, 255, 255, 0.0);
+  position: relative;
+}
+
+.co-plate i::after {
+  content: "";
+  position: absolute;
+  inset: 0.38em;
+  border: 0.16em solid #FFFFFF;
+  border-radius: 50%;
+  border-right-color: transparent;
+}
+
+/* ---------- KPI ---------- */
+.co-kpi {
+  top: 2.5vh;
+  right: 2.5vw;
+  z-index: 0;
+  width: 11em;
+  padding: 0.6em 0.75em;
+  font-family: var(--font);
+  font-size: clamp(12px, 2.1vmin, 26px);
+  color: #374151;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 0.6em;
+  box-shadow: 0 4px 14px rgba(16, 24, 40, 0.16);
+}
+
+.co-kpi-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 600;
+  font-size: 0.85em;
+}
+
+.co-kpi-head b.up { color: #16A34A; }
+.co-kpi-head b.down { color: #DC2626; }
+
+.co-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.3em;
+  height: 3.4em;
+  margin: 0.5em 0 0.3em;
+  border-bottom: 1px solid #D5DAE3;
+}
+
+.co-bars i {
+  flex: 1;
+  background: #BFD3FB;
+  border-radius: 0.2em 0.2em 0 0;
+  transition: height 0.6s ease;
+}
+
+.co-bars i.now {
+  background: var(--co-blue);
+}
+
+.co-kpi-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.62em;
+  color: #8A94A6;
+}
+
+/* ---------- Донат: сотрудник месяца ---------- */
+.co-award {
+  top: 12vh;
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 14em;
+  margin-left: -7em;
+  padding: 1em 1.4em 1.1em;
+  font-family: var(--font);
+  font-size: clamp(18px, 4.2vmin, 50px);
+  color: #111827;
+  text-align: center;
+  background: #FFFFFF;
+  border-top: 0.25em solid #F5B301;
+  border-radius: 0.6em;
+  box-shadow: 0 1em 3em rgba(16, 24, 40, 0.35);
+  animation: co-award 4s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
+}
+
+.co-star {
+  width: 2.2em;
+  height: 2.2em;
+  background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202.5l2.9%206%206.6.8-4.9%204.5%201.3%206.5L12%2017l-5.9%203.3%201.3-6.5L2.5%209.3l6.6-.8z%22%20fill%3D%22%23F5B301%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  animation: co-star 1s ease-out;
+}
+
+.co-award small {
+  margin-top: 0.3em;
+  font-size: 0.62em;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #B45309;
+}
+
+.co-award b {
+  font-size: 1.4em;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.co-award span {
+  font-size: 0.6em;
+  color: #6B7280;
+}
+
+@keyframes co-award {
+  0%   { opacity: 0; transform: translateY(1.5em) scale(0.92); }
+  10%, 88% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-0.6em); }
+}
+
+@keyframes co-star {
+  0%   { transform: scale(0) rotate(-120deg); }
+  70%  { transform: scale(1.2) rotate(10deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+/* раскладки */
+html.fx-layout-ticker .timestamp { float: none; }
+html.fx-layout-ticker .live_event { padding-top: var(--pad, 11px); }
+html.fx-layout-ticker .live_event::after { display: none; }
+html.fx-layout-vertical .co-kpi, html.fx-layout-vertical .co-plate { top: 8vh; }
+html.fx-layout-vertical .co-kpi { width: 9em; }

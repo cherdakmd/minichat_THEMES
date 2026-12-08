@@ -1,0 +1,425 @@
+* {
+  margin: 0;
+  padding: 0;
+  outline: 0 none;
+  vertical-align: baseline;
+}
+
+html, body {
+  background-color: transparent;
+  margin: 0px;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+#widget {
+  font-size: 1.655em;
+  position: absolute;
+  width: 100%;
+  bottom: 0px;
+  vertical-align: bottom;
+  padding: 0 8px 6px;
+  box-sizing: border-box;
+}
+
+.messages,
+.live-events {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font);
+  font-weight: var(--font-weight);
+}
+
+.div_message {
+  width: var(--msgw, 100%);
+  max-width: var(--maxw, 100%);
+  border-radius: var(--radius, 8px);
+  padding: var(--pad, 12px);
+  margin: 8px auto 0;
+  position: relative;
+  word-wrap: break-word;
+  box-sizing: border-box;
+  display: inline-table;
+  word-break: break-word;
+}
+
+.div_message img {
+  height: 1em;
+  width: auto;
+  margin-bottom: -0.15em;
+  margin-right: 0.2em;
+}
+
+.avatar img {
+  border-radius: var(--avradius, 50%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  aspect-ratio: 1;
+  object-fit: cover;
+  width: var(--avsize, 1em);
+  height: var(--avsize, 1em);
+}
+
+.no-avatar {
+  display: none !important;
+}
+
+/* Кастомные смайлики (FormattedText отдаёт <picture>/<img class="emoticon">) */
+.div_message img.emoticon,
+.div_message .emoticon {
+  height: 1.5em;
+  width: auto;
+  margin-bottom: -0.4em;
+  margin-right: 0.1em;
+}
+
+.username {
+  display: inline-block;
+  margin: 0 0.35em 0 0;
+}
+
+.timestamp {
+  margin-right: 0.35em;
+  font-size: 0.76em;
+}
+
+.no-image-in-message .message-image {
+  display: none !important;
+}
+
+.message-image {
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 50vh;
+  border-radius: var(--radius, 8px);
+}
+
+.text-message.deleted {
+  text-decoration: line-through;
+}
+
+.live_event {
+  position: relative;
+  margin-top: 8px;
+  padding: var(--pad, 12px);
+  border-radius: var(--radius, 8px);
+  word-break: break-word;
+}
+
+/* Декорации темы: фиксированные слои, не перехватывают клики */
+.fx-deco {
+  position: fixed;
+  pointer-events: none;
+}
+
+/* ================= Стили темы «Панелька» ================= */
+:root {
+  --font: 'Roboto Condensed', 'Segoe UI', Arial, sans-serif;
+  --font-weight: 400;
+  --pa-blue: #1F4E9C;
+}
+
+/* ---------- Бетонная панель ---------- */
+.div_message {
+  color: #1E1E1C;
+  background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22160%22%20height%3D%22160%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.9%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%200.25%20%200%200%200%200%200.24%20%200%200%200%200%200.22%20%200%200%200%200.55%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20filter%3D%22url%28%23n%29%22%2F%3E%3C%2Fsvg%3E") 0 0 / 160px 160px, linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0.06)), var(--bg, #BDB9AE);
+  border: var(--borderw, 3px) solid #77736A;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+    0 3px 0 #3C3A35,
+    0 6px 14px rgba(0, 0, 0, 0.35);
+  margin-top: 12px;
+  line-height: 1.32;
+}
+
+/* чёрные «заделанные швы» по углам */
+.div_message::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  pointer-events: none;
+  background:
+    linear-gradient(#2A2925, #2A2925) left top / 0.9em 3px no-repeat,
+    linear-gradient(#2A2925, #2A2925) left top / 3px 0.9em no-repeat,
+    linear-gradient(#2A2925, #2A2925) right bottom / 0.9em 3px no-repeat,
+    linear-gradient(#2A2925, #2A2925) right bottom / 3px 0.9em no-repeat;
+}
+
+/* плитка-мозаика слева */
+.pa-mosaic .div_message {
+  padding-left: calc(var(--pad, 11px) + 0.95em);
+}
+
+.pa-mosaic .div_message::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0.6em;
+  background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20fill%3D%22%23E9EEF2%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2210%22%20height%3D%2210%22%20fill%3D%22%233D74B8%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%221%22%20width%3D%2210%22%20height%3D%2210%22%20fill%3D%22%23E9EEF2%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2213%22%20width%3D%2210%22%20height%3D%2210%22%20fill%3D%22%23E9EEF2%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%2213%22%20width%3D%2210%22%20height%3D%2210%22%20fill%3D%22%237FA7D6%22%2F%3E%3Cpath%20d%3D%22M0%2012H24M12%200V24%22%20stroke%3D%22%239A9A92%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E") 0 0 / 0.6em 0.6em repeat;
+  border-right: 2px solid #77736A;
+}
+
+.username {
+  font-family: 'Podkova', var(--font);
+  font-weight: 700;
+}
+
+.timestamp {
+  color: #5C5950;
+}
+
+.avatar img {
+  box-shadow: 0 0 0 2px #77736A;
+  filter: saturate(0.6);
+}
+
+.text-message.reply {
+  color: #4F4C45 !important;
+}
+
+/* Донат: синяя эмалевая табличка */
+.text-message.highlighted {
+  color: #FFFFFF !important;
+  background: var(--pa-blue);
+  padding: 0.04em 0.45em;
+  border-radius: 0.2em;
+  box-shadow: inset 0 0 0 0.12em #FFFFFF, 0 0 0 0.08em var(--pa-blue);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.text-message.deleted {
+  color: #7A766C !important;
+}
+
+.message-image {
+  border: 3px solid #77736A;
+  border-radius: 0;
+}
+
+/* ---------- Live-события: адресная табличка ---------- */
+.live_event {
+  color: #FFFFFF;
+  background: linear-gradient(180deg, #2A60B6, var(--pa-blue));
+  border: 0.18em solid #FFFFFF;
+  border-radius: 0.35em;
+  box-shadow: 0 0 0 0.12em var(--pa-blue), 0 4px 12px rgba(0, 0, 0, 0.35);
+  padding-left: calc(var(--pad, 11px) + 1.6em);
+  margin-top: 12px;
+  font-family: 'Podkova', var(--font);
+  font-weight: 600;
+}
+
+.live_event::before {
+  content: "";
+  position: absolute;
+  left: var(--pad, 11px);
+  top: 50%;
+  width: 1.2em;
+  height: 1.2em;
+  margin-top: -0.6em;
+  background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%2214%22%20height%3D%2219%22%20rx%3D%221%22%20fill%3D%22%23FFFFFF%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%2210%22%20height%3D%227%22%20fill%3D%22%231F4E9C%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2215%22%20r%3D%221.2%22%20fill%3D%22%231F4E9C%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2214%22%20width%3D%223%22%20height%3D%225%22%20rx%3D%220.5%22%20fill%3D%22%231F4E9C%22%20opacity%3D%220.5%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+}
+
+/* ---------- Дом ---------- */
+.pa-house {
+  right: 2vw;
+  bottom: 0;
+  z-index: 0;
+  width: clamp(120px, 20vw, 300px);
+  height: 74vh;
+  display: flex;
+  flex-direction: column;
+  filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.35));
+}
+
+.pa-roof {
+  position: relative;
+  height: 4%;
+  background: #6F6B62;
+  border-bottom: 3px solid #4B4842;
+}
+
+.pa-roof i {
+  position: absolute;
+  bottom: 100%;
+  width: 2px;
+  height: 3vh;
+  background: #6F6B62;
+}
+
+.pa-roof i::before {
+  content: "";
+  position: absolute;
+  top: 0.4vh;
+  left: -0.8vw;
+  width: 1.8vw;
+  height: 2px;
+  background: #6F6B62;
+  box-shadow: 0 0.6vh 0 #6F6B62;
+}
+
+.pa-roof i:nth-child(1) { left: 22%; }
+.pa-roof i:nth-child(2) { left: 70%; height: 2.2vh; }
+
+.pa-wall {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.9vh 0.5vw;
+  padding: 1vh 0.7vw;
+  background:
+    linear-gradient(90deg, transparent 49.6%, #8E8A80 49.6% 50.4%, transparent 50.4%),
+    url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22160%22%20height%3D%22160%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.9%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%200.25%20%200%200%200%200%200.24%20%200%200%200%200%200.22%20%200%200%200%200.55%200%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20filter%3D%22url%28%23n%29%22%2F%3E%3C%2Fsvg%3E") 0 0 / 160px 160px,
+    #A9A59B;
+}
+
+.pa-wall span {
+  background: #2F3A52;
+  box-shadow: inset 0 0 0 2px #E2DED4;
+  transition: background 0.6s ease;
+}
+
+.pa-wall span.lit {
+  background: radial-gradient(circle at 50% 40%, #FFE7A3, #F2B648 80%);
+  box-shadow: inset 0 0 0 2px #E2DED4, 0 0 8px rgba(255, 200, 90, 0.55);
+}
+
+/* донат: все окна загораются волной */
+.pa-all .pa-wall span {
+  animation: pa-wave 3.2s ease both;
+}
+
+@keyframes pa-wave {
+  10%, 75% { background: radial-gradient(circle at 50% 40%, #FFF2C7, #FFC657 80%); box-shadow: inset 0 0 0 2px #E2DED4, 0 0 12px rgba(255, 210, 100, 0.8); }
+}
+
+.pa-ground {
+  height: 6%;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  background: #8E8A80;
+  border-top: 3px solid #5C5950;
+}
+
+.pa-ground b {
+  width: 14%;
+  height: 80%;
+  background: #3D3A34;
+  border-top: 0.6vh solid #5C5950;
+  box-shadow: 0 -1.4vh 0 -0.5vh rgba(255, 220, 120, 0.7);
+}
+
+/* ---------- Адресная табличка ---------- */
+.pa-plate {
+  top: 2.5vh;
+  left: 2.5vw;
+  z-index: 3;
+  padding: 0.3em 0.8em;
+  font-family: 'Podkova', var(--font);
+  font-weight: 600;
+  font-size: clamp(14px, 2.6vmin, 30px);
+  color: #FFFFFF;
+  background: linear-gradient(180deg, #2A60B6, var(--pa-blue));
+  border: 0.16em solid #FFFFFF;
+  border-radius: 0.4em;
+  box-shadow: 0 0 0 0.12em var(--pa-blue), 0 3px 10px rgba(0, 0, 0, 0.4);
+  white-space: nowrap;
+}
+
+/* ---------- Донат: домофон ---------- */
+.pa-intercom {
+  top: 10vh;
+  left: 50%;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas: "led screen" "who who" "keys keys";
+  gap: 0.5em 0.7em;
+  width: 13em;
+  margin-left: -6.5em;
+  padding: 0.9em;
+  font-family: 'Roboto Condensed', sans-serif;
+  font-size: clamp(14px, 2.6vmin, 30px);
+  color: #DADADA;
+  background: linear-gradient(180deg, #5E5E5E, #3A3A3A);
+  border-radius: 0.5em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 24px rgba(0, 0, 0, 0.5);
+  animation: pa-pop 3.2s ease both;
+}
+
+.pa-led {
+  grid-area: led;
+  align-self: center;
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  background: #FF3B30;
+  box-shadow: 0 0 8px #FF3B30;
+  animation: pa-led 0.4s steps(1) infinite;
+}
+
+.pa-screen {
+  grid-area: screen;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.25em 0.5em;
+  font-family: 'Podkova', monospace;
+  color: #9CFF7A;
+  background: #0E1A0B;
+  border-radius: 0.2em;
+  text-shadow: 0 0 6px rgba(156, 255, 122, 0.7);
+}
+
+.pa-screen small {
+  font-size: 0.7em;
+  animation: pa-led 0.8s steps(1) infinite;
+}
+
+.pa-screen b {
+  font-weight: 400;
+  font-size: 1.25em;
+}
+
+.pa-who {
+  grid-area: who;
+  font-weight: 700;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pa-keys {
+  grid-area: keys;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.3em;
+}
+
+.pa-keys i {
+  height: 0.9em;
+  border-radius: 0.2em;
+  background: linear-gradient(180deg, #8A8A8A, #5A5A5A);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.35);
+}
+
+@keyframes pa-led {
+  50% { opacity: 0.25; }
+}
+
+@keyframes pa-pop {
+  0%   { opacity: 0; transform: translateY(-1.2em) scale(0.9); }
+  10%, 88% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-0.6em); }
+}
+
+/* раскладки */
+html.fx-layout-ticker .pa-house { display: none; }
+html.fx-layout-vertical .pa-house { width: 30vw; height: 50vh; }
+html.fx-layout-vertical .pa-plate { top: 8vh; }
