@@ -435,41 +435,45 @@
       "Min": 15,
       "Max": 90
     },
-    "MaxFPS": {
+    "ChatAlign": {
       "Type": "Select",
-      "Label": "Частота кадров эффектов (FPS)",
-      "Value": "30",
+      "Label": "Выравнивание чата",
+      "Value": "theme",
       "Enumerate": [
         {
-          "Value": "60",
-          "Label": "60 — максимум плавности"
+          "Value": "theme",
+          "Label": "Как в теме"
         },
         {
-          "Value": "30",
-          "Label": "30 — вдвое легче, глазу незаметно"
+          "Value": "left",
+          "Label": "По левому краю"
         },
         {
-          "Value": "20",
-          "Label": "20 — для слабых ПК"
+          "Value": "center",
+          "Label": "По центру"
         },
         {
-          "Value": "15",
-          "Label": "15 — самый экономный"
-        },
-        {
-          "Value": "0",
-          "Label": "Без ограничения (частота монитора)"
+          "Value": "right",
+          "Label": "По правому краю"
         }
       ]
     },
-    "LightMode": {
+    "NewestOnTop": {
       "Type": "Toggle",
-      "Label": "Лёгкий режим для слабых ПК (без фоновых анимаций)",
+      "Label": "Новые сообщения сверху (чат растёт вниз)",
       "Value": false
+    },
+    "ChatScale": {
+      "Type": "Slider",
+      "Label": "Масштаб чата (%)",
+      "Value": 100,
+      "Min": 50,
+      "Max": 200,
+      "Step": 5
     },
     "IdlePrompt": {
       "Type": "Toggle",
-      "Label": "Подсказка, когда в чате тихо",
+      "Label": "Тишина: подсказка, когда в чате тихо",
       "Value": false
     },
     "IdleMinutes": {
@@ -503,6 +507,28 @@
       "Type": "Font",
       "Label": "Шрифт"
     },
+    "FontWeight": {
+      "Type": "Select",
+      "Label": "Насыщенность шрифта",
+      "Value": "normal",
+      "Enumerate": [
+        {
+          "Value": "normal",
+          "Label": "Обычный"
+        },
+        {
+          "Value": "bold",
+          "Label": "Жирный"
+        }
+      ]
+    },
+    "LetterSpacing": {
+      "Type": "Slider",
+      "Label": "Межбуквенный интервал (px)",
+      "Value": 0,
+      "Min": 0,
+      "Max": 6
+    },
     "Color": {
       "Type": "Color",
       "Label": "Цвет текста",
@@ -518,20 +544,164 @@
       "Label": "Использовать оригинальный цвет имени",
       "Value": false
     },
+    "AutoNameColor": {
+      "Type": "Toggle",
+      "Label": "Автоцвет ника (по имени)",
+      "Value": false
+    },
+    "TextShadow": {
+      "Type": "Select",
+      "Label": "Тень текста",
+      "Value": "none",
+      "Enumerate": [
+        {
+          "Value": "none",
+          "Label": "Без тени"
+        },
+        {
+          "Value": "soft",
+          "Label": "Мягкая"
+        },
+        {
+          "Value": "hard",
+          "Label": "Жёсткая (пиксельная)"
+        },
+        {
+          "Value": "glow",
+          "Label": "Свечение"
+        },
+        {
+          "Value": "outline",
+          "Label": "Обводка"
+        }
+      ]
+    },
+    "TextShadowColor": {
+      "Type": "Color",
+      "Label": "Цвет тени текста",
+      "Value": "#000000"
+    },
     "ShowServiceIcons": {
       "Type": "Toggle",
       "Label": "Показывать иконки сервисов",
       "Value": true
+    },
+    "ServiceIconStyle": {
+      "Type": "Select",
+      "Label": "Вид значков площадок",
+      "Value": "badge",
+      "Enumerate": [
+        {
+          "Value": "badge",
+          "Label": "Плашка цвета площадки"
+        },
+        {
+          "Value": "color",
+          "Label": "Логотип цветом площадки"
+        },
+        {
+          "Value": "theme",
+          "Label": "В цвет текста темы"
+        },
+        {
+          "Value": "original",
+          "Label": "Как в Minichat"
+        }
+      ]
     },
     "ShowAvatars": {
       "Type": "Toggle",
       "Label": "Показывать аватары",
       "Value": true
     },
+    "AvatarSize": {
+      "Type": "Slider",
+      "Label": "Размер аватара (%)",
+      "Value": 100,
+      "Min": 50,
+      "Max": 200
+    },
+    "AvatarShape": {
+      "Type": "Select",
+      "Label": "Форма аватара",
+      "Value": "round",
+      "Enumerate": [
+        {
+          "Value": "round",
+          "Label": "Круглая"
+        },
+        {
+          "Value": "rounded",
+          "Label": "Скруглённая"
+        },
+        {
+          "Value": "square",
+          "Label": "Квадратная"
+        }
+      ]
+    },
     "ShowBadges": {
       "Type": "Toggle",
       "Label": "Показывать значки",
       "Value": true
+    },
+    "ShowTimestamps": {
+      "Type": "Toggle",
+      "Label": "Показывать время сообщения",
+      "Value": false
+    },
+    "BorderRadius": {
+      "Type": "Slider",
+      "Label": "Скругление краёв (px)",
+      "Value": 16,
+      "Min": 0,
+      "Max": 30
+    },
+    "BorderWidth": {
+      "Type": "Slider",
+      "Label": "Толщина рамки (px)",
+      "Value": 1,
+      "Min": 0,
+      "Max": 8
+    },
+    "BackgroundColor": {
+      "Type": "Color",
+      "Label": "Цвет подложки сообщений",
+      "Value": "#2E2230"
+    },
+    "BackgroundOpacity": {
+      "Type": "Slider",
+      "Label": "Плотность подложки (%)",
+      "Value": 72,
+      "Min": 0,
+      "Max": 100
+    },
+    "AccentColor": {
+      "Type": "Color",
+      "Label": "Акцентный цвет",
+      "Value": "#FFB38A"
+    },
+    "Padding": {
+      "Type": "Slider",
+      "Label": "Отступ внутри сообщений (px)",
+      "Value": 12,
+      "Min": 0,
+      "Max": 24
+    },
+    "MaxWidth": {
+      "Type": "Slider",
+      "Label": "Максимальная ширина сообщений (%)",
+      "Value": 100,
+      "Min": 40,
+      "Max": 100
+    },
+    "AnimationSpeed": {
+      "Type": "Slider",
+      "Label": "Длительность анимации (мс)",
+      "Value": 900,
+      "Min": 100,
+      "Max": 3000,
+      "Step": 50
     },
     "ShowLive": {
       "Type": "Toggle",
@@ -571,6 +741,34 @@
           "Label": "В цвет темы"
         }
       ]
+    },
+    "DonationEffects": {
+      "Type": "Toggle",
+      "Label": "Донат: эффекты (конфетти, тряска, глитч, звук, эффекты темы)",
+      "Value": true
+    },
+    "DonationMinAmount": {
+      "Type": "Slider",
+      "Label": "Донат: эффекты от суммы (0 — от любой)",
+      "Value": 0,
+      "Min": 0,
+      "Max": 5000,
+      "Step": 10
+    },
+    "ShowConfetti": {
+      "Type": "Toggle",
+      "Label": "Донат: конфетти",
+      "Value": false
+    },
+    "ShakeOnDonation": {
+      "Type": "Toggle",
+      "Label": "Донат: трясти экран",
+      "Value": false
+    },
+    "GlitchDonations": {
+      "Type": "Toggle",
+      "Label": "Донат: глитч-эффект сообщения",
+      "Value": true
     },
     "RoleBadges": {
       "Type": "Select",
@@ -621,208 +819,99 @@
       "Label": "Ники ботов (через запятую)",
       "Value": "Nightbot, Moobot, StreamElements, Streamlabs, Fossabot, Wizebot, Sery_Bot, CommanderRoot"
     },
-    "ServiceIconStyle": {
-      "Type": "Select",
-      "Label": "Вид значков площадок",
-      "Value": "badge",
-      "Enumerate": [
-        {
-          "Value": "badge",
-          "Label": "Плашка цвета площадки"
-        },
-        {
-          "Value": "color",
-          "Label": "Логотип цветом площадки"
-        },
-        {
-          "Value": "theme",
-          "Label": "В цвет текста темы"
-        },
-        {
-          "Value": "original",
-          "Label": "Как в Minichat"
-        }
-      ]
-    },
-    "ShowRain": {
+    "ThemeDecor": {
       "Type": "Toggle",
-      "Label": "Дождь за окном",
+      "Label": "Декор темы (выкл. — только сообщения)",
       "Value": true
     },
-    "RainAmount": {
+    "EnableSnow": {
+      "Type": "Toggle",
+      "Label": "Декор: снегопад",
+      "Value": false
+    },
+    "SnowAmount": {
       "Type": "Slider",
-      "Label": "Сила дождя",
+      "Label": "Декор: плотность снега",
       "Value": 5,
       "Min": 1,
       "Max": 10
     },
-    "ShowVinyl": {
+    "EnableStars": {
       "Type": "Toggle",
-      "Label": "Крутящаяся пластинка",
-      "Value": true
-    },
-    "NowPlaying": {
-      "Type": "Text",
-      "Label": "Подпись под пластинкой",
-      "Value": "lo-fi beats to chat to"
-    },
-    "FilmGrain": {
-      "Type": "Toggle",
-      "Label": "Плёночное зерно на карточках",
-      "Value": true
-    },
-    "BorderRadius": {
-      "Type": "Slider",
-      "Label": "Скругление краёв (px)",
-      "Value": 16,
-      "Min": 0,
-      "Max": 30
-    },
-    "BorderWidth": {
-      "Type": "Slider",
-      "Label": "Толщина рамки (px)",
-      "Value": 1,
-      "Min": 0,
-      "Max": 8
-    },
-    "BackgroundColor": {
-      "Type": "Color",
-      "Label": "Цвет подложки сообщений",
-      "Value": "#2E2230"
-    },
-    "BackgroundOpacity": {
-      "Type": "Slider",
-      "Label": "Плотность подложки (%)",
-      "Value": 72,
-      "Min": 0,
-      "Max": 100
-    },
-    "AccentColor": {
-      "Type": "Color",
-      "Label": "Акцентный цвет",
-      "Value": "#FFB38A"
-    },
-    "TextShadow": {
-      "Type": "Select",
-      "Label": "Тень текста",
-      "Value": "none",
-      "Enumerate": [
-        {
-          "Value": "none",
-          "Label": "Без тени"
-        },
-        {
-          "Value": "soft",
-          "Label": "Мягкая"
-        },
-        {
-          "Value": "hard",
-          "Label": "Жёсткая (пиксельная)"
-        },
-        {
-          "Value": "glow",
-          "Label": "Свечение"
-        },
-        {
-          "Value": "outline",
-          "Label": "Обводка"
-        }
-      ]
-    },
-    "TextShadowColor": {
-      "Type": "Color",
-      "Label": "Цвет тени текста",
-      "Value": "#000000"
-    },
-    "ShowTimestamps": {
-      "Type": "Toggle",
-      "Label": "Показывать время сообщения",
+      "Label": "Декор: звёздное небо",
       "Value": false
     },
-    "Padding": {
+    "StarAmount": {
       "Type": "Slider",
-      "Label": "Отступ внутри сообщений (px)",
-      "Value": 12,
-      "Min": 0,
-      "Max": 24
+      "Label": "Декор: плотность звёзд",
+      "Value": 5,
+      "Min": 1,
+      "Max": 10
     },
-    "FontWeight": {
-      "Type": "Select",
-      "Label": "Насыщенность шрифта",
-      "Value": "normal",
-      "Enumerate": [
-        {
-          "Value": "normal",
-          "Label": "Обычный"
-        },
-        {
-          "Value": "bold",
-          "Label": "Жирный"
-        }
-      ]
-    },
-    "LetterSpacing": {
-      "Type": "Slider",
-      "Label": "Межбуквенный интервал (px)",
-      "Value": 0,
-      "Min": 0,
-      "Max": 6
-    },
-    "AnimationSpeed": {
-      "Type": "Slider",
-      "Label": "Длительность анимации (мс)",
-      "Value": 900,
-      "Min": 100,
-      "Max": 3000,
-      "Step": 50
-    },
-    "AvatarSize": {
-      "Type": "Slider",
-      "Label": "Размер аватара (%)",
-      "Value": 100,
-      "Min": 50,
-      "Max": 200
-    },
-    "AvatarShape": {
-      "Type": "Select",
-      "Label": "Форма аватара",
-      "Value": "round",
-      "Enumerate": [
-        {
-          "Value": "round",
-          "Label": "Круглая"
-        },
-        {
-          "Value": "rounded",
-          "Label": "Скруглённая"
-        },
-        {
-          "Value": "square",
-          "Label": "Квадратная"
-        }
-      ]
-    },
-    "MaxWidth": {
-      "Type": "Slider",
-      "Label": "Максимальная ширина сообщений (%)",
-      "Value": 100,
-      "Min": 40,
-      "Max": 100
-    },
-    "GlitchDonations": {
+    "EnableMeteors": {
       "Type": "Toggle",
-      "Label": "Глитч-эффект донатов",
-      "Value": true
-    },
-    "ShakeOnDonation": {
-      "Type": "Toggle",
-      "Label": "Трясти экран при донате",
+      "Label": "Декор: метеоры",
       "Value": false
     },
-    "ShowConfetti": {
+    "EnablePetals": {
       "Type": "Toggle",
-      "Label": "Конфетти при донатах",
+      "Label": "Декор: лепестки сакуры",
       "Value": false
+    },
+    "PetalAmount": {
+      "Type": "Slider",
+      "Label": "Декор: количество лепестков",
+      "Value": 5,
+      "Min": 1,
+      "Max": 10
+    },
+    "EnableLeaves": {
+      "Type": "Toggle",
+      "Label": "Декор: осенние листья",
+      "Value": false
+    },
+    "LeavesAmount": {
+      "Type": "Slider",
+      "Label": "Декор: количество листьев",
+      "Value": 5,
+      "Min": 1,
+      "Max": 10
+    },
+    "EnableRainfall": {
+      "Type": "Toggle",
+      "Label": "Декор: дождь",
+      "Value": false
+    },
+    "RainfallAmount": {
+      "Type": "Slider",
+      "Label": "Декор: сила дождя",
+      "Value": 5,
+      "Min": 1,
+      "Max": 10
+    },
+    "EnableBats": {
+      "Type": "Toggle",
+      "Label": "Декор: летучие мыши",
+      "Value": false
+    },
+    "BatAmount": {
+      "Type": "Slider",
+      "Label": "Декор: количество мышей",
+      "Value": 4,
+      "Min": 1,
+      "Max": 10
+    },
+    "EnableFireworks": {
+      "Type": "Toggle",
+      "Label": "Декор: фейерверки",
+      "Value": false
+    },
+    "FireworkRate": {
+      "Type": "Slider",
+      "Label": "Декор: частота фейерверков",
+      "Value": 3,
+      "Min": 1,
+      "Max": 10
     },
     "EnableSound": {
       "Type": "Toggle",
@@ -863,22 +952,64 @@
         }
       ]
     },
-    "AutoNameColor": {
+    "MaxFPS": {
+      "Type": "Select",
+      "Label": "Частота кадров эффектов (FPS)",
+      "Value": "30",
+      "Enumerate": [
+        {
+          "Value": "60",
+          "Label": "60 — максимум плавности"
+        },
+        {
+          "Value": "30",
+          "Label": "30 — вдвое легче, глазу незаметно"
+        },
+        {
+          "Value": "20",
+          "Label": "20 — для слабых ПК"
+        },
+        {
+          "Value": "15",
+          "Label": "15 — самый экономный"
+        },
+        {
+          "Value": "0",
+          "Label": "Без ограничения (частота монитора)"
+        }
+      ]
+    },
+    "LightMode": {
       "Type": "Toggle",
-      "Label": "Автоцвет ника (по имени)",
+      "Label": "Лёгкий режим для слабых ПК (без фоновых анимаций)",
       "Value": false
     },
-    "EnableSnow": {
+    "ShowRain": {
       "Type": "Toggle",
-      "Label": "Снегопад на фоне",
-      "Value": false
+      "Label": "Дождь за окном",
+      "Value": true
     },
-    "SnowAmount": {
+    "RainAmount": {
       "Type": "Slider",
-      "Label": "Плотность снега",
+      "Label": "Сила дождя",
       "Value": 5,
       "Min": 1,
       "Max": 10
+    },
+    "ShowVinyl": {
+      "Type": "Toggle",
+      "Label": "Крутящаяся пластинка",
+      "Value": true
+    },
+    "NowPlaying": {
+      "Type": "Text",
+      "Label": "Подпись под пластинкой",
+      "Value": "lo-fi beats to chat to"
+    },
+    "FilmGrain": {
+      "Type": "Toggle",
+      "Label": "Плёночное зерно на карточках",
+      "Value": true
     }
   }
 }

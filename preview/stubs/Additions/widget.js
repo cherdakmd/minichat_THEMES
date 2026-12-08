@@ -356,6 +356,7 @@
 
 		pushMessage: function (m) {
 			queuedAction = { Type: m.type === 'Live' ? 'Live' : (m.Donation ? 'Donation' : 'Message') };
+			if (m.Amount != null) queuedAction.Amount = m.Amount;
 			var t = R();
 			t.Messages.push(m);
 			// Ограничение количества
@@ -384,6 +385,7 @@
 
 		trigger: function (kind, liveType) {
 			if (kind === 'donation') {
+				var donAmt = 50 * (1 + Math.floor(Math.random() * 20));
 				var idx = Math.floor(Math.random() * USERS.length);
 				this.pushMessage({
 					GUID: nextGUID(),
@@ -397,7 +399,8 @@
 					Meta: { Highlighted: true },
 					isDeleted: false,
 					Donation: true,
-					Text: '💰 Донат ' + (50 * (1 + Math.floor(Math.random() * 20))) + '₽ — ' + TEXTS[Math.floor(Math.random() * TEXTS.length)],
+					Amount: donAmt,
+					Text: '💰 Донат ' + donAmt + '₽ — ' + TEXTS[Math.floor(Math.random() * TEXTS.length)],
 				});
 			} else if (kind === 'command') {
 				// зритель пишет !команду, через секунду отвечает бот

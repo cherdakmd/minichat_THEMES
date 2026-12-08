@@ -199,7 +199,7 @@ Nothing else to install: fonts, effects and sounds live inside the theme and wor
 
 ## ⚙️ What themes can do
 
-**30+ settings in every theme**, right in Minichat: corner rounding, text shadows (5 styles + color),
+**75+ settings in every theme**, right in Minichat: corner rounding, text shadows (5 styles + color),
 translucent backdrop, accent color, timestamps, avatar size and shape, animation speed,
 letter spacing, message limit and lifetime, entry and exit effects.
 
@@ -251,6 +251,17 @@ monograms for Trovo, Rutube, GoodGame, Nuum, DonationAlerts and others. Four loo
 **logo in brand colour**, **theme text colour** (default in Matrix, Game Boy, CRT, DOS and other strict palettes) and **as in Minichat**.
 
 <p align="center"><img src="docs/service-icons.jpg" width="820" alt="Platform icons: tile, brand colour, theme colour, as in Minichat"></p>
+
+**🎚 Unified settings** — every theme has the same switches in the same group order:
+Chat → Text & colours → Cards → Donations & events → Roles & filters → Decor → Sound → Performance → Theme settings.
+
+- **Theme decor** — one switch: turn it off and only the messages stay on screen (moon, garlands, HUD, frames and background snow are hidden);
+- **background decor in any theme**, each with its own density: snow, stars, meteors, petals, **leaves**, **rain**, bats, fireworks;
+- **Donation: effects** — one switch for confetti, shake, glitch, sound and the theme's own donation effects,
+  plus **Donation: effects from amount** — small donations arrive as plain messages, no fireworks;
+- chat **alignment** left / centre / right, **newest messages on top** and **chat scale** 50–200 %.
+
+<p align="center"><img src="docs/unified-settings.jpg" width="820" alt="Winter with and without decor, Halloween with leaves on the right, Space: newest on top and scaled"></p>
 
 **🐢 Weak PC?** Turn on "Light mode": endless background animations (leaves, Matrix rain, static, flicker) are paused,
 snow and confetti are halved and capped at 20 frames per second. "Effects frame rate" defaults to 30 — looks the same, half the CPU.
