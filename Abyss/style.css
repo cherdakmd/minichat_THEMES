@@ -1,0 +1,382 @@
+* {
+  margin: 0;
+  padding: 0;
+  outline: 0 none;
+  vertical-align: baseline;
+}
+
+html, body {
+  background-color: transparent;
+  margin: 0px;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+#widget {
+  font-size: 1.655em;
+  position: absolute;
+  width: 100%;
+  bottom: 0px;
+  vertical-align: bottom;
+  padding: 0 8px 6px;
+  box-sizing: border-box;
+}
+
+.messages,
+.live-events {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font);
+  font-weight: var(--font-weight);
+}
+
+.div_message {
+  width: var(--msgw, 100%);
+  max-width: var(--maxw, 100%);
+  border-radius: var(--radius, 8px);
+  padding: var(--pad, 12px);
+  margin: 8px auto 0;
+  position: relative;
+  word-wrap: break-word;
+  box-sizing: border-box;
+  display: inline-table;
+  word-break: break-word;
+}
+
+.div_message img {
+  height: 1em;
+  width: auto;
+  margin-bottom: -0.15em;
+  margin-right: 0.2em;
+}
+
+.avatar img {
+  border-radius: var(--avradius, 50%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  aspect-ratio: 1;
+  object-fit: cover;
+  width: var(--avsize, 1em);
+  height: var(--avsize, 1em);
+}
+
+.no-avatar {
+  display: none !important;
+}
+
+/* Кастомные смайлики (FormattedText отдаёт <picture>/<img class="emoticon">) */
+.div_message img.emoticon,
+.div_message .emoticon {
+  height: 1.5em;
+  width: auto;
+  margin-bottom: -0.4em;
+  margin-right: 0.1em;
+}
+
+.username {
+  display: inline-block;
+  margin: 0 0.35em 0 0;
+}
+
+.timestamp {
+  margin-right: 0.35em;
+  font-size: 0.76em;
+}
+
+.no-image-in-message .message-image {
+  display: none !important;
+}
+
+.message-image {
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 50vh;
+  border-radius: var(--radius, 8px);
+}
+
+.text-message.deleted {
+  text-decoration: line-through;
+}
+
+.live_event {
+  position: relative;
+  margin-top: 8px;
+  padding: var(--pad, 12px);
+  border-radius: var(--radius, 8px);
+  word-break: break-word;
+}
+
+/* Декорации темы: фиксированные слои, не перехватывают клики */
+.fx-deco {
+  position: fixed;
+  pointer-events: none;
+}
+
+/* ================= Стили темы «Бездна» ================= */
+:root {
+  --font: 'Cormorant Garamond', 'Segoe UI', Georgia, serif;
+  --font-weight: 500;
+  --ab-pale: #E8ECF2;
+}
+
+/* ---------- Карточки ---------- */
+.div_message {
+  color: var(--ab-pale);
+  background: radial-gradient(120% 140% at 50% 0%, rgba(40, 52, 80, 0.35), rgba(0, 0, 0, 0) 60%), var(--bg, rgba(11, 15, 26, 0.8));
+  margin-top: 14px;
+  line-height: 1.3;
+}
+
+.ab-orn .div_message {
+  padding-top: calc(var(--pad, 13px) + 0.25em);
+  padding-bottom: calc(var(--pad, 13px) + 0.25em);
+}
+
+.ab-orn .div_message::before,
+.ab-orn .div_message::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0.7em;
+  background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2020%22%20fill%3D%22none%22%20stroke%3D%22%23E8ECF2%22%20stroke-width%3D%221.3%22%3E%3Cpath%20d%3D%22M40%202%20L46%2010%20L40%2018%20L34%2010z%22%20fill%3D%22%230B0F1A%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2210%22%20r%3D%221.8%22%20fill%3D%22%23E8ECF2%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M33%2010%20C26%2010%2024%204%2018%206%20C14%207%2015%2012%2019%2011%22%2F%3E%3Cpath%20d%3D%22M47%2010%20C54%2010%2056%204%2062%206%20C66%207%2065%2012%2061%2011%22%2F%3E%3Cpath%20d%3D%22M6%2010%20L16%2010%20M64%2010%20L74%2010%22%2F%3E%3C%2Fsvg%3E") center / auto 100% no-repeat, url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%2020%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22f%22%20x1%3D%220%22%20x2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23E8ECF2%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%220.3%22%20stop-color%3D%22%23E8ECF2%22%20stop-opacity%3D%220.9%22%2F%3E%3Cstop%20offset%3D%220.7%22%20stop-color%3D%22%23E8ECF2%22%20stop-opacity%3D%220.9%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23E8ECF2%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%220%22%20y%3D%229.4%22%20width%3D%22400%22%20height%3D%221.2%22%20fill%3D%22url%28%23f%29%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+}
+
+.ab-orn .div_message::before {
+  top: -0.35em;
+}
+
+.ab-orn .div_message::after {
+  bottom: -0.35em;
+  transform: scaleY(-1);
+  background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%2020%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22f%22%20x1%3D%220%22%20x2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23E8ECF2%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%220.3%22%20stop-color%3D%22%23E8ECF2%22%20stop-opacity%3D%220.9%22%2F%3E%3Cstop%20offset%3D%220.7%22%20stop-color%3D%22%23E8ECF2%22%20stop-opacity%3D%220.9%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23E8ECF2%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%220%22%20y%3D%229.4%22%20width%3D%22400%22%20height%3D%221.2%22%20fill%3D%22url%28%23f%29%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+  opacity: 0.6;
+}
+
+.username {
+  font-family: 'Cormorant SC', var(--font);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.timestamp {
+  color: #8E9AB0;
+  font-style: italic;
+}
+
+.avatar img {
+  filter: grayscale(0.6) brightness(0.9);
+  box-shadow: 0 0 0 1px rgba(232, 236, 242, 0.6);
+}
+
+.text-message.reply {
+  color: #A9B4C8 !important;
+  font-style: italic;
+}
+
+/* Донат: светящийся «душевный» текст */
+.text-message.highlighted {
+  color: #FFFFFF !important;
+  font-weight: 700;
+  text-shadow: 0 0 6px rgba(191, 230, 255, 0.9), 0 0 16px rgba(191, 230, 255, 0.6) !important;
+}
+
+.text-message.deleted {
+  color: #5E6A80 !important;
+}
+
+.message-image {
+  border-radius: 2px;
+  filter: brightness(0.9);
+}
+
+/* ---------- Live-события ---------- */
+.live_event {
+  color: #FFFFFF;
+  font-style: italic;
+  font-weight: 700;
+  background: linear-gradient(90deg, rgba(11, 15, 26, 0), rgba(11, 15, 26, 0.85) 18%, rgba(11, 15, 26, 0.85) 82%, rgba(11, 15, 26, 0));
+  border-radius: 0;
+  padding-left: calc(var(--pad, 13px) + 1.6em);
+  margin-top: 14px;
+  text-shadow: 0 0 8px rgba(191, 230, 255, 0.55);
+}
+
+.live_event::before {
+  content: "";
+  position: absolute;
+  left: var(--pad, 13px);
+  top: 50%;
+  width: 1.15em;
+  height: 1.15em;
+  margin-top: -0.6em;
+  background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23E8ECF2%22%20stroke-width%3D%221.4%22%3E%3Cpath%20d%3D%22M12%201%20V4%22%2F%3E%3Cpath%20d%3D%22M8%204%20H16%20L18%208%20V17%20L16%2021%20H8%20L6%2017%20V8z%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212.5%22%20r%3D%223%22%20fill%3D%22%23BFE6FF%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 0 4px rgba(191, 230, 255, 0.8));
+  animation: ab-sway 3s ease-in-out infinite;
+  transform-origin: 50% 0;
+}
+
+.live_event::after {
+  content: "";
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232, 236, 242, 0.7), transparent);
+}
+
+@keyframes ab-sway {
+  50% { transform: rotate(8deg); }
+}
+
+/* ---------- Споры ---------- */
+.ab-spores {
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ab-spores i {
+  position: absolute;
+  bottom: -2vh;
+  width: calc(0.8vmin * var(--s));
+  height: calc(0.8vmin * var(--s));
+  border-radius: 50%;
+  background: #DDF3FF;
+  box-shadow: 0 0 1.2vmin 0.3vmin rgba(191, 230, 255, 0.7);
+  opacity: 0;
+  animation-name: ab-rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.ab-spores i.off {
+  display: none;
+}
+
+@keyframes ab-rise {
+  0%   { opacity: 0; transform: translate(0, 0); }
+  10%  { opacity: 0.9; }
+  50%  { transform: translate(var(--dx), -55vh); opacity: 0.7; }
+  90%  { opacity: 0.4; }
+  100% { opacity: 0; transform: translate(calc(var(--dx) * -0.5), -108vh); }
+}
+
+.ab-vignette {
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.75) 100%);
+}
+
+/* ---------- Сосуд души ---------- */
+.ab-vessel {
+  top: 3vh;
+  left: 2.5vw;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: clamp(14px, 2.6vmin, 32px);
+}
+
+.ab-orb {
+  position: relative;
+  width: 3.4em;
+  height: 3.4em;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #1A2236, #05070C);
+  box-shadow: 0 0 0 0.12em var(--ab-pale), 0 0 0 0.3em #05070C, 0 0 0 0.38em rgba(232, 236, 242, 0.5);
+}
+
+.ab-orb i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, #FFFFFF, #CFE3F2);
+  box-shadow: 0 -0.1em 0.4em rgba(255, 255, 255, 0.8);
+  transition: height 0.8s ease;
+}
+
+.ab-vessel.full .ab-orb {
+  animation: ab-glow 1.4s ease-in-out 3;
+}
+
+@keyframes ab-glow {
+  50% { box-shadow: 0 0 0 0.12em #FFFFFF, 0 0 0 0.3em #05070C, 0 0 1.4em 0.6em rgba(191, 230, 255, 0.9); }
+}
+
+.ab-masks {
+  display: flex;
+  gap: 0.35em;
+}
+
+.ab-masks b {
+  width: 1.05em;
+  height: 1.35em;
+  background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2026%22%3E%3Cpath%20d%3D%22M10%201%20C15%201%2018%204%2018%209%20C18%2015%2015%2020%2010%2025%20C5%2020%202%2015%202%209%20C2%204%205%201%2010%201z%22%20fill%3D%22%23E8ECF2%22%2F%3E%3Cpath%20d%3D%22M5%202%20L3%20-3%20M15%202%20L17%20-3%22%20stroke%3D%22%23E8ECF2%22%20stroke-width%3D%222%22%2F%3E%3Cellipse%20cx%3D%226.8%22%20cy%3D%2211%22%20rx%3D%222.4%22%20ry%3D%223.6%22%20fill%3D%22%230B0F1A%22%2F%3E%3Cellipse%20cx%3D%2213.2%22%20cy%3D%2211%22%20rx%3D%222.4%22%20ry%3D%223.6%22%20fill%3D%22%230B0F1A%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.9));
+  transition: opacity 0.4s ease;
+}
+
+.ab-masks b.broken {
+  opacity: 0.18;
+}
+
+/* ---------- Донат: титр локации ---------- */
+.ab-title {
+  top: 18vh;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Cormorant SC', serif;
+  color: #FFFFFF;
+  text-shadow: 0 0 1vmin rgba(0, 0, 0, 0.95), 0 0 3vmin rgba(0, 0, 0, 0.8);
+  animation: ab-title 4.2s ease forwards;
+}
+
+.ab-title small {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(16px, 3.4vmin, 42px);
+  letter-spacing: 0.08em;
+  color: var(--ab-pale);
+}
+
+.ab-title b {
+  font-weight: 600;
+  font-size: clamp(32px, 9vmin, 120px);
+  letter-spacing: 0.12em;
+  line-height: 1.05;
+}
+
+.ab-title i {
+  width: clamp(200px, 50vmin, 640px);
+  height: clamp(12px, 3vmin, 36px);
+  background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2020%22%20fill%3D%22none%22%20stroke%3D%22%23E8ECF2%22%20stroke-width%3D%221.3%22%3E%3Cpath%20d%3D%22M40%202%20L46%2010%20L40%2018%20L34%2010z%22%20fill%3D%22%230B0F1A%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2210%22%20r%3D%221.8%22%20fill%3D%22%23E8ECF2%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M33%2010%20C26%2010%2024%204%2018%206%20C14%207%2015%2012%2019%2011%22%2F%3E%3Cpath%20d%3D%22M47%2010%20C54%2010%2056%204%2062%206%20C66%207%2065%2012%2061%2011%22%2F%3E%3Cpath%20d%3D%22M6%2010%20L16%2010%20M64%2010%20L74%2010%22%2F%3E%3C%2Fsvg%3E") center / auto 100% no-repeat, url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%2020%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22f%22%20x1%3D%220%22%20x2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23E8ECF2%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%220.3%22%20stop-color%3D%22%23E8ECF2%22%20stop-opacity%3D%220.9%22%2F%3E%3Cstop%20offset%3D%220.7%22%20stop-color%3D%22%23E8ECF2%22%20stop-opacity%3D%220.9%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23E8ECF2%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%220%22%20y%3D%229.4%22%20width%3D%22400%22%20height%3D%221.2%22%20fill%3D%22url%28%23f%29%22%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 0 0.6vmin rgba(0, 0, 0, 0.9));
+  animation: ab-line 4.2s ease forwards;
+}
+
+@keyframes ab-title {
+  0%   { opacity: 0; }
+  20%, 78% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes ab-line {
+  0%   { transform: scaleX(0.2); }
+  30%  { transform: scaleX(1); }
+}
+
+/* раскладки */
+html.fx-layout-ticker .ab-orn .div_message::before, html.fx-layout-ticker .ab-orn .div_message::after { display: none; }
+html.fx-layout-ticker .ab-orn .div_message { padding-top: var(--pad, 13px); padding-bottom: var(--pad, 13px); }
+html.fx-layout-vertical .ab-vessel { top: 8vh; }

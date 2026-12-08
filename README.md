@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/cover.svg" alt="Minichat THEMES — 45 тем-оверлеев для чата стрима" width="100%">
+<img src="docs/cover.svg" alt="Minichat THEMES — 53 тем-оверлеев для чата стрима" width="100%">
 
-### Темы-оверлеи для чата [Minichat](https://minichat.pro) — 45 стилей для OBS
+### Темы-оверлеи для чата [Minichat](https://minichat.pro) — 53 стилей для OBS
 
 От терминала «Матрицы» и Game Boy до табло аэропорта и газеты.<br>
 Каждая тема — готовая папка: **скопировал → выбрал в Minichat → стримишь.**
@@ -16,7 +16,7 @@
 </h3>
 
 [![релиз](https://img.shields.io/github/v/release/cherdakmd/minichat_THEMES?style=for-the-badge&label=релиз&color=4F8CFF)](https://github.com/cherdakmd/minichat_THEMES/releases/latest)
-![темы](https://img.shields.io/badge/темы-45-B967FF?style=for-the-badge)
+![темы](https://img.shields.io/badge/темы-53-B967FF?style=for-the-badge)
 ![кириллица](https://img.shields.io/badge/кириллица-да-43AA8B?style=for-the-badge)
 [![CI](https://img.shields.io/github/actions/workflow/status/cherdakmd/minichat_THEMES/ci.yml?style=for-the-badge&label=CI)](https://github.com/cherdakmd/minichat_THEMES/actions/workflows/ci.yml)
 ![лицензия](https://img.shields.io/badge/лицензия-MIT-F5A623?style=for-the-badge)
@@ -108,6 +108,20 @@
 <tr>
 <td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Glass"><img src="docs/screens/Glass.jpg" alt="Стекло"></a><br><img src="Glass/icon.svg" width="16" height="16"> <b>Стекло</b><br><sub>🫧 матовое стекло</sub></td>
 <td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Minimal"><img src="docs/screens/Minimal.jpg" alt="Минимализм"></a><br><img src="Minimal/icon.svg" width="16" height="16"> <b>Минимализм</b><br><sub>— только текст</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Gzhel"><img src="docs/screens/Gzhel.jpg" alt="Гжель"></a><br><img src="Gzhel/icon.svg" width="16" height="16"> <b>Гжель</b><br><sub>💙 кобальт на фарфоре</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Electronika"><img src="docs/screens/Electronika.jpg" alt="Ну, погоди!"></a><br><img src="Electronika/icon.svg" width="16" height="16"> <b>Ну, погоди!</b><br><sub>🥚 LCD-игра 80-х</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Panelka"><img src="docs/screens/Panelka.jpg" alt="Панелька"></a><br><img src="Panelka/icon.svg" width="16" height="16"> <b>Панелька</b><br><sub>🏢 спальный район</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=KillFeed"><img src="docs/screens/KillFeed.jpg" alt="Киллфид"></a><br><img src="KillFeed/icon.svg" width="16" height="16"> <b>Киллфид</b><br><sub>🎯 шутер-HUD</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Sandbox"><img src="docs/screens/Sandbox.jpg" alt="Песочница"></a><br><img src="Sandbox/icon.svg" width="16" height="16"> <b>Песочница</b><br><sub>⛏️ пиксельная 2D-песочница</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Abyss"><img src="docs/screens/Abyss.jpg" alt="Бездна"></a><br><img src="Abyss/icon.svg" width="16" height="16"> <b>Бездна</b><br><sub>🕯️ подземное королевство</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Corporate"><img src="docs/screens/Corporate.jpg" alt="Корпоративная"></a><br><img src="Corporate/icon.svg" width="16" height="16"> <b>Корпоративная</b><br><sub>💼 рабочий мессенджер</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Mono"><img src="docs/screens/Mono.jpg" alt="Моноширинная"></a><br><img src="Mono/icon.svg" width="16" height="16"> <b>Моноширинная</b><br><sub>⌨️ терминал без эффектов</sub></td>
 <td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Dos"><img src="docs/screens/Dos.jpg" alt="DOS"></a><br><img src="Dos/icon.svg" width="16" height="16"> <b>DOS</b><br><sub>классика</sub></td>
 </tr>
 </table>
@@ -161,6 +175,14 @@
 | <img src="PixelRPG/icon.svg" width="40"> | **Пиксельная RPG** | ❤️ диалоги ретро-RPG | чёрные окна диалога, текст печатается по буквам (с «бипом»), портрет-аватар, «* » перед репликой, сердечко-душа, дрожащие буквы доната, полоска героя с LV и HP (донат лечит), мигание сердца, DotGothic16 |
 | <img src="Glass/icon.svg" width="40"> | **Стекло** | 🫧 матовое стекло | карточки из матового стекла (тёмное / светлое, настраиваемое размытие), плавающие цветные пятна, Live-события как уведомления iOS, «остров» с именем донатера, Onest |
 | <img src="Minimal/icon.svg" width="40"> | **Минимализм** | — только текст | без плашек — только типографика, тёмный или светлый текст, ник над сообщением или в строку, монохромные ники, тонкая акцентная линия, полоса через экран на донат, Commissioner |
+| <img src="Gzhel/icon.svg" width="40"> | **Гжель** | 💙 кобальт на фарфоре | фарфоровые карточки с двойной кобальтовой каймой, роза на каждой карточке, кайма из капель, букеты роз по углам, фон-изразцы, на донат кистью рисуется роза, Oranienbaum + Alice |
+| <img src="Electronika/icon.svg" width="40"> | **Ну, погоди!** | 🥚 LCD-игра 80-х | карточки-экраны LCD в корпусе (4 цвета), тени незажжённых сегментов, табло очков и часов, куры и жёлоба с катящимися яйцами, донат — яйцо в корзину и «+10», значок будильника у Live-событий, Handjet |
+| <img src="Panelka/icon.svg" width="40"> | **Панелька** | 🏢 спальный район | бетонные панели со швами и плиткой-мозаикой, девятиэтажка сбоку — окна зажигаются от сообщений (5 / 9 / 12 этажей), адресная табличка со своим текстом, донат — звонок в домофон и все окна волной, Podkova + Roboto Condensed |
+| <img src="KillFeed/icon.svg" width="40"> | **Киллфид** | 🎯 шутер-HUD | сообщения как строки килл-фида, ники в цветах двух команд, значок оружия у каждого ника, череп у донатов, радар с точками-зрителями, счётчик патронов с перезарядкой, баннер серии донатов («ДВОЙНОЙ», «ТРОЙНОЙ»…), лента справа по желанию, Fira Sans Extra Condensed |
+| <img src="Sandbox/icon.svg" width="40"> | **Песочница** | ⛏️ пиксельная 2D-песочница | синие панели интерфейса, земля с травой и рудой внизу, солнце и луна по реальному времени, панель предметов (выбор сдвигается от сообщений), всплывающие числа «урона», донат — сундук и фонтан монет, Pixelify Sans |
+| <img src="Abyss/icon.svg" width="40"> | **Бездна** | 🕯️ подземное королевство | тёмные карточки с тонким орнаментом, светящиеся споры, сосуд души и маски (наполняются от сообщений, трескаются в тишине), фонарь у Live-событий, донат — имя донатера титром, как название локации, Cormorant SC + Cormorant Garamond |
+| <img src="Corporate/icon.svg" width="40"> | **Корпоративная** | 💼 рабочий мессенджер | белые карточки рабочего чата, у каждого зрителя свой «отдел» (продажи, бухгалтерия, HR…), график «Вовлечённость чата» по минутам, табличка компании, Live-события как напоминания о встрече, донат — «Сотрудник месяца», IBM Plex Sans |
+| <img src="Mono/icon.svg" width="40"> | **Моноширинная** | ⌨️ терминал без эффектов | чистый лог без плашек и анимаций, три формата строки (IRC / shell / log), 5 палитр (моно, Gruvbox, Solarized, фосфор, светлая), цвета ников, номера строк, окно терминала, курсор-приглашение, донат — инверсия строки и «визуальный звонок», IBM Plex Mono |
 | <img src="Dos/icon.svg" width="40"> | **DOS** | классика | оригинальная тема — эталон формата (FixedSys Excelsior, typed.js) |
 
 </details>
@@ -310,6 +332,14 @@ python3 preview/serve.py
 | DotGothic16 | Пиксельная RPG | SIL OFL (@fontsource) |
 | Onest | Стекло | SIL OFL (@fontsource) |
 | Commissioner | Минимализм | SIL OFL (@fontsource) |
+| Oranienbaum + Alice | Гжель | SIL OFL (@fontsource) |
+| Handjet | Ну, погоди! | SIL OFL (@fontsource) |
+| Podkova + Roboto Condensed | Панелька | SIL OFL (@fontsource) |
+| Fira Sans Extra Condensed | Киллфид | SIL OFL (@fontsource) |
+| Pixelify Sans | Песочница | SIL OFL (@fontsource) |
+| Cormorant SC + Cormorant Garamond | Бездна | SIL OFL (@fontsource) |
+| IBM Plex Sans | Корпоративная | SIL OFL (@fontsource) |
+| IBM Plex Mono | Моноширинная | SIL OFL (@fontsource) |
 | Monocraft | Minecraft | SIL OFL ([Monocraft](https://github.com/IdreesInc/Monocraft)) |
 
 Шрифты подключены через `@font-face` c `unicode-range` — кириллица поддерживается

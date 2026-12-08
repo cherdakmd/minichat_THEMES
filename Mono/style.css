@@ -1,0 +1,335 @@
+* {
+  margin: 0;
+  padding: 0;
+  outline: 0 none;
+  vertical-align: baseline;
+}
+
+html, body {
+  background-color: transparent;
+  margin: 0px;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+#widget {
+  font-size: 1.655em;
+  position: absolute;
+  width: 100%;
+  bottom: 0px;
+  vertical-align: bottom;
+  padding: 0 8px 6px;
+  box-sizing: border-box;
+}
+
+.messages,
+.live-events {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font);
+  font-weight: var(--font-weight);
+}
+
+.div_message {
+  width: var(--msgw, 100%);
+  max-width: var(--maxw, 100%);
+  border-radius: var(--radius, 8px);
+  padding: var(--pad, 12px);
+  margin: 8px auto 0;
+  position: relative;
+  word-wrap: break-word;
+  box-sizing: border-box;
+  display: inline-table;
+  word-break: break-word;
+}
+
+.div_message img {
+  height: 1em;
+  width: auto;
+  margin-bottom: -0.15em;
+  margin-right: 0.2em;
+}
+
+.avatar img {
+  border-radius: var(--avradius, 50%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  aspect-ratio: 1;
+  object-fit: cover;
+  width: var(--avsize, 1em);
+  height: var(--avsize, 1em);
+}
+
+.no-avatar {
+  display: none !important;
+}
+
+/* Кастомные смайлики (FormattedText отдаёт <picture>/<img class="emoticon">) */
+.div_message img.emoticon,
+.div_message .emoticon {
+  height: 1.5em;
+  width: auto;
+  margin-bottom: -0.4em;
+  margin-right: 0.1em;
+}
+
+.username {
+  display: inline-block;
+  margin: 0 0.35em 0 0;
+}
+
+.timestamp {
+  margin-right: 0.35em;
+  font-size: 0.76em;
+}
+
+.no-image-in-message .message-image {
+  display: none !important;
+}
+
+.message-image {
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 50vh;
+  border-radius: var(--radius, 8px);
+}
+
+.text-message.deleted {
+  text-decoration: line-through;
+}
+
+.live_event {
+  position: relative;
+  margin-top: 8px;
+  padding: var(--pad, 12px);
+  border-radius: var(--radius, 8px);
+  word-break: break-word;
+}
+
+/* Декорации темы: фиксированные слои, не перехватывают клики */
+.fx-deco {
+  position: fixed;
+  pointer-events: none;
+}
+
+/* ================= Стили темы «Моноширинная» ================= */
+:root {
+  --font: 'IBM Plex Mono', Consolas, 'Courier New', monospace;
+  --font-weight: 400;
+}
+
+html.mo-pal-mono { --mo-fg: #D4D4D4; --mo-dim: #7A7A7A; --mo-bg: #111111; --mo-acc: #FFFFFF; --mo-sel: #D4D4D4; --mo-c0: #FFFFFF; --mo-c1: #BDBDBD; --mo-c2: #E0E0E0; --mo-c3: #A8A8A8; --mo-c4: #F2F2F2; --mo-c5: #C8C8C8; --mo-c6: #9E9E9E; --mo-c7: #D9D9D9; }
+html.mo-pal-solarized { --mo-fg: #93A1A1; --mo-dim: #586E75; --mo-bg: #002B36; --mo-acc: #B58900; --mo-sel: #93A1A1; --mo-c0: #B58900; --mo-c1: #CB4B16; --mo-c2: #DC322F; --mo-c3: #D33682; --mo-c4: #6C71C4; --mo-c5: #268BD2; --mo-c6: #2AA198; --mo-c7: #859900; }
+html.mo-pal-gruvbox { --mo-fg: #EBDBB2; --mo-dim: #928374; --mo-bg: #282828; --mo-acc: #FABD2F; --mo-sel: #EBDBB2; --mo-c0: #FB4934; --mo-c1: #B8BB26; --mo-c2: #FABD2F; --mo-c3: #83A598; --mo-c4: #D3869B; --mo-c5: #8EC07C; --mo-c6: #FE8019; --mo-c7: #D5C4A1; }
+html.mo-pal-phosphor { --mo-fg: #33FF66; --mo-dim: #1E9940; --mo-bg: #031A0A; --mo-acc: #B6FFC9; --mo-sel: #33FF66; --mo-c0: #7CFF9E; --mo-c1: #33FF66; --mo-c2: #B6FFC9; --mo-c3: #5CE68A; --mo-c4: #9DFFB8; --mo-c5: #2EE65C; --mo-c6: #C8FFD6; --mo-c7: #66FF8C; }
+html.mo-pal-light { --mo-fg: #24292F; --mo-dim: #6E7781; --mo-bg: #FFFFFF; --mo-acc: #0550AE; --mo-sel: #24292F; --mo-c0: #0550AE; --mo-c1: #8250DF; --mo-c2: #CF222E; --mo-c3: #116329; --mo-c4: #953800; --mo-c5: #0A3069; --mo-c6: #BF3989; --mo-c7: #1A7F37; }
+
+/* ---------- Строка лога: без плашек и анимаций ---------- */
+.messages {
+  counter-reset: mo-line;
+}
+
+.display_message {
+  counter-increment: mo-line;
+}
+
+.div_message {
+  color: var(--mo-fg);
+  background: var(--bg, transparent);
+  border-radius: 0;
+  margin-top: 0.12em;
+  line-height: 1.35;
+}
+
+/* светлая палитра — без тени (иначе грязно) */
+html.mo-pal-light .messages,
+html.mo-pal-light .live-events,
+html.mo-pal-light .mo-prompt {
+  text-shadow: none !important;
+}
+
+.mo-lines .div_message::before {
+  content: counter(mo-line, decimal-leading-zero);
+  display: inline-block;
+  min-width: 2.4ch;
+  margin-right: 1ch;
+  color: var(--mo-dim);
+  text-align: right;
+}
+
+.username {
+  font-weight: 600;
+  color: var(--mo-acc) !important;
+  margin-right: 1ch;
+}
+
+.mo-nicks .mo-c0 .username { color: var(--mo-c0) !important; }
+.mo-nicks .mo-c1 .username { color: var(--mo-c1) !important; }
+.mo-nicks .mo-c2 .username { color: var(--mo-c2) !important; }
+.mo-nicks .mo-c3 .username { color: var(--mo-c3) !important; }
+.mo-nicks .mo-c4 .username { color: var(--mo-c4) !important; }
+.mo-nicks .mo-c5 .username { color: var(--mo-c5) !important; }
+.mo-nicks .mo-c6 .username { color: var(--mo-c6) !important; }
+.mo-nicks .mo-c7 .username { color: var(--mo-c7) !important; }
+
+.timestamp {
+  font-size: 1em;
+  color: var(--mo-dim);
+  margin-right: 1ch;
+}
+
+/* [12:34] <ник> текст */
+html.mo-fmt-irc .timestamp::before { content: "["; }
+html.mo-fmt-irc .timestamp::after { content: "]"; }
+html.mo-fmt-irc .username::before { content: "<"; color: var(--mo-dim); font-weight: 400; }
+html.mo-fmt-irc .username::after { content: ">"; color: var(--mo-dim); font-weight: 400; }
+
+/* ник@чат:~$ текст */
+html.mo-fmt-shell .timestamp { display: none; }
+html.mo-fmt-shell .username::after { content: "@чат:~$"; color: var(--mo-dim); font-weight: 400; }
+
+/* 12:34 | ник | текст */
+html.mo-fmt-log .timestamp::after { content: " |"; }
+html.mo-fmt-log .username::after { content: " |"; color: var(--mo-dim); font-weight: 400; }
+
+.mo-noav .avatar {
+  display: none !important;
+}
+
+.avatar img,
+.service-icon img,
+.badges img {
+  filter: grayscale(1);
+}
+
+.text-message {
+  color: var(--mo-fg) !important;
+}
+
+.text-message.reply {
+  color: var(--mo-dim) !important;
+}
+
+/* Донат: инверсия строки */
+.text-message.highlighted {
+  color: var(--mo-bg) !important;
+  background: var(--mo-sel);
+  text-shadow: none;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.text-message.highlighted::before {
+  content: "$ ";
+}
+
+.text-message.deleted {
+  color: var(--mo-dim) !important;
+}
+
+.message-image {
+  border-radius: 0;
+}
+
+/* ---------- Live-события: *** как в IRC ---------- */
+.live_event {
+  color: var(--mo-acc);
+  background: transparent;
+  border-radius: 0;
+  padding: 0.05em var(--pad, 1px);
+  margin-top: 0.12em;
+  line-height: 1.35;
+}
+
+.live_event::before {
+  content: "*** ";
+  color: var(--mo-dim);
+}
+
+/* ---------- Курсор-приглашение ---------- */
+.mo-prompt {
+  position: relative;
+  z-index: 1;
+  padding: 0.1em var(--pad, 1px) 0;
+  font-family: var(--font);
+  line-height: 1.35;
+  color: var(--mo-dim);
+  text-shadow: 1px 1px 0 #000000;
+}
+
+.mo-cur {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  vertical-align: -0.2em;
+  background: var(--mo-fg);
+  animation: mo-blink 1.06s steps(1) infinite;
+}
+
+@keyframes mo-blink {
+  50% { opacity: 0; }
+}
+
+/* ---------- Окно терминала ---------- */
+html.mo-window-on #widget {
+  padding: 0 calc(8px + 1.2vw) calc(6px + 1.2vw);
+}
+
+.mo-window {
+  inset: 1vh 1vw;
+  z-index: 0;
+  background: var(--mo-bg);
+  opacity: 0.94;
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.mo-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  height: 2em;
+  padding: 0 0.8em;
+  font-family: var(--font);
+  font-size: clamp(11px, 1.9vmin, 22px);
+  color: var(--mo-dim);
+  border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+.mo-title i {
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 50%;
+  background: #FF5F57;
+}
+
+.mo-title i:nth-child(2) { background: #FEBC2E; }
+.mo-title i:nth-child(3) { background: #28C840; }
+
+.mo-title span {
+  flex: 1;
+  text-align: center;
+  margin-right: 2.5em;
+}
+
+/* ---------- Донат: визуальный звонок ---------- */
+.mo-bell {
+  inset: 0;
+  z-index: 60;
+  background: #FFFFFF;
+  mix-blend-mode: difference;
+  animation: mo-bell 0.42s steps(1) forwards;
+}
+
+@keyframes mo-bell {
+  0%   { opacity: 1; }
+  25%  { opacity: 0; }
+  50%  { opacity: 1; }
+  75%, 100% { opacity: 0; }
+}
+
+/* раскладки */
+html.fx-layout-ticker .mo-prompt { display: none; }
+html.fx-layout-ticker .mo-lines .div_message::before { display: none; }

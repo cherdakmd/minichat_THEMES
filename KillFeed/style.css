@@ -1,0 +1,421 @@
+* {
+  margin: 0;
+  padding: 0;
+  outline: 0 none;
+  vertical-align: baseline;
+}
+
+html, body {
+  background-color: transparent;
+  margin: 0px;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+#widget {
+  font-size: 1.655em;
+  position: absolute;
+  width: 100%;
+  bottom: 0px;
+  vertical-align: bottom;
+  padding: 0 8px 6px;
+  box-sizing: border-box;
+}
+
+.messages,
+.live-events {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font);
+  font-weight: var(--font-weight);
+}
+
+.div_message {
+  width: var(--msgw, 100%);
+  max-width: var(--maxw, 100%);
+  border-radius: var(--radius, 8px);
+  padding: var(--pad, 12px);
+  margin: 8px auto 0;
+  position: relative;
+  word-wrap: break-word;
+  box-sizing: border-box;
+  display: inline-table;
+  word-break: break-word;
+}
+
+.div_message img {
+  height: 1em;
+  width: auto;
+  margin-bottom: -0.15em;
+  margin-right: 0.2em;
+}
+
+.avatar img {
+  border-radius: var(--avradius, 50%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  aspect-ratio: 1;
+  object-fit: cover;
+  width: var(--avsize, 1em);
+  height: var(--avsize, 1em);
+}
+
+.no-avatar {
+  display: none !important;
+}
+
+/* Кастомные смайлики (FormattedText отдаёт <picture>/<img class="emoticon">) */
+.div_message img.emoticon,
+.div_message .emoticon {
+  height: 1.5em;
+  width: auto;
+  margin-bottom: -0.4em;
+  margin-right: 0.1em;
+}
+
+.username {
+  display: inline-block;
+  margin: 0 0.35em 0 0;
+}
+
+.timestamp {
+  margin-right: 0.35em;
+  font-size: 0.76em;
+}
+
+.no-image-in-message .message-image {
+  display: none !important;
+}
+
+.message-image {
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 50vh;
+  border-radius: var(--radius, 8px);
+}
+
+.text-message.deleted {
+  text-decoration: line-through;
+}
+
+.live_event {
+  position: relative;
+  margin-top: 8px;
+  padding: var(--pad, 12px);
+  border-radius: var(--radius, 8px);
+  word-break: break-word;
+}
+
+/* Декорации темы: фиксированные слои, не перехватывают клики */
+.fx-deco {
+  position: fixed;
+  pointer-events: none;
+}
+
+/* ================= Стили темы «Киллфид» ================= */
+:root {
+  --font: 'Fira Sans Extra Condensed', 'Segoe UI', Arial, sans-serif;
+  --font-weight: 500;
+  --kf-blue: #5AB0FF;
+  --kf-orange: #FF8A3D;
+}
+
+/* ---------- Строки киллфида ---------- */
+.div_message {
+  color: #F2F4F7;
+  background: linear-gradient(90deg, var(--bg, rgba(11, 13, 16, 0.62)) 0%, var(--bg, rgba(11, 13, 16, 0.62)) 70%, rgba(11, 13, 16, 0.25) 100%);
+  border-left: 3px solid rgba(255, 255, 255, 0.25);
+  margin-top: 5px;
+  line-height: 1.25;
+}
+
+html.kf-right .messages {
+  text-align: right;
+}
+
+html.kf-right .div_message {
+  border-left: 0;
+  border-right: 3px solid rgba(255, 255, 255, 0.25);
+  background: linear-gradient(270deg, var(--bg, rgba(11, 13, 16, 0.62)) 0%, var(--bg, rgba(11, 13, 16, 0.62)) 70%, rgba(11, 13, 16, 0.25) 100%);
+}
+
+.username {
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.kf-teams .kf-blue .username { color: var(--kf-blue) !important; }
+.kf-teams .kf-orange .username { color: var(--kf-orange) !important; }
+.kf-teams .kf-blue .div_message { border-color: var(--kf-blue); }
+.kf-teams .kf-orange .div_message { border-color: var(--kf-orange); }
+
+/* значок оружия после ника (вместо двоеточия визуально) */
+.kf-weapons .username::after {
+  content: "";
+  display: inline-block;
+  width: 1.9em;
+  height: 0.8em;
+  margin: 0 0 0 0.35em;
+  vertical-align: -0.05em;
+  background: #FFFFFF;
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+}
+
+.kf-weapons .kf-w0 .username::after { -webkit-mask-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2024%22%20fill%3D%22%23FFFFFF%22%3E%3Cpath%20d%3D%22M2%209h34l2%20-3h12v3h12v3H50l-2%202h-6l-1%206h-6l1%20-6h-4l-3%204h-7l3%20-4H2z%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%225%22%20width%3D%2210%22%20height%3D%222%22%2F%3E%3C%2Fsvg%3E"); mask-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2024%22%20fill%3D%22%23FFFFFF%22%3E%3Cpath%20d%3D%22M2%209h34l2%20-3h12v3h12v3H50l-2%202h-6l-1%206h-6l1%20-6h-4l-3%204h-7l3%20-4H2z%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%225%22%20width%3D%2210%22%20height%3D%222%22%2F%3E%3C%2Fsvg%3E"); }
+.kf-weapons .kf-w1 .username::after { -webkit-mask-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2024%22%20fill%3D%22%23FFFFFF%22%3E%3Cpath%20d%3D%22M18%205h28v6H34l-2%202h-3l-2%209h-8l2%20-9h-3z%22%2F%3E%3Crect%20x%3D%2244%22%20y%3D%224%22%20width%3D%223%22%20height%3D%222%22%2F%3E%3C%2Fsvg%3E"); mask-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2024%22%20fill%3D%22%23FFFFFF%22%3E%3Cpath%20d%3D%22M18%205h28v6H34l-2%202h-3l-2%209h-8l2%20-9h-3z%22%2F%3E%3Crect%20x%3D%2244%22%20y%3D%224%22%20width%3D%223%22%20height%3D%222%22%2F%3E%3C%2Fsvg%3E"); }
+.kf-weapons .kf-w2 .username::after { -webkit-mask-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2024%22%20fill%3D%22%23FFFFFF%22%3E%3Cpath%20d%3D%22M6%2012%20C20%204%2040%204%2052%209%20L36%2013z%22%2F%3E%3Crect%20x%3D%2250%22%20y%3D%228%22%20width%3D%2212%22%20height%3D%226%22%20rx%3D%222%22%2F%3E%3C%2Fsvg%3E"); mask-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2024%22%20fill%3D%22%23FFFFFF%22%3E%3Cpath%20d%3D%22M6%2012%20C20%204%2040%204%2052%209%20L36%2013z%22%2F%3E%3Crect%20x%3D%2250%22%20y%3D%228%22%20width%3D%2212%22%20height%3D%226%22%20rx%3D%222%22%2F%3E%3C%2Fsvg%3E"); }
+.kf-weapons .kf-w3 .username::after { -webkit-mask-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2024%22%20fill%3D%22%23FFFFFF%22%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2214%22%20r%3D%228%22%2F%3E%3Crect%20x%3D%2226%22%20y%3D%223%22%20width%3D%228%22%20height%3D%224%22%2F%3E%3Cpath%20d%3D%22M34%205%20C40%202%2044%206%2042%209%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E"); mask-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2024%22%20fill%3D%22%23FFFFFF%22%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2214%22%20r%3D%228%22%2F%3E%3Crect%20x%3D%2226%22%20y%3D%223%22%20width%3D%228%22%20height%3D%224%22%2F%3E%3Cpath%20d%3D%22M34%205%20C40%202%2044%206%2042%209%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E"); }
+.kf-weapons .kf-w4 .username::after { -webkit-mask-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2024%22%20fill%3D%22%23FFFFFF%22%3E%3Cpath%20d%3D%22M2%2010h40l3%20-3h8v3h9v3H52l-4%203h-9l-1%205h-6l1%20-5H2z%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2213%22%20width%3D%2218%22%20height%3D%223%22%2F%3E%3C%2Fsvg%3E"); mask-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2024%22%20fill%3D%22%23FFFFFF%22%3E%3Cpath%20d%3D%22M2%2010h40l3%20-3h8v3h9v3H52l-4%203h-9l-1%205h-6l1%20-5H2z%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2213%22%20width%3D%2218%22%20height%3D%223%22%2F%3E%3C%2Fsvg%3E"); }
+.kf-weapons .kf-w5 .username::after { -webkit-mask-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2024%22%20fill%3D%22%23FFFFFF%22%3E%3Cpath%20d%3D%22M0%2011h40l2%20-2h22v3H48l-3%203h-5l-1%206h-6l1%20-6H0z%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%224%22%20width%3D%2214%22%20height%3D%224%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%2226%22%20y%3D%228%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3C%2Fsvg%3E"); mask-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2024%22%20fill%3D%22%23FFFFFF%22%3E%3Cpath%20d%3D%22M0%2011h40l2%20-2h22v3H48l-3%203h-5l-1%206h-6l1%20-6H0z%22%2F%3E%3Crect%20x%3D%2222%22%20y%3D%224%22%20width%3D%2214%22%20height%3D%224%22%20rx%3D%222%22%2F%3E%3Crect%20x%3D%2226%22%20y%3D%228%22%20width%3D%222%22%20height%3D%222%22%2F%3E%3C%2Fsvg%3E"); }
+
+/* донат — «хедшот»: череп вместо оружия */
+.kf-weapons .kf-hs .username::after {
+  width: 1em;
+  background: #FF3B3B;
+  -webkit-mask-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23FFFFFF%22%3E%3Cpath%20d%3D%22M12%202C6.5%202%203%205.8%203%2010.4c0%202.8%201.3%204.6%203%205.6V19h3v-2h2v2h2v-2h2v2h3v-3c1.7%20-1%203%20-2.8%203%20-5.6C21%205.8%2017.5%202%2012%202z%22%2F%3E%3Ccircle%20cx%3D%228.3%22%20cy%3D%2210.8%22%20r%3D%222.3%22%20fill%3D%22%23C8102E%22%2F%3E%3Ccircle%20cx%3D%2215.7%22%20cy%3D%2210.8%22%20r%3D%222.3%22%20fill%3D%22%23C8102E%22%2F%3E%3C%2Fsvg%3E");
+  mask-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23FFFFFF%22%3E%3Cpath%20d%3D%22M12%202C6.5%202%203%205.8%203%2010.4c0%202.8%201.3%204.6%203%205.6V19h3v-2h2v2h2v-2h2v2h3v-3c1.7%20-1%203%20-2.8%203%20-5.6C21%205.8%2017.5%202%2012%202z%22%2F%3E%3Ccircle%20cx%3D%228.3%22%20cy%3D%2210.8%22%20r%3D%222.3%22%20fill%3D%22%23C8102E%22%2F%3E%3Ccircle%20cx%3D%2215.7%22%20cy%3D%2210.8%22%20r%3D%222.3%22%20fill%3D%22%23C8102E%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.timestamp {
+  color: #9AA3AE;
+  font-weight: 800;
+}
+
+.avatar img {
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.5);
+}
+
+.text-message.reply {
+  color: #B8C2CE !important;
+}
+
+/* Донат: красная полоса, как убийство игрока */
+.text-message.highlighted {
+  color: #FFFFFF !important;
+  font-weight: 800;
+}
+
+.display_message.kf-hs .div_message {
+  background: linear-gradient(90deg, rgba(200, 16, 46, 0.78), rgba(200, 16, 46, 0.35));
+  border-color: #FFFFFF !important;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 90, 90, 0.9);
+}
+
+.text-message.deleted {
+  color: #6E7781 !important;
+}
+
+.message-image {
+  border-radius: 2px;
+}
+
+/* ---------- Live-события: задача ---------- */
+.live_event {
+  color: #FFE7A6;
+  background: linear-gradient(90deg, rgba(26, 22, 8, 0.85), rgba(26, 22, 8, 0.4));
+  border-left: 3px solid #FFC531;
+  border-radius: 2px;
+  padding-left: calc(var(--pad, 8px) + 1.5em);
+  margin-top: 5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.live_event::before {
+  content: "";
+  position: absolute;
+  left: var(--pad, 8px);
+  top: 50%;
+  width: 1em;
+  height: 1em;
+  margin-top: -0.5em;
+  background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202%20L22%2012%20L12%2022%20L2%2012z%22%20fill%3D%22%23FFC531%22%2F%3E%3Cpath%20d%3D%22M12%207%20L17%2012%20L12%2017%20L7%2012z%22%20fill%3D%22%231A1A1A%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  animation: kf-obj 1.2s ease-in-out infinite;
+}
+
+@keyframes kf-obj {
+  50% { transform: scale(0.8); filter: brightness(1.4); }
+}
+
+/* ---------- Радар ---------- */
+.kf-radar {
+  top: 3vh;
+  left: 2.5vw;
+  z-index: 0;
+  width: clamp(90px, 17vmin, 200px);
+  height: clamp(90px, 17vmin, 200px);
+  border-radius: 50%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle, transparent 0 32%, rgba(120, 255, 170, 0.18) 32.5% 33.5%, transparent 34% 65%, rgba(120, 255, 170, 0.18) 65.5% 66.5%, transparent 67%),
+    linear-gradient(transparent 49.6%, rgba(120, 255, 170, 0.2) 49.6% 50.4%, transparent 50.4%),
+    linear-gradient(90deg, transparent 49.6%, rgba(120, 255, 170, 0.2) 49.6% 50.4%, transparent 50.4%),
+    rgba(8, 18, 12, 0.72);
+  box-shadow: 0 0 0 2px rgba(120, 255, 170, 0.45), 0 0 14px rgba(0, 0, 0, 0.5);
+}
+
+.kf-sweep {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(from 0deg, rgba(120, 255, 170, 0.45), rgba(120, 255, 170, 0) 70deg);
+  animation: kf-sweep 3s linear infinite;
+}
+
+@keyframes kf-sweep {
+  to { transform: rotate(360deg); }
+}
+
+.kf-radar b {
+  position: absolute;
+  width: 7%;
+  height: 7%;
+  margin: -3.5% 0 0 -3.5%;
+  border-radius: 50%;
+  animation: kf-ping 3s ease-in-out infinite;
+}
+
+.kf-radar b.b { background: var(--kf-blue); box-shadow: 0 0 6px var(--kf-blue); }
+.kf-radar b.o { background: var(--kf-orange); box-shadow: 0 0 6px var(--kf-orange); }
+
+@keyframes kf-ping {
+  0%, 100% { opacity: 0.55; }
+  10% { opacity: 1; transform: scale(1.4); }
+}
+
+.kf-radar em {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  margin: -5px 0 0 -4px;
+  border: 4px solid transparent;
+  border-bottom: 9px solid #FFFFFF;
+  border-top: 0;
+}
+
+/* ---------- Патроны ---------- */
+.kf-ammo {
+  right: 2.5vw;
+  top: 3vh;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: baseline;
+  column-gap: 0.3em;
+  font-family: var(--font);
+  font-size: clamp(18px, 4vmin, 48px);
+  color: #F2F4F7;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.7);
+}
+
+.kf-mag {
+  font-weight: 800;
+  font-size: 1.5em;
+  line-height: 1;
+  text-align: right;
+}
+
+.kf-res {
+  font-weight: 500;
+  color: #9AA3AE;
+}
+
+.kf-ammo small {
+  grid-column: 1 / 3;
+  justify-self: end;
+  font-size: 0.42em;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #FFC531;
+  animation: kf-blink 0.5s steps(1) infinite;
+}
+
+.kf-bullets {
+  grid-column: 1 / 3;
+  justify-self: end;
+  display: flex;
+  gap: 0.07em;
+  margin-top: 0.15em;
+}
+
+.kf-bullets s {
+  width: 0.13em;
+  height: 0.5em;
+  background: #F2C14E;
+  border-radius: 0.06em 0.06em 0 0;
+  box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.6);
+}
+
+.kf-bullets s.off {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.kf-low .kf-mag {
+  color: #FF3B3B;
+}
+
+@keyframes kf-blink {
+  50% { opacity: 0.2; }
+}
+
+/* ---------- Донат: баннер серии ---------- */
+.kf-streak {
+  top: 14vh;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font);
+  text-transform: uppercase;
+  animation: kf-banner 2.4s ease forwards;
+}
+
+.kf-streak i {
+  width: clamp(40px, 9vmin, 110px);
+  height: clamp(40px, 9vmin, 110px);
+  background: #FF3B3B;
+  -webkit-mask: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23FFFFFF%22%3E%3Cpath%20d%3D%22M12%202C6.5%202%203%205.8%203%2010.4c0%202.8%201.3%204.6%203%205.6V19h3v-2h2v2h2v-2h2v2h3v-3c1.7%20-1%203%20-2.8%203%20-5.6C21%205.8%2017.5%202%2012%202z%22%2F%3E%3Ccircle%20cx%3D%228.3%22%20cy%3D%2210.8%22%20r%3D%222.3%22%20fill%3D%22%23C8102E%22%2F%3E%3Ccircle%20cx%3D%2215.7%22%20cy%3D%2210.8%22%20r%3D%222.3%22%20fill%3D%22%23C8102E%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23FFFFFF%22%3E%3Cpath%20d%3D%22M12%202C6.5%202%203%205.8%203%2010.4c0%202.8%201.3%204.6%203%205.6V19h3v-2h2v2h2v-2h2v2h3v-3c1.7%20-1%203%20-2.8%203%20-5.6C21%205.8%2017.5%202%2012%202z%22%2F%3E%3Ccircle%20cx%3D%228.3%22%20cy%3D%2210.8%22%20r%3D%222.3%22%20fill%3D%22%23C8102E%22%2F%3E%3Ccircle%20cx%3D%2215.7%22%20cy%3D%2210.8%22%20r%3D%222.3%22%20fill%3D%22%23C8102E%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 0 10px rgba(255, 59, 59, 0.8));
+}
+
+.kf-streak b {
+  margin-top: 0.1em;
+  padding: 0.05em 0.6em;
+  font-weight: 800;
+  font-size: clamp(28px, 7vmin, 90px);
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+  background: linear-gradient(90deg, transparent, rgba(200, 16, 46, 0.85) 15%, rgba(200, 16, 46, 0.85) 85%, transparent);
+  text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.6);
+}
+
+.kf-streak span {
+  margin-top: 0.3em;
+  font-weight: 800;
+  font-size: clamp(14px, 3vmin, 36px);
+  letter-spacing: 0.12em;
+  color: #FFE7A6;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.7);
+}
+
+@keyframes kf-banner {
+  0%   { opacity: 0; transform: scale(1.6); }
+  10%  { opacity: 1; transform: scale(0.96); }
+  16%  { transform: scale(1); }
+  85%  { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-1em); }
+}
+
+/* раскладки */
+html.fx-layout-ticker .kf-radar { display: none; }
+html.fx-layout-ticker .kf-ammo { top: 2vh; }
+html.fx-layout-vertical .kf-radar, html.fx-layout-vertical .kf-ammo { top: 8vh; }

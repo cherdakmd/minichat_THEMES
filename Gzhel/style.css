@@ -1,0 +1,340 @@
+* {
+  margin: 0;
+  padding: 0;
+  outline: 0 none;
+  vertical-align: baseline;
+}
+
+html, body {
+  background-color: transparent;
+  margin: 0px;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+#widget {
+  font-size: 1.655em;
+  position: absolute;
+  width: 100%;
+  bottom: 0px;
+  vertical-align: bottom;
+  padding: 0 8px 6px;
+  box-sizing: border-box;
+}
+
+.messages,
+.live-events {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font);
+  font-weight: var(--font-weight);
+}
+
+.div_message {
+  width: var(--msgw, 100%);
+  max-width: var(--maxw, 100%);
+  border-radius: var(--radius, 8px);
+  padding: var(--pad, 12px);
+  margin: 8px auto 0;
+  position: relative;
+  word-wrap: break-word;
+  box-sizing: border-box;
+  display: inline-table;
+  word-break: break-word;
+}
+
+.div_message img {
+  height: 1em;
+  width: auto;
+  margin-bottom: -0.15em;
+  margin-right: 0.2em;
+}
+
+.avatar img {
+  border-radius: var(--avradius, 50%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  aspect-ratio: 1;
+  object-fit: cover;
+  width: var(--avsize, 1em);
+  height: var(--avsize, 1em);
+}
+
+.no-avatar {
+  display: none !important;
+}
+
+/* Кастомные смайлики (FormattedText отдаёт <picture>/<img class="emoticon">) */
+.div_message img.emoticon,
+.div_message .emoticon {
+  height: 1.5em;
+  width: auto;
+  margin-bottom: -0.4em;
+  margin-right: 0.1em;
+}
+
+.username {
+  display: inline-block;
+  margin: 0 0.35em 0 0;
+}
+
+.timestamp {
+  margin-right: 0.35em;
+  font-size: 0.76em;
+}
+
+.no-image-in-message .message-image {
+  display: none !important;
+}
+
+.message-image {
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 50vh;
+  border-radius: var(--radius, 8px);
+}
+
+.text-message.deleted {
+  text-decoration: line-through;
+}
+
+.live_event {
+  position: relative;
+  margin-top: 8px;
+  padding: var(--pad, 12px);
+  border-radius: var(--radius, 8px);
+  word-break: break-word;
+}
+
+/* Декорации темы: фиксированные слои, не перехватывают клики */
+.fx-deco {
+  position: fixed;
+  pointer-events: none;
+}
+
+/* ================= Стили темы «Гжель» ================= */
+:root {
+  --font: 'Alice', 'Segoe UI', Georgia, serif;
+  --font-weight: 400;
+  --gz-co: #1B3FA0;
+}
+
+/* ---------- Фарфоровые карточки ---------- */
+.div_message {
+  color: #13286B;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 38%),
+    var(--bg, rgba(247, 249, 255, 0.94));
+  border: var(--borderw, 2px) solid var(--gz-co);
+  box-shadow:
+    inset 0 0 0 3px #FFFFFF,
+    inset 0 0 0 4.2px rgba(27, 63, 160, 0.55),
+    0 4px 14px rgba(14, 36, 102, 0.28);
+  margin-top: 10px;
+  line-height: 1.35;
+}
+
+.username {
+  font-family: 'Oranienbaum', var(--font);
+  font-size: 1.08em;
+  letter-spacing: 0.01em;
+}
+
+.timestamp {
+  color: #6E8FD6;
+}
+
+.avatar img {
+  box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 3.5px var(--gz-co);
+}
+
+/* роза в углу карточки */
+.gz-card-rose .div_message {
+  padding-right: calc(var(--pad, 12px) + 2.5em);
+}
+
+.gz-card-rose .div_message::after {
+  content: "";
+  position: absolute;
+  right: 0.3em;
+  bottom: 0.15em;
+  width: 2.6em;
+  height: 1.65em;
+  background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2050%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22gc%22%20cx%3D%2250%25%22%20cy%3D%2290%25%22%20r%3D%2285%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230E2466%22%2F%3E%3Cstop%20offset%3D%220.55%22%20stop-color%3D%22%232F57C2%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23E4ECFF%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Cg%20transform%3D%22translate%2840%2030%29%20scale%280.9%29%20rotate%28200%29%22%3E%3Cpath%20d%3D%22M0%200%20C8%20-9%2024%20-9%2034%200%20C24%209%208%209%200%200z%22%20fill%3D%22%231B3FA0%22%2F%3E%3Cpath%20d%3D%22M3%200%20L28%200%22%20stroke%3D%22%23E4ECFF%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2842%2030%29%20scale%280.9%29%20rotate%28-20%29%22%3E%3Cpath%20d%3D%22M0%200%20C8%20-9%2024%20-9%2034%200%20C24%209%208%209%200%200z%22%20fill%3D%22%231B3FA0%22%2F%3E%3Cpath%20d%3D%22M3%200%20L28%200%22%20stroke%3D%22%23E4ECFF%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2840%2028%29%20scale%280.85%29%20rotate%280%29%22%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-15%22%20rx%3D%2213%22%20ry%3D%2217%22%20fill%3D%22url%28%23gc%29%22%20transform%3D%22rotate%280%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-15%22%20rx%3D%2213%22%20ry%3D%2217%22%20fill%3D%22url%28%23gc%29%22%20transform%3D%22rotate%2872%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-15%22%20rx%3D%2213%22%20ry%3D%2217%22%20fill%3D%22url%28%23gc%29%22%20transform%3D%22rotate%28144%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-15%22%20rx%3D%2213%22%20ry%3D%2217%22%20fill%3D%22url%28%23gc%29%22%20transform%3D%22rotate%28216%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-15%22%20rx%3D%2213%22%20ry%3D%2217%22%20fill%3D%22url%28%23gc%29%22%20transform%3D%22rotate%28288%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-9%22%20rx%3D%229%22%20ry%3D%2212%22%20fill%3D%22url%28%23gc%29%22%20transform%3D%22rotate%2836%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-9%22%20rx%3D%229%22%20ry%3D%2212%22%20fill%3D%22url%28%23gc%29%22%20transform%3D%22rotate%28108%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-9%22%20rx%3D%229%22%20ry%3D%2212%22%20fill%3D%22url%28%23gc%29%22%20transform%3D%22rotate%28180%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-9%22%20rx%3D%229%22%20ry%3D%2212%22%20fill%3D%22url%28%23gc%29%22%20transform%3D%22rotate%28252%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-9%22%20rx%3D%229%22%20ry%3D%2212%22%20fill%3D%22url%28%23gc%29%22%20transform%3D%22rotate%28324%29%22%2F%3E%3Ccircle%20r%3D%228%22%20fill%3D%22%230E2466%22%2F%3E%3Cpath%20d%3D%22M-4%201%20a4%204%200%201%201%206%20-3%20a2.4%202.4%200%201%201%20-3%202%22%20fill%3D%22none%22%20stroke%3D%22%23E4ECFF%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center / contain no-repeat;
+}
+
+/* кайма из капель */
+.gz-dots .div_message {
+  padding-bottom: calc(var(--pad, 12px) + 0.45em);
+}
+
+.gz-dots .div_message::before {
+  content: "";
+  position: absolute;
+  left: 0.9em;
+  right: 0.9em;
+  bottom: 0.35em;
+  height: 0.38em;
+  background: radial-gradient(circle at 50% 50%, var(--gz-co) 0 32%, transparent 36%) 0 0 / 0.75em 100% repeat-x;
+  opacity: 0.75;
+}
+
+.gz-card-rose.gz-dots .div_message::before {
+  right: 2.6em;
+}
+
+.text-message.reply {
+  color: #4C6BC4 !important;
+  font-style: italic;
+}
+
+/* Донат: кобальтовая плашка с белым текстом */
+.text-message.highlighted {
+  color: #FFFFFF !important;
+  background: linear-gradient(180deg, #2F57C2, var(--gz-co));
+  padding: 0.05em 0.45em;
+  border-radius: 0.5em;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.55);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.text-message.deleted {
+  color: #8FA3D8 !important;
+}
+
+.message-image {
+  border: 2px solid var(--gz-co);
+}
+
+/* ---------- Live-события ---------- */
+.live_event {
+  color: #FFFFFF;
+  background: linear-gradient(180deg, #2F57C2, #0E2466);
+  border: 2px solid #FFFFFF;
+  border-radius: var(--radius, 14px);
+  box-shadow: 0 0 0 2px var(--gz-co), 0 4px 14px rgba(14, 36, 102, 0.3);
+  padding-left: calc(var(--pad, 12px) + 1.6em);
+  margin-top: 10px;
+}
+
+.live_event::before {
+  content: "";
+  position: absolute;
+  left: var(--pad, 12px);
+  top: 50%;
+  width: 1.1em;
+  height: 1.1em;
+  margin-top: -0.55em;
+  background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23FFFFFF%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%226%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2212%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2218%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%226%22%20cy%3D%2212%22%20r%3D%224%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223%22%20fill%3D%22%231B3FA0%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  animation: gz-spin 8s linear infinite;
+}
+
+@keyframes gz-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Декор ---------- */
+.gz-tiles {
+  inset: 0;
+  z-index: 0;
+  background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2060%2060%22%20fill%3D%22none%22%20stroke%3D%22%231B3FA0%22%20stroke-width%3D%221.4%22%3E%3Crect%20x%3D%220.7%22%20y%3D%220.7%22%20width%3D%2258.6%22%20height%3D%2258.6%22%2F%3E%3Cpath%20d%3D%22M30%2012%20C36%2020%2036%2024%2030%2030%20C24%2024%2024%2020%2030%2012z%20M30%2048%20C36%2040%2036%2036%2030%2030%20C24%2036%2024%2040%2030%2048z%20M12%2030%20C20%2024%2024%2024%2030%2030%20C24%2036%2020%2036%2012%2030z%20M48%2030%20C40%2024%2036%2024%2030%2030%20C36%2036%2040%2036%2048%2030z%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2230%22%20r%3D%222.4%22%20fill%3D%22%231B3FA0%22%2F%3E%3Cpath%20d%3D%22M0%208%20Q8%208%208%200%20M60%208%20Q52%208%2052%200%20M0%2052%20Q8%2052%208%2060%20M60%2052%20Q52%2052%2052%2060%22%2F%3E%3C%2Fsvg%3E") 0 0 / 120px 120px repeat;
+}
+
+.gz-corner {
+  z-index: 0;
+  width: clamp(100px, 19vmin, 260px);
+  height: clamp(100px, 19vmin, 260px);
+  background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22gz%22%20cx%3D%2250%25%22%20cy%3D%2290%25%22%20r%3D%2285%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230E2466%22%2F%3E%3Cstop%20offset%3D%220.55%22%20stop-color%3D%22%232F57C2%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23E4ECFF%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M20%2020%20C60%2030%2090%2060%20104%20104%22%20fill%3D%22none%22%20stroke%3D%22%231B3FA0%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M30%2012%20C80%208%20130%2030%20150%2070%22%20fill%3D%22none%22%20stroke%3D%22%231B3FA0%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M12%2040%20C14%2090%2040%20130%2080%20150%22%20fill%3D%22none%22%20stroke%3D%22%231B3FA0%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20transform%3D%22translate%28104%20104%29%20scale%281.3%29%20rotate%2830%29%22%3E%3Cpath%20d%3D%22M0%200%20C8%20-9%2024%20-9%2034%200%20C24%209%208%209%200%200z%22%20fill%3D%22%231B3FA0%22%2F%3E%3Cpath%20d%3D%22M3%200%20L28%200%22%20stroke%3D%22%23E4ECFF%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28150%2070%29%20scale%281%29%20rotate%28-10%29%22%3E%3Cpath%20d%3D%22M0%200%20C8%20-9%2024%20-9%2034%200%20C24%209%208%209%200%200z%22%20fill%3D%22%231B3FA0%22%2F%3E%3Cpath%20d%3D%22M3%200%20L28%200%22%20stroke%3D%22%23E4ECFF%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2880%20150%29%20scale%281%29%20rotate%2880%29%22%3E%3Cpath%20d%3D%22M0%200%20C8%20-9%2024%20-9%2034%200%20C24%209%208%209%200%200z%22%20fill%3D%22%231B3FA0%22%2F%3E%3Cpath%20d%3D%22M3%200%20L28%200%22%20stroke%3D%22%23E4ECFF%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2860%2040%29%20scale%280.8%29%20rotate%28200%29%22%3E%3Cpath%20d%3D%22M0%200%20C8%20-9%2024%20-9%2034%200%20C24%209%208%209%200%200z%22%20fill%3D%22%231B3FA0%22%2F%3E%3Cpath%20d%3D%22M3%200%20L28%200%22%20stroke%3D%22%23E4ECFF%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2840%2080%29%20scale%280.8%29%20rotate%28120%29%22%3E%3Cpath%20d%3D%22M0%200%20C8%20-9%2024%20-9%2034%200%20C24%209%208%209%200%200z%22%20fill%3D%22%231B3FA0%22%2F%3E%3Cpath%20d%3D%22M3%200%20L28%200%22%20stroke%3D%22%23E4ECFF%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%22168%22%20cy%3D%2292%22%20r%3D%225%22%20fill%3D%22%231B3FA0%22%2F%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%22170%22%20r%3D%225%22%20fill%3D%22%231B3FA0%22%2F%3E%3Ccircle%20cx%3D%22178%22%20cy%3D%2278%22%20r%3D%223%22%20fill%3D%22%231B3FA0%22%2F%3E%3Cg%20transform%3D%22translate%2852%2052%29%20scale%281.55%29%20rotate%2810%29%22%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-15%22%20rx%3D%2213%22%20ry%3D%2217%22%20fill%3D%22url%28%23gz%29%22%20transform%3D%22rotate%280%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-15%22%20rx%3D%2213%22%20ry%3D%2217%22%20fill%3D%22url%28%23gz%29%22%20transform%3D%22rotate%2872%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-15%22%20rx%3D%2213%22%20ry%3D%2217%22%20fill%3D%22url%28%23gz%29%22%20transform%3D%22rotate%28144%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-15%22%20rx%3D%2213%22%20ry%3D%2217%22%20fill%3D%22url%28%23gz%29%22%20transform%3D%22rotate%28216%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-15%22%20rx%3D%2213%22%20ry%3D%2217%22%20fill%3D%22url%28%23gz%29%22%20transform%3D%22rotate%28288%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-9%22%20rx%3D%229%22%20ry%3D%2212%22%20fill%3D%22url%28%23gz%29%22%20transform%3D%22rotate%2836%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-9%22%20rx%3D%229%22%20ry%3D%2212%22%20fill%3D%22url%28%23gz%29%22%20transform%3D%22rotate%28108%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-9%22%20rx%3D%229%22%20ry%3D%2212%22%20fill%3D%22url%28%23gz%29%22%20transform%3D%22rotate%28180%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-9%22%20rx%3D%229%22%20ry%3D%2212%22%20fill%3D%22url%28%23gz%29%22%20transform%3D%22rotate%28252%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-9%22%20rx%3D%229%22%20ry%3D%2212%22%20fill%3D%22url%28%23gz%29%22%20transform%3D%22rotate%28324%29%22%2F%3E%3Ccircle%20r%3D%228%22%20fill%3D%22%230E2466%22%2F%3E%3Cpath%20d%3D%22M-4%201%20a4%204%200%201%201%206%20-3%20a2.4%202.4%200%201%201%20-3%202%22%20fill%3D%22none%22%20stroke%3D%22%23E4ECFF%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28122%2038%29%20scale%280.8%29%20rotate%28-20%29%22%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-15%22%20rx%3D%2213%22%20ry%3D%2217%22%20fill%3D%22url%28%23gz%29%22%20transform%3D%22rotate%280%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-15%22%20rx%3D%2213%22%20ry%3D%2217%22%20fill%3D%22url%28%23gz%29%22%20transform%3D%22rotate%2872%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-15%22%20rx%3D%2213%22%20ry%3D%2217%22%20fill%3D%22url%28%23gz%29%22%20transform%3D%22rotate%28144%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-15%22%20rx%3D%2213%22%20ry%3D%2217%22%20fill%3D%22url%28%23gz%29%22%20transform%3D%22rotate%28216%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-15%22%20rx%3D%2213%22%20ry%3D%2217%22%20fill%3D%22url%28%23gz%29%22%20transform%3D%22rotate%28288%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-9%22%20rx%3D%229%22%20ry%3D%2212%22%20fill%3D%22url%28%23gz%29%22%20transform%3D%22rotate%2836%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-9%22%20rx%3D%229%22%20ry%3D%2212%22%20fill%3D%22url%28%23gz%29%22%20transform%3D%22rotate%28108%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-9%22%20rx%3D%229%22%20ry%3D%2212%22%20fill%3D%22url%28%23gz%29%22%20transform%3D%22rotate%28180%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-9%22%20rx%3D%229%22%20ry%3D%2212%22%20fill%3D%22url%28%23gz%29%22%20transform%3D%22rotate%28252%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-9%22%20rx%3D%229%22%20ry%3D%2212%22%20fill%3D%22url%28%23gz%29%22%20transform%3D%22rotate%28324%29%22%2F%3E%3Ccircle%20r%3D%228%22%20fill%3D%22%230E2466%22%2F%3E%3Cpath%20d%3D%22M-4%201%20a4%204%200%201%201%206%20-3%20a2.4%202.4%200%201%201%20-3%202%22%20fill%3D%22none%22%20stroke%3D%22%23E4ECFF%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%2836%20122%29%20scale%280.8%29%20rotate%2830%29%22%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-15%22%20rx%3D%2213%22%20ry%3D%2217%22%20fill%3D%22url%28%23gz%29%22%20transform%3D%22rotate%280%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-15%22%20rx%3D%2213%22%20ry%3D%2217%22%20fill%3D%22url%28%23gz%29%22%20transform%3D%22rotate%2872%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-15%22%20rx%3D%2213%22%20ry%3D%2217%22%20fill%3D%22url%28%23gz%29%22%20transform%3D%22rotate%28144%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-15%22%20rx%3D%2213%22%20ry%3D%2217%22%20fill%3D%22url%28%23gz%29%22%20transform%3D%22rotate%28216%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-15%22%20rx%3D%2213%22%20ry%3D%2217%22%20fill%3D%22url%28%23gz%29%22%20transform%3D%22rotate%28288%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-9%22%20rx%3D%229%22%20ry%3D%2212%22%20fill%3D%22url%28%23gz%29%22%20transform%3D%22rotate%2836%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-9%22%20rx%3D%229%22%20ry%3D%2212%22%20fill%3D%22url%28%23gz%29%22%20transform%3D%22rotate%28108%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-9%22%20rx%3D%229%22%20ry%3D%2212%22%20fill%3D%22url%28%23gz%29%22%20transform%3D%22rotate%28180%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-9%22%20rx%3D%229%22%20ry%3D%2212%22%20fill%3D%22url%28%23gz%29%22%20transform%3D%22rotate%28252%29%22%2F%3E%3Cellipse%20cx%3D%220%22%20cy%3D%22-9%22%20rx%3D%229%22%20ry%3D%2212%22%20fill%3D%22url%28%23gz%29%22%20transform%3D%22rotate%28324%29%22%2F%3E%3Ccircle%20r%3D%228%22%20fill%3D%22%230E2466%22%2F%3E%3Cpath%20d%3D%22M-4%201%20a4%204%200%201%201%206%20-3%20a2.4%202.4%200%201%201%20-3%202%22%20fill%3D%22none%22%20stroke%3D%22%23E4ECFF%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 0 1px #FFFFFF) drop-shadow(0 0 1px #FFFFFF) drop-shadow(0 0 4px rgba(255, 255, 255, 0.8));
+}
+
+.gz-tl {
+  top: -1vmin;
+  left: -1vmin;
+}
+
+.gz-br {
+  right: -1vmin;
+  bottom: -1vmin;
+  transform: rotate(180deg);
+  opacity: 0.85;
+}
+
+/* ---------- Донат: роза рисуется кистью ---------- */
+.gz-bloom {
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: gz-bloom-out 2.6s ease forwards;
+}
+
+.gz-bloom svg {
+  width: 40vmin;
+  height: 40vmin;
+  overflow: visible;
+  filter: drop-shadow(0 0.8vmin 2vmin rgba(14, 36, 102, 0.5));
+}
+
+.gz-p {
+  fill: url(#gzb);
+  fill-opacity: 0;
+  stroke: #1B3FA0;
+  stroke-width: 1.4;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: gz-draw 0.9s ease-out forwards;
+}
+
+.gz-leaf {
+  fill: #1B3FA0;
+  animation-delay: 0.9s;
+}
+
+.gz-plate {
+  fill: #F7F9FF;
+  stroke: #1B3FA0;
+  stroke-width: 1.2;
+  transform: scale(0);
+  animation: gz-core 0.45s ease-out forwards;
+}
+
+.gz-spiral {
+  fill: none;
+  stroke: #E4ECFF;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: gz-draw 0.6s 1.4s ease-out forwards;
+}
+
+.gz-core {
+  fill: #0E2466;
+  transform: scale(0);
+  animation: gz-core 0.5s 1.1s ease-out forwards;
+}
+
+@keyframes gz-draw {
+  60%  { stroke-dashoffset: 0; fill-opacity: 0; }
+  100% { stroke-dashoffset: 0; fill-opacity: 1; }
+}
+
+@keyframes gz-core {
+  to { transform: scale(1); }
+}
+
+@keyframes gz-bloom-out {
+  0%, 80% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: scale(1.08); }
+}
+
+/* раскладки */
+html.fx-layout-ticker .gz-dots .div_message { padding-bottom: var(--pad, 12px); }
+html.fx-layout-ticker .gz-dots .div_message::before { display: none; }
+html.fx-layout-vertical .gz-corner { width: 16vmin; height: 16vmin; }
+html.fx-layout-compact .gz-card-rose .div_message::after { width: 1.6em; height: 1em; }
+html.fx-layout-compact .gz-card-rose .div_message { padding-right: calc(var(--pad, 12px) + 1.6em); }

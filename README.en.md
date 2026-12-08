@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/cover.svg" alt="Minichat THEMES — 45 chat overlay themes" width="100%">
+<img src="docs/cover.svg" alt="Minichat THEMES — 53 chat overlay themes" width="100%">
 
-### Chat overlay themes for [Minichat](https://minichat.pro) — 45 styles for OBS
+### Chat overlay themes for [Minichat](https://minichat.pro) — 53 styles for OBS
 
 From a Matrix terminal and Game Boy to airport split-flap boards and a newspaper.<br>
 Every theme is a ready folder: **copy it → pick it in Minichat → go live.**
@@ -16,7 +16,7 @@ Every theme is a ready folder: **copy it → pick it in Minichat → go live.**
 </h3>
 
 [![release](https://img.shields.io/github/v/release/cherdakmd/minichat_THEMES?style=for-the-badge&label=release&color=4F8CFF)](https://github.com/cherdakmd/minichat_THEMES/releases/latest)
-![themes](https://img.shields.io/badge/themes-45-B967FF?style=for-the-badge)
+![themes](https://img.shields.io/badge/themes-53-B967FF?style=for-the-badge)
 ![cyrillic](https://img.shields.io/badge/cyrillic-yes-43AA8B?style=for-the-badge)
 [![CI](https://img.shields.io/github/actions/workflow/status/cherdakmd/minichat_THEMES/ci.yml?style=for-the-badge&label=CI)](https://github.com/cherdakmd/minichat_THEMES/actions/workflows/ci.yml)
 ![license](https://img.shields.io/badge/license-MIT-F5A623?style=for-the-badge)
@@ -108,6 +108,20 @@ Every theme is a ready folder: **copy it → pick it in Minichat → go live.**
 <tr>
 <td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Glass"><img src="docs/screens/Glass.jpg" alt="Glass"></a><br><img src="Glass/icon.svg" width="16" height="16"> <b>Glass</b><br><sub>🫧 frosted glass</sub></td>
 <td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Minimal"><img src="docs/screens/Minimal.jpg" alt="Minimal"></a><br><img src="Minimal/icon.svg" width="16" height="16"> <b>Minimal</b><br><sub>— just type</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Gzhel"><img src="docs/screens/Gzhel.jpg" alt="Gzhel"></a><br><img src="Gzhel/icon.svg" width="16" height="16"> <b>Gzhel</b><br><sub>💙 cobalt on porcelain</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Electronika"><img src="docs/screens/Electronika.jpg" alt="Egg Catcher"></a><br><img src="Electronika/icon.svg" width="16" height="16"> <b>Egg Catcher</b><br><sub>🥚 80s LCD handheld</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Panelka"><img src="docs/screens/Panelka.jpg" alt="Panel Block"></a><br><img src="Panelka/icon.svg" width="16" height="16"> <b>Panel Block</b><br><sub>🏢 Soviet housing estate</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=KillFeed"><img src="docs/screens/KillFeed.jpg" alt="Kill Feed"></a><br><img src="KillFeed/icon.svg" width="16" height="16"> <b>Kill Feed</b><br><sub>🎯 shooter HUD</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Sandbox"><img src="docs/screens/Sandbox.jpg" alt="Sandbox"></a><br><img src="Sandbox/icon.svg" width="16" height="16"> <b>Sandbox</b><br><sub>⛏️ pixel 2D sandbox</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Abyss"><img src="docs/screens/Abyss.jpg" alt="Abyss"></a><br><img src="Abyss/icon.svg" width="16" height="16"> <b>Abyss</b><br><sub>🕯️ underground kingdom</sub></td>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Corporate"><img src="docs/screens/Corporate.jpg" alt="Corporate"></a><br><img src="Corporate/icon.svg" width="16" height="16"> <b>Corporate</b><br><sub>💼 work messenger</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Mono"><img src="docs/screens/Mono.jpg" alt="Monospace"></a><br><img src="Mono/icon.svg" width="16" height="16"> <b>Monospace</b><br><sub>⌨️ plain terminal</sub></td>
 <td align="center" width="33%"><a href="https://cherdakmd.github.io/minichat_THEMES/preview/index.html#t=Dos"><img src="docs/screens/Dos.jpg" alt="DOS"></a><br><img src="Dos/icon.svg" width="16" height="16"> <b>DOS</b><br><sub>classic</sub></td>
 </tr>
 </table>
@@ -161,6 +175,14 @@ Every theme is a ready folder: **copy it → pick it in Minichat → go live.**
 | <img src="PixelRPG/icon.svg" width="40"> | **Pixel RPG** | ❤️ retro RPG dialogue | black dialogue boxes, letter-by-letter typing (with a blip), avatar portrait, "* " before each line, soul heart, shaking donation letters, hero bar with LV and HP (donations heal), heart flash, DotGothic16 |
 | <img src="Glass/icon.svg" width="40"> | **Glass** | 🫧 frosted glass | frosted glass cards (dark / light, adjustable blur), floating colour blobs, Live events as iOS notifications, an "island" with the donor name, Onest |
 | <img src="Minimal/icon.svg" width="40"> | **Minimal** | — just type | no boxes, just typography, dark or light text, name above the message or inline, monochrome names, thin accent line, a bar sweeping across on donations, Commissioner |
+| <img src="Gzhel/icon.svg" width="40"> | **Gzhel** | 💙 cobalt on porcelain | porcelain cards with a double cobalt border, a rose on every card, dotted border, rose bouquets in the corners, tiled background, a rose painted with a brush on donations, Oranienbaum + Alice |
+| <img src="Electronika/icon.svg" width="40"> | **Egg Catcher** | 🥚 80s LCD handheld | LCD screen cards in a casing (4 colours), unlit segment shadows, score and clock board, hens and chutes with rolling eggs, donation: egg into the basket and “+10”, alarm bell on Live events, Handjet |
+| <img src="Panelka/icon.svg" width="40"> | **Panel Block** | 🏢 Soviet housing estate | concrete panels with seams and tile mosaic, a panel block on the side whose windows light up from messages (5 / 9 / 12 floors), custom address plate, donation: intercom call and a wave of lit windows, Podkova + Roboto Condensed |
+| <img src="KillFeed/icon.svg" width="40"> | **Kill Feed** | 🎯 shooter HUD | messages as kill feed rows, usernames in two team colours, a weapon icon for every name, a skull for donations, radar with viewer dots, ammo counter with reload, donation streak banner (“DOUBLE”, “TRIPLE”…), optional right-aligned feed, Fira Sans Extra Condensed |
+| <img src="Sandbox/icon.svg" width="40"> | **Sandbox** | ⛏️ pixel 2D sandbox | blue UI panels, ground with grass and ore at the bottom, sun and moon by real time, hotbar (selection moves with messages), pop-up “damage” numbers, donation: chest and coin fountain, Pixelify Sans |
+| <img src="Abyss/icon.svg" width="40"> | **Abyss** | 🕯️ underground kingdom | dark cards with a thin ornament, glowing spores, soul vessel and masks (fill with messages, crack in silence), lantern on Live events, donation: the donor name as an area title, Cormorant SC + Cormorant Garamond |
+| <img src="Corporate/icon.svg" width="40"> | **Corporate** | 💼 work messenger | white work-chat cards, every viewer gets a “department” (sales, accounting, HR…), per-minute “chat engagement” chart, company plate, Live events as meeting reminders, donation: “Employee of the month”, IBM Plex Sans |
+| <img src="Mono/icon.svg" width="40"> | **Monospace** | ⌨️ plain terminal | a clean log without boxes or animations, three line formats (IRC / shell / log), 5 palettes (mono, Gruvbox, Solarized, phosphor, light), username colours, line numbers, terminal window, prompt cursor, donation: inverted line and “visual bell”, IBM Plex Mono |
 | <img src="Dos/icon.svg" width="40"> | **DOS** | classic | the original theme — format reference (FixedSys Excelsior, typed.js) |
 
 </details>

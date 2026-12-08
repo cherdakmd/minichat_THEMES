@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <title>Minichat — Бездна</title>
+        <link href="../../Additions/animate.css" rel="stylesheet" type="text/css">
+        <link rel="stylesheet" href="../../Additions/base-style.css">
+        <link href="fonts/fonts.css" rel="stylesheet" type="text/css">
+        <link href="style.css" rel="stylesheet" type="text/css">
+        <link href="effects.css" rel="stylesheet" type="text/css">
+        <script src="../../Additions/vue.global.js"></script>
+        <script src="../../Additions/widget.js"></script>
+        <script src="effects.js"></script>
+        <script src="template.js"></script>
+    </head>
+
+    <body>
+        <div class="widget" id="widget">
+            <div class="fx-deco ab-vignette" v-if="Vignette" aria-hidden="true"></div>
+            <div class="fx-deco ab-spores" v-if="Spores" aria-hidden="true"><i style="left:11%;animation-duration:14s;animation-delay:-0s;--s:0.50;--dx:-4vw" :class="{ off: 0 > SporeAmount * 3 }"></i><i style="left:48%;animation-duration:21s;animation-delay:-5s;--s:0.80;--dx:4vw" :class="{ off: 1 > SporeAmount * 3 }"></i><i style="left:85%;animation-duration:16s;animation-delay:-10s;--s:1.10;--dx:3vw" :class="{ off: 2 > SporeAmount * 3 }"></i><i style="left:22%;animation-duration:23s;animation-delay:-15s;--s:1.40;--dx:2vw" :class="{ off: 3 > SporeAmount * 3 }"></i><i style="left:59%;animation-duration:18s;animation-delay:-0s;--s:0.70;--dx:1vw" :class="{ off: 4 > SporeAmount * 3 }"></i><i style="left:96%;animation-duration:25s;animation-delay:-5s;--s:1.00;--dx:0vw" :class="{ off: 5 > SporeAmount * 3 }"></i><i style="left:33%;animation-duration:20s;animation-delay:-10s;--s:1.30;--dx:-1vw" :class="{ off: 6 > SporeAmount * 3 }"></i><i style="left:70%;animation-duration:15s;animation-delay:-15s;--s:0.60;--dx:-2vw" :class="{ off: 7 > SporeAmount * 3 }"></i><i style="left:7%;animation-duration:22s;animation-delay:-0s;--s:0.90;--dx:-3vw" :class="{ off: 8 > SporeAmount * 3 }"></i><i style="left:44%;animation-duration:17s;animation-delay:-5s;--s:1.20;--dx:-4vw" :class="{ off: 9 > SporeAmount * 3 }"></i><i style="left:81%;animation-duration:24s;animation-delay:-10s;--s:0.50;--dx:4vw" :class="{ off: 10 > SporeAmount * 3 }"></i><i style="left:18%;animation-duration:19s;animation-delay:-15s;--s:0.80;--dx:3vw" :class="{ off: 11 > SporeAmount * 3 }"></i><i style="left:55%;animation-duration:14s;animation-delay:-0s;--s:1.10;--dx:2vw" :class="{ off: 12 > SporeAmount * 3 }"></i><i style="left:92%;animation-duration:21s;animation-delay:-5s;--s:1.40;--dx:1vw" :class="{ off: 13 > SporeAmount * 3 }"></i><i style="left:29%;animation-duration:16s;animation-delay:-10s;--s:0.70;--dx:0vw" :class="{ off: 14 > SporeAmount * 3 }"></i><i style="left:66%;animation-duration:23s;animation-delay:-15s;--s:1.00;--dx:-1vw" :class="{ off: 15 > SporeAmount * 3 }"></i><i style="left:3%;animation-duration:18s;animation-delay:-0s;--s:1.30;--dx:-2vw" :class="{ off: 16 > SporeAmount * 3 }"></i><i style="left:40%;animation-duration:25s;animation-delay:-5s;--s:0.60;--dx:-3vw" :class="{ off: 17 > SporeAmount * 3 }"></i><i style="left:77%;animation-duration:20s;animation-delay:-10s;--s:0.90;--dx:-4vw" :class="{ off: 18 > SporeAmount * 3 }"></i><i style="left:14%;animation-duration:15s;animation-delay:-15s;--s:1.20;--dx:4vw" :class="{ off: 19 > SporeAmount * 3 }"></i><i style="left:51%;animation-duration:22s;animation-delay:-0s;--s:0.50;--dx:3vw" :class="{ off: 20 > SporeAmount * 3 }"></i><i style="left:88%;animation-duration:17s;animation-delay:-5s;--s:0.80;--dx:2vw" :class="{ off: 21 > SporeAmount * 3 }"></i><i style="left:25%;animation-duration:24s;animation-delay:-10s;--s:1.10;--dx:1vw" :class="{ off: 22 > SporeAmount * 3 }"></i><i style="left:62%;animation-duration:19s;animation-delay:-15s;--s:1.40;--dx:0vw" :class="{ off: 23 > SporeAmount * 3 }"></i><i style="left:99%;animation-duration:14s;animation-delay:-0s;--s:0.70;--dx:-1vw" :class="{ off: 24 > SporeAmount * 3 }"></i><i style="left:36%;animation-duration:21s;animation-delay:-5s;--s:1.00;--dx:-2vw" :class="{ off: 25 > SporeAmount * 3 }"></i><i style="left:73%;animation-duration:16s;animation-delay:-10s;--s:1.30;--dx:-3vw" :class="{ off: 26 > SporeAmount * 3 }"></i><i style="left:10%;animation-duration:23s;animation-delay:-15s;--s:0.60;--dx:-4vw" :class="{ off: 27 > SporeAmount * 3 }"></i><i style="left:47%;animation-duration:18s;animation-delay:-0s;--s:0.90;--dx:4vw" :class="{ off: 28 > SporeAmount * 3 }"></i><i style="left:84%;animation-duration:25s;animation-delay:-5s;--s:1.20;--dx:3vw" :class="{ off: 29 > SporeAmount * 3 }"></i></div>
+            <div class="fx-deco ab-vessel" v-if="SoulVessel" :class="{ full: FlashOn }" aria-hidden="true">
+                <span class="ab-orb"><i :style="{ height: SoulLevel + '%' }"></i></span>
+                <span class="ab-masks"><b v-for="n in 5" :key="n" :class="{ broken: n > Masks }"></b></span>
+            </div>
+            <div class="live-events" v-if="ShowLive && LiveEvents.length">
+                <div class="live_event" v-for="event in LiveEvents" v-bind:key="event.GUID">{{ FormattedMessage(event) }}</div>
+            </div>
+            <div class="messages" :class="MessagesClass" :style="TextStyle">
+                <transition-group :enter-active-class="'animate__animated animate__' + ShowEffect" :leave-active-class="'animate__animated animate__' + HideEffect">
+                        <div class="display_message" v-for="(message, idx) in ChatMessages" v-bind:key="message.GUID" :id="message.GUID">
+                            <div class="div_message">
+                                <span v-if="ShowServiceIcons" class="service-icon"><img :src="'../../Images/' + message.Service + '.png'" /></span>
+                                <span class="timestamp" v-if="ShowTimestamps">{{ MessageTime(message) }}</span>
+                                <span class="avatar" :class="{ 'no-avatar': NoAvatar(message) }">
+                                    <img :src="message.Avatar.Default" loading="lazy" onerror='this.style.display="none"' onload="this.style.opacity=1" />
+                                </span>
+                                <span class="badges" v-if="ShowBadges && message.badges && message.badges.length">
+                                    <img v-for="badge in message.badges" v-bind:key="badge" :src="badge.Image.Default" />
+                                </span>
+                                <span class="username" :style="NameStyle(message)">{{ message.UserName }}:</span>
+                                <span class="text-message" :style="{ color: Color }" :class="{ 'reply': message.Reply && !message.isDeleted, 'highlighted': message.Meta && message.Meta.Highlighted && !message.isDeleted, 'deleted': message.isDeleted }, 'no-image-in-message'" v-html="FormattedMessage(message)"></span>
+                            </div>
+                        </div>
+                </transition-group>
+            </div>
+            <div class="fx-deco ab-title" v-if="FlashOn && TitleCard" :key="FlashKey" aria-hidden="true">
+                <small>{{ TitleCaption || 'Щедрый странник' }}</small>
+                <b>{{ DonorName || '???' }}</b>
+                <i></i>
+            </div>
+        </div>
+    </body>
+
+</html>

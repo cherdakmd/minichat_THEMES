@@ -25,6 +25,7 @@ THEMES = [
     ('Autumn', 'Осень'), ('Summer', 'Лето'), ('Egypt', 'Египет'), ('Manga', 'Манга'),
     ('Stadium', 'Стадион'), ('Casino', 'Казино'), ('Racing', 'Гонки'), ('Tactical', 'HUD'),
     ('Newspaper', 'Газета'), ('Noir', 'Нуар'), ('Metro', 'Метро'), ('Winter', 'Зима'), ('Khokhloma', 'Хохлома'), ('Agitprop', 'Плакат'), ('Farm', 'Ферма'), ('PixelRPG', 'RPG'), ('Glass', 'Стекло'), ('Minimal', 'Минимал'),
+    ('Gzhel', 'Гжель'), ('Electronika', 'Погоди!'), ('Panelka', 'Панелька'), ('KillFeed', 'Киллфид'), ('Sandbox', 'Песочн.'), ('Abyss', 'Бездна'), ('Corporate', 'Корпорат'), ('Mono', 'Mono'),
     ('Dos', 'DOS'),
 ]
 

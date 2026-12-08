@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <title>Minichat — Песочница</title>
+        <link href="../../Additions/animate.css" rel="stylesheet" type="text/css">
+        <link rel="stylesheet" href="../../Additions/base-style.css">
+        <link href="fonts/fonts.css" rel="stylesheet" type="text/css">
+        <link href="style.css" rel="stylesheet" type="text/css">
+        <link href="effects.css" rel="stylesheet" type="text/css">
+        <script src="../../Additions/vue.global.js"></script>
+        <script src="../../Additions/widget.js"></script>
+        <script src="effects.js"></script>
+        <script src="template.js"></script>
+    </head>
+
+    <body>
+        <div class="widget" id="widget">
+            <div class="fx-deco sb-sky" v-if="DayCycle" aria-hidden="true"><i :class="SkyBody.cls" :style="{ left: SkyBody.x + '%', top: SkyBody.y + '%' }"></i></div>
+            <div class="fx-deco sb-ground" v-if="ShowTerrain" aria-hidden="true"></div>
+            <div class="fx-deco sb-hotbar" v-if="ShowHotbar" aria-hidden="true">
+                <span v-for="n in 10" :key="n" :class="['sb-it' + ((n - 1) % 5), { sel: (n - 1) === Slot }]"><small>{{ n % 10 }}</small></span>
+            </div>
+            <div class="fx-deco sb-pops" v-if="DamageNumbers" aria-hidden="true">
+                <b v-for="p in Pops" :key="p.k" :style="{ left: p.x + '%', top: p.y + '%' }" :class="{ crit: p.crit }">{{ p.v }}</b>
+            </div>
+            <div class="live-events" v-if="ShowLive && LiveEvents.length">
+                <div class="live_event" v-for="event in LiveEvents" v-bind:key="event.GUID">{{ FormattedMessage(event) }}</div>
+            </div>
+            <div class="messages" :class="MessagesClass" :style="TextStyle">
+                <transition-group :enter-active-class="'animate__animated animate__' + ShowEffect" :leave-active-class="'animate__animated animate__' + HideEffect">
+                        <div class="display_message" v-for="(message, idx) in ChatMessages" v-bind:key="message.GUID" :id="message.GUID">
+                            <div class="div_message">
+                                <span v-if="ShowServiceIcons" class="service-icon"><img :src="'../../Images/' + message.Service + '.png'" /></span>
+                                <span class="timestamp" v-if="ShowTimestamps">{{ MessageTime(message) }}</span>
+                                <span class="avatar" :class="{ 'no-avatar': NoAvatar(message) }">
+                                    <img :src="message.Avatar.Default" loading="lazy" onerror='this.style.display="none"' onload="this.style.opacity=1" />
+                                </span>
+                                <span class="badges" v-if="ShowBadges && message.badges && message.badges.length">
+                                    <img v-for="badge in message.badges" v-bind:key="badge" :src="badge.Image.Default" />
+                                </span>
+                                <span class="username" :style="NameStyle(message)">{{ message.UserName }}:</span>
+                                <span class="text-message" :style="{ color: Color }" :class="{ 'reply': message.Reply && !message.isDeleted, 'highlighted': message.Meta && message.Meta.Highlighted && !message.isDeleted, 'deleted': message.isDeleted }, 'no-image-in-message'" v-html="FormattedMessage(message)"></span>
+                            </div>
+                        </div>
+                </transition-group>
+            </div>
+            <div class="fx-deco sb-chest" v-if="FlashOn && ChestOnDonation" :key="FlashKey" aria-hidden="true">
+                <span class="sb-chest-text">{{ ChestText || 'Найден сундук!' }}</span>
+                <i class="sb-box"></i><i class="sb-coin sb-g" style="--x:-60;--h:40;animation-delay:0.50s"></i><i class="sb-coin sb-s" style="--x:-23;--h:43;animation-delay:0.55s"></i><i class="sb-coin sb-c" style="--x:14;--h:46;animation-delay:0.60s"></i><i class="sb-coin sb-g" style="--x:51;--h:49;animation-delay:0.65s"></i><i class="sb-coin sb-s" style="--x:-32;--h:52;animation-delay:0.70s"></i><i class="sb-coin sb-c" style="--x:5;--h:55;animation-delay:0.75s"></i><i class="sb-coin sb-g" style="--x:42;--h:58;animation-delay:0.80s"></i><i class="sb-coin sb-s" style="--x:-41;--h:61;animation-delay:0.85s"></i><i class="sb-coin sb-c" style="--x:-4;--h:64;animation-delay:0.90s"></i><i class="sb-coin sb-g" style="--x:33;--h:67;animation-delay:0.50s"></i><i class="sb-coin sb-s" style="--x:-50;--h:70;animation-delay:0.55s"></i><i class="sb-coin sb-c" style="--x:-13;--h:73;animation-delay:0.60s"></i><i class="sb-coin sb-g" style="--x:24;--h:76;animation-delay:0.65s"></i><i class="sb-coin sb-s" style="--x:-59;--h:79;animation-delay:0.70s"></i><i class="sb-coin sb-c" style="--x:-22;--h:82;animation-delay:0.75s"></i><i class="sb-coin sb-g" style="--x:15;--h:85;animation-delay:0.80s"></i><i class="sb-coin sb-s" style="--x:52;--h:88;animation-delay:0.85s"></i><i class="sb-coin sb-c" style="--x:-31;--h:41;animation-delay:0.90s"></i><i class="sb-coin sb-g" style="--x:6;--h:44;animation-delay:0.50s"></i><i class="sb-coin sb-s" style="--x:43;--h:47;animation-delay:0.55s"></i><i class="sb-coin sb-c" style="--x:-40;--h:50;animation-delay:0.60s"></i><i class="sb-coin sb-g" style="--x:-3;--h:53;animation-delay:0.65s"></i>
+            </div>
+        </div>
+    </body>
+
+</html>
