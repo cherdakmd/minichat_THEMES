@@ -592,6 +592,31 @@
       "Label": "Bot usernames (comma-separated)",
       "Value": "Nightbot, Moobot, StreamElements, Streamlabs, Fossabot, Wizebot, Sery_Bot, CommanderRoot"
     },
+    "SpecialAnnouncements": "Special: announcements (Twitch) — label and frame",
+    "AnnouncementColor": "Special: announcement colour",
+    "SpecialMe": {
+      "Label": "Special: /me messages",
+      "Enumerate": [
+        {
+          "Value": "name",
+          "Label": "Italic, in the name colour"
+        },
+        {
+          "Value": "italic",
+          "Label": "Italic only"
+        },
+        {
+          "Value": "off",
+          "Label": "Like regular messages"
+        }
+      ]
+    },
+    "SpecialFirst": "Special: viewer's first message — frame",
+    "SpecialHighlights": "Special: Minichat highlights (names, phrases) — frame",
+    "BigEmotes": "Emotes: big when the message is emotes only",
+    "BigEmoteSize": "Emotes: big emote height (% of text)",
+    "MaxEmotes": "Emotes: at most N per message (0 — no limit)",
+    "HideStickers": "Emotes: hide stickers",
     "ThemeDecor": "Theme decor (off — messages only)",
     "EnableSnow": "Decor: snowfall",
     "SnowAmount": "Decor: snow density",

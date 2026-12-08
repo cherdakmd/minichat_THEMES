@@ -819,6 +819,70 @@
       "Label": "Ники ботов (через запятую)",
       "Value": "Nightbot, Moobot, StreamElements, Streamlabs, Fossabot, Wizebot, Sery_Bot, CommanderRoot"
     },
+    "SpecialAnnouncements": {
+      "Type": "Toggle",
+      "Label": "Особые: объявления (Twitch) — значок и рамка",
+      "Value": true
+    },
+    "AnnouncementColor": {
+      "Type": "Color",
+      "Label": "Особые: цвет объявлений",
+      "Value": "#9147FF"
+    },
+    "SpecialMe": {
+      "Type": "Select",
+      "Label": "Особые: сообщения /me",
+      "Value": "italic",
+      "Enumerate": [
+        {
+          "Value": "name",
+          "Label": "Курсивом, цветом ника"
+        },
+        {
+          "Value": "italic",
+          "Label": "Только курсивом"
+        },
+        {
+          "Value": "off",
+          "Label": "Как обычные"
+        }
+      ]
+    },
+    "SpecialFirst": {
+      "Type": "Toggle",
+      "Label": "Особые: первое сообщение зрителя — рамка",
+      "Value": false
+    },
+    "SpecialHighlights": {
+      "Type": "Toggle",
+      "Label": "Особые: выделения из настроек Minichat — рамка",
+      "Value": true
+    },
+    "BigEmotes": {
+      "Type": "Toggle",
+      "Label": "Смайлы: крупно, если в сообщении только смайлы",
+      "Value": true
+    },
+    "BigEmoteSize": {
+      "Type": "Slider",
+      "Label": "Смайлы: высота крупных (% от текста)",
+      "Value": 300,
+      "Min": 150,
+      "Max": 500,
+      "Step": 10
+    },
+    "MaxEmotes": {
+      "Type": "Slider",
+      "Label": "Смайлы: не больше N в сообщении (0 — без лимита)",
+      "Value": 0,
+      "Min": 0,
+      "Max": 30
+    },
+    "HideStickers": {
+      "Type": "Toggle",
+      "Label": "Смайлы: скрывать стикеры",
+      "Value": false
+    },
     "ThemeDecor": {
       "Type": "Toggle",
       "Label": "Декор темы (выкл. — только сообщения)",

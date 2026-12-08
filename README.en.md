@@ -253,7 +253,7 @@ monograms for Trovo, Rutube, GoodGame, Nuum, DonationAlerts and others. Four loo
 <p align="center"><img src="docs/service-icons.jpg" width="820" alt="Platform icons: tile, brand colour, theme colour, as in Minichat"></p>
 
 **🎚 Unified settings** — every theme has the same switches in the same group order:
-Chat → Text & colours → Cards → Donations & events → Roles & filters → Decor → Sound → Performance → Theme settings.
+Chat → Text & colours → Cards → Donations & events → Roles & filters → Special messages → Emotes → Decor → Sound → Performance → Theme settings.
 
 - **Theme decor** — one switch: turn it off and only the messages stay on screen (moon, garlands, HUD, frames and background snow are hidden);
 - **background decor in any theme**, each with its own density: snow, stars, meteors, petals, **leaves**, **rain**, bats, fireworks;
@@ -262,6 +262,15 @@ Chat → Text & colours → Cards → Donations & events → Roles & filters →
 - chat **alignment** left / centre / right, **newest messages on top** and **chat scale** 50–200 %.
 
 <p align="center"><img src="docs/unified-settings.jpg" width="820" alt="Winter with and without decor, Halloween with leaves on the right, Space: newest on top and scaled"></p>
+
+**✨ Special messages & emotes** — in every theme too:
+
+- Twitch **announcements** — an "Announcement" label and a frame (colour is configurable);
+- **/me** — italic in the name colour (or italic only);
+- a **viewer's first message** and **Minichat highlights** (names, phrases) — framed;
+- **emote-only** messages are shown big (size is configurable), an **emote limit** per message, **hide stickers**.
+
+<p align="center"><img src="docs/special-messages.jpg" width="820" alt="Announcement, /me, first-timer, big emotes, emote limit and a highlighted phrase: Winter, Neon, Messenger"></p>
 
 **🐢 Weak PC?** Turn on "Light mode": endless background animations (leaves, Matrix rain, static, flicker) are paused,
 snow and confetti are halved and capped at 20 frames per second. "Effects frame rate" defaults to 30 — looks the same, half the CPU.

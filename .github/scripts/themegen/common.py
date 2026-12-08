@@ -19,7 +19,7 @@ import subprocess
 import tarfile
 from urllib.parse import quote
 
-from unify import unify
+from unify import unify, THEME_DEFAULT_KEYS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
@@ -150,7 +150,11 @@ def make_manifest(d, ru, en, overrides, props, props_en):
     m['Name'] = ru
     m['Icon'] = 'icon.svg'
     e['Name'] = en
-    # единый набор и порядок настроек всех тем (v1.13)
+    # единый набор и порядок настроек всех тем (v1.13); значения по теме — из unify.THEME_DEFAULTS
+    own = set(overrides) | set(k for k, _ in props)
+    for k in THEME_DEFAULT_KEYS:
+        if k not in own:
+            newp.pop(k, None)
     m['Properties'], e['Properties'] = unify(os.path.basename(os.path.normpath(d)), newp, newe)
     write(d, 'manifest.json', json.dumps(m, ensure_ascii=False, indent=2) + '\n', crlf=True)
     write(d, 'Localization/en.lng', json.dumps(e, ensure_ascii=False, indent=2) + '\n', crlf=True)

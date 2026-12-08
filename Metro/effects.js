@@ -1,5 +1,5 @@
 /* ============================================================
-   ThemeFX v1.9 — общая библиотека эффектов тем Minichat
+   ThemeFX v1.10 — общая библиотека эффектов тем Minichat
    Конфетти, глитч, ЗВУКОВЫЕ СХЕМЫ (WebAudio, без файлов),
    погода на фоне: снег / звёзды / метеоры / летучие мыши /
    фейерверки, авто-цвет ника по хешу имени,
@@ -13,6 +13,8 @@
    ЗНАЧКИ ПЛОЩАДОК: единые логотипы Twitch / YouTube / VK / Kick…,
    ЕДИНЫЕ НАСТРОЙКИ: декор темы вкл/выкл, порог эффектов доната,
    выравнивание, направление и масштаб чата; листья и дождь в декоре.
+   ОСОБЫЕ СООБЩЕНИЯ И СМАЙЛЫ: объявления, /me, первое сообщение, выделения
+   Minichat; крупные смайлы, лимит смайлов, скрытие стикеров.
    Подключается в index.html перед template.js:
      <link href="effects.css" rel="stylesheet">
      <script src="effects.js"></script>
@@ -1233,6 +1235,110 @@
 			root.style.removeProperty('--fx-mention');
 	}
 
+	/* ---------- Особые сообщения и смайлы (ThemeFX v1.10) ----------
+	   Особые: объявления Twitch (Meta.Announcement) — значок и рамка цвета
+	   AnnouncementColor; /me (Meta.Me) — курсив цветом ника; первое сообщение
+	   зрителя (Meta.FirstMessage) — пунктирная рамка; выделения из настроек
+	   Minichat (Flags.Highlights) — рамка цвета подсветки обращений.
+	   Смайлы: сообщение только из смайлов (или эмодзи) — крупно; лимит
+	   смайлов в сообщении; скрыть стикеры (MessageKit Type: Sticker). */
+
+	var ANN_LABEL = 'Объявление';
+	var EMOJI_ONLY_RE = null;
+	try {
+		EMOJI_ONLY_RE = new RegExp('^(?:\\p{Extended_Pictographic}|\\p{Emoji_Modifier}|\\p{Regional_Indicator}|\\u200D|\\uFE0F|\\u20E3|\\s)+$', 'u');
+	} catch (e) {}
+
+	function stickerUrls(m) {
+		var out = [];
+		var kit = (m && m.MessageKit) || [];
+		for (var i = 0; i < kit.length; i++) {
+			var p = kit[i];
+			if (!p || String(p.Type).toLowerCase() !== 'sticker' || !p.Data) continue;
+			if (p.Data.URL) out.push(String(p.Data.URL));
+			if (p.Data.Image) {
+				if (p.Data.Image.Default) out.push(String(p.Data.Image.Default));
+				if (p.Data.Image.Large) out.push(String(p.Data.Image.Large));
+			}
+		}
+		return out;
+	}
+
+	function tagEmotes(el, msg, vm) {
+		var box = el.querySelector('.text-message');
+		el.classList.remove('fx-emote-only', 'fx-emoji-only', 'fx-sticker-only');
+		if (!box) return;
+		var imgs = [].filter.call(box.querySelectorAll('img'), function (im) {
+			return !im.classList.contains('message-image') && !(im.closest && im.closest('.message-image'));
+		});
+		var stick = stickerUrls(msg);
+		var nStick = 0, nEmote = 0;
+		var limit = Math.max(0, Number(vm.MaxEmotes) || 0);
+		for (var i = 0; i < imgs.length; i++) {
+			var im = imgs[i];
+			var src = im.getAttribute('src') || '';
+			var isSt = /sticker/i.test(im.className) || (stick.length && stick.indexOf(src) >= 0);
+			im.classList.toggle('fx-sticker', !!isSt);
+			if (isSt) { nStick++; im.classList.remove('fx-emote-over'); continue; }
+			nEmote++;
+			im.classList.toggle('fx-emote-over', limit > 0 && nEmote > limit);
+		}
+		// текст без картинок
+		var clone = box.cloneNode(true);
+		var junk = clone.querySelectorAll('img, picture, svg, source, .fx-ann-tag, .typed-cursor, .cursor, [aria-hidden="true"]');
+		for (var j = 0; j < junk.length; j++) if (junk[j].parentNode) junk[j].parentNode.removeChild(junk[j]);
+		var rest = (clone.textContent || '').replace(/[\s\u00A0\u200B]+/g, '');
+		if (imgs.length && !rest) {
+			if (nEmote) el.classList.add('fx-emote-only');
+			else el.classList.add('fx-sticker-only');
+		} else if (!imgs.length && rest && rest.length <= 24 && EMOJI_ONLY_RE && EMOJI_ONLY_RE.test(rest) && /[^\u200D\uFE0F\s]/.test(rest)) {
+			el.classList.add('fx-emoji-only');
+		}
+	}
+
+	var ANN_ICON = '<i></i>';
+
+	function tagSpecial(el, msg, vm) {
+		var meta = msg.Meta || {};
+		var hl = msg.Flags && msg.Flags.Highlights;
+		el.classList.toggle('fx-announce', !!meta.Announcement);
+		el.classList.toggle('fx-me', !!meta.Me);
+		el.classList.toggle('fx-first-msg', !!meta.FirstMessage);
+		el.classList.toggle('fx-flagged', !!(hl && hl.length));
+		if (meta.Me && /^#[0-9A-Fa-f]{3,8}$/.test(String(msg.Color || '')))
+			el.style.setProperty('--fx-me-color', msg.Color);
+		if (meta.Announcement && !el.__fxAnn) {
+			el.__fxAnn = true;
+			var card = el.querySelector('.div_message, .bubble') || el;
+			var tag = document.createElement('span');
+			tag.className = 'fx-ann-tag';
+			tag.setAttribute('aria-hidden', 'true');
+			tag.innerHTML = ANN_ICON + '<b>' + ANN_LABEL + '</b>';
+			card.insertBefore(tag, card.firstChild);
+		}
+		tagEmotes(el, msg, vm);
+	}
+
+	function applySpecialClasses() {
+		var vm = fx.vm;
+		if (!vm) return;
+		var root = document.documentElement;
+		root.classList.toggle('fx-sp-ann', vm.SpecialAnnouncements !== false);
+		var me = vm.SpecialMe === 'off' || vm.SpecialMe === false ? 'off' : (vm.SpecialMe === 'italic' ? 'italic' : 'name');
+		root.classList.toggle('fx-sp-me', me !== 'off');
+		root.classList.toggle('fx-sp-me-name', me === 'name');
+		root.classList.toggle('fx-sp-first', vm.SpecialFirst === true);
+		root.classList.toggle('fx-sp-flag', vm.SpecialHighlights !== false);
+		root.classList.toggle('fx-big-emotes', vm.BigEmotes !== false);
+		root.classList.toggle('fx-hide-stickers', vm.HideStickers === true);
+		if (/^#[0-9A-Fa-f]{3,8}$/.test(String(vm.AnnouncementColor || '')))
+			root.style.setProperty('--fx-ann', vm.AnnouncementColor);
+		else
+			root.style.removeProperty('--fx-ann');
+		var size = Math.max(100, Math.min(800, Number(vm.BigEmoteSize) || 300));
+		root.style.setProperty('--fx-emote-h', (size / 100) + 'em');
+	}
+
 	function tagMessages(force) {
 		var vm = fx.vm;
 		if (!vm || !vm.Messages) return;
@@ -1248,6 +1354,7 @@
 			el.__fxTag = msg;
 			el.classList.toggle('fx-mention', isMention(vm, msg));
 			el.classList.toggle('fx-don-quiet', quietDonation(vm, msg));
+			try { tagSpecial(el, msg, vm); } catch (e) {}
 			if (!el.querySelector('.div_message, .bubble')) el.classList.add('fx-nocard');
 			if (!el.__fxRoles) {
 				el.__fxRoles = true;
@@ -1271,6 +1378,7 @@
 
 	function watchChat(vm) {
 		applyChatClasses();
+		applySpecialClasses();
 		if (!vm || typeof vm.$watch !== 'function') return;
 		var key = function () {
 			var l = vm.Messages || [];
@@ -1285,10 +1393,52 @@
 			return [vm.RoleBadges, vm.HighlightMentions, vm.MentionColor].join('|');
 		}, applyChatClasses);
 		vm.$watch(function () {
-			return [vm.StreamerNames || '', vm.DonationEffects, vm.DonationMinAmount].join('|');
+			return [vm.StreamerNames || '', vm.DonationEffects, vm.DonationMinAmount, vm.MaxEmotes].join('|');
 		}, function () { tagMessages(true); });
+		vm.$watch(function () {
+			return [vm.SpecialAnnouncements, vm.SpecialMe, vm.SpecialFirst, vm.SpecialHighlights, vm.AnnouncementColor,
+				vm.BigEmotes, vm.BigEmoteSize, vm.HideStickers].join('|');
+		}, applySpecialClasses);
 		pruneMessages();
 		vm.$nextTick(function () { tagMessages(false); });
+		watchEmoteDom();
+	}
+
+	/* Темы с печатающимся текстом (Матрица, DOS, Аркада) и поздняя
+	   подгрузка смайлов: пересчитать смайлы, когда меняется текст сообщения */
+	var emoteDom = { obs: null, timer: 0 };
+
+	function retagEmotes() {
+		emoteDom.timer = 0;
+		var vm = fx.vm;
+		if (!vm || !vm.Messages) return;
+		var byId = {};
+		for (var i = 0; i < vm.Messages.length; i++) {
+			var m = vm.Messages[i];
+			if (m && m.GUID != null) byId[m.GUID] = m;
+		}
+		var els = document.querySelectorAll('.display_message[id]');
+		for (var j = 0; j < els.length; j++) {
+			var msg = byId[els[j].id];
+			if (msg) try { tagEmotes(els[j], msg, vm); } catch (e) {}
+		}
+	}
+
+	function watchEmoteDom() {
+		if (emoteDom.obs || !window.MutationObserver) return;
+		var root = document.getElementById('widget') || document.body;
+		if (!root) return;
+		emoteDom.obs = new MutationObserver(function (list) {
+			for (var i = 0; i < list.length; i++) {
+				var t = list[i].target;
+				var el = t.nodeType === 1 ? t : t.parentNode;
+				if (el && el.closest && el.closest('.text-message')) {
+					if (!emoteDom.timer) emoteDom.timer = setTimeout(retagEmotes, 150);
+					return;
+				}
+			}
+		});
+		emoteDom.obs.observe(root, { childList: true, subtree: true, characterData: true });
 	}
 
 	/* ---------- Единые настройки всех тем (ThemeFX v1.9) ----------

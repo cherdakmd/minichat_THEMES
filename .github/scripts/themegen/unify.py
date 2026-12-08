@@ -3,7 +3,7 @@
 
 Порядок групп в каждой теме:
   Чат → Текст и цвета → Карточки → Донаты и события → Роли и фильтры →
-  Декор → Звук → Производительность → Настройки темы (свои свойства темы).
+  Особые сообщения → Смайлы → Декор → Звук → Производительность → Настройки темы (свои свойства темы).
 
 Модуль используют генераторы (common.make_manifest) и запуск из корня:
     python3 .github/scripts/themegen/unify.py           — привести все темы
@@ -32,6 +32,9 @@ GROUPS = [
                           'ShowConfetti', 'ShakeOnDonation', 'GlitchDonations']),
     ('Роли и фильтры', ['RoleBadges', 'HighlightMentions', 'MentionColor', 'StreamerNames', 'HideCommands',
                         'HideBots', 'BotNames']),
+    ('Особые сообщения', ['SpecialAnnouncements', 'AnnouncementColor', 'SpecialMe', 'SpecialFirst',
+                          'SpecialHighlights']),
+    ('Смайлы', ['BigEmotes', 'BigEmoteSize', 'MaxEmotes', 'HideStickers']),
     ('Декор', ['ThemeDecor', 'EnableSnow', 'SnowAmount', 'EnableStars', 'StarAmount', 'EnableMeteors',
                'EnablePetals', 'PetalAmount', 'EnableLeaves', 'LeavesAmount', 'EnableRainfall', 'RainfallAmount',
                'EnableBats', 'BatAmount', 'EnableFireworks', 'FireworkRate']),
@@ -68,6 +71,26 @@ SHARED = {
                           'Donation: effects (confetti, shake, glitch, sound, theme effects)', True),
     'DonationMinAmount': _s('Донат: эффекты от суммы (0 — от любой)', 'Donation: effects from amount (0 — any)',
                             0, 0, 5000, 10),
+    'SpecialAnnouncements': _t('Особые: объявления (Twitch) — значок и рамка',
+                               'Special: announcements (Twitch) — label and frame', True),
+    'AnnouncementColor': ({'Type': 'Color', 'Label': 'Особые: цвет объявлений', 'Value': '#9147FF'},
+                          'Special: announcement colour'),
+    'SpecialMe': ({'Type': 'Select', 'Label': 'Особые: сообщения /me', 'Value': 'name', 'Enumerate': [
+        {'Value': 'name', 'Label': 'Курсивом, цветом ника'}, {'Value': 'italic', 'Label': 'Только курсивом'},
+        {'Value': 'off', 'Label': 'Как обычные'}]},
+        {'Label': 'Special: /me messages', 'Enumerate': [
+            {'Value': 'name', 'Label': 'Italic, in the name colour'}, {'Value': 'italic', 'Label': 'Italic only'},
+            {'Value': 'off', 'Label': 'Like regular messages'}]}),
+    'SpecialFirst': _t('Особые: первое сообщение зрителя — рамка', "Special: viewer's first message — frame", False),
+    'SpecialHighlights': _t('Особые: выделения из настроек Minichat — рамка',
+                            'Special: Minichat highlights (names, phrases) — frame', True),
+    'BigEmotes': _t('Смайлы: крупно, если в сообщении только смайлы', 'Emotes: big when the message is emotes only',
+                    True),
+    'BigEmoteSize': _s('Смайлы: высота крупных (% от текста)', 'Emotes: big emote height (% of text)',
+                       300, 150, 500, 10),
+    'MaxEmotes': _s('Смайлы: не больше N в сообщении (0 — без лимита)', 'Emotes: at most N per message (0 — no limit)',
+                    0, 0, 30),
+    'HideStickers': _t('Смайлы: скрывать стикеры', 'Emotes: hide stickers', False),
     'ThemeDecor': _t('Декор темы (выкл. — только сообщения)', 'Theme decor (off — messages only)', True),
     'EnableSnow': _t('Декор: снегопад', 'Decor: snowfall', False),
     'SnowAmount': _s('Декор: плотность снега', 'Decor: snow density', 5, 1, 10),
@@ -97,9 +120,13 @@ for _k, (_p, _en) in SHARED.items():
     LABELS[_k] = (_p['Label'], _en if isinstance(_en, str) else _en['Label'])
 
 # Свои значения по умолчанию для отдельных тем (только для новых свойств)
-THEME_DEFAULTS = {
-    'Windows95': {'MaxWidth': 100},
-}
+THEME_DEFAULTS = {}
+# Строгие палитры: /me без цвета ника (иначе розовый текст в Game Boy)
+STRICT_PALETTE = {'Matrix', 'Mono', 'GameBoy', 'CRT', 'Dos', 'Electronika', 'Noir', 'Blueprint', 'Newspaper'}
+for _t_name in STRICT_PALETTE:
+    THEME_DEFAULTS.setdefault(_t_name, {})['SpecialMe'] = 'italic'
+# свойства, у которых бывают свои значения по умолчанию для темы
+THEME_DEFAULT_KEYS = sorted({k for v in THEME_DEFAULTS.values() for k in v})
 # Пробелы в наборе общих свойств, которые закрываются здесь
 EXTRA = {
     'Windows95': {'MaxWidth': ({'Type': 'Slider', 'Label': 'Максимальная ширина сообщений (%)', 'Value': 100,

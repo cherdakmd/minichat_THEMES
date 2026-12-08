@@ -217,6 +217,7 @@
     <button id="clear">🗑</button>
     <button id="donate">💰 Донат</button>
     <button id="live">⚡ Событие</button>
+    <button id="special" title="Объявление, /me, первое сообщение, сообщение только из смайлов или эмодзи — по очереди">✨ Особое</button>
     <button id="command" title="Зритель пишет !команду, бот отвечает (проверка фильтра команд и ботов)">❗ Команда</button>
     <button id="idle" title="Показать подсказку «в чате тихо» (лента встанет на паузу)">💤 Тишина</button>
     <button id="sound">🔊 Звук</button>
@@ -626,7 +627,7 @@
     'EnableStars', 'EnableMeteors', 'EnableBats', 'EnableFireworks'];
 
   /* группы общих настроек — как в themegen/unify.py (v1.13) */
-  var PROP_GROUPS = [["Чат", ["HideMessages", "MaxMessages", "DeleteMessageText", "ShowEffect", "HideEffect", "Layout", "VerticalOffset", "VerticalHeight", "ChatAlign", "NewestOnTop", "ChatScale", "IdlePrompt", "IdleMinutes", "IdleSeconds", "IdleTexts"]], ["Текст и цвета", ["TextSize", "Font", "FontWeight", "LetterSpacing", "Color", "ColorUserName", "UseColorUserName", "AutoNameColor", "TextShadow", "TextShadowColor"]], ["Карточки", ["ShowServiceIcons", "ServiceIconStyle", "ShowAvatars", "AvatarSize", "AvatarShape", "ShowBadges", "ShowTimestamps", "BorderRadius", "BorderWidth", "BackgroundColor", "BackgroundOpacity", "AccentColor", "Padding", "MaxWidth", "AnimationSpeed"]], ["Донаты и события", ["ShowLive", "LiveTypeStyle", "LiveTypeColors", "DonationEffects", "DonationMinAmount", "ShowConfetti", "ShakeOnDonation", "GlitchDonations"]], ["Роли и фильтры", ["RoleBadges", "HighlightMentions", "MentionColor", "StreamerNames", "HideCommands", "HideBots", "BotNames"]], ["Декор", ["ThemeDecor", "EnableSnow", "SnowAmount", "EnableStars", "StarAmount", "EnableMeteors", "EnablePetals", "PetalAmount", "EnableLeaves", "LeavesAmount", "EnableRainfall", "RainfallAmount", "EnableBats", "BatAmount", "EnableFireworks", "FireworkRate"]], ["Звук", ["EnableSound", "SoundVolume", "SoundScheme"]], ["Производительность", ["MaxFPS", "LightMode"]]];
+  var PROP_GROUPS = [["Чат", ["HideMessages", "MaxMessages", "DeleteMessageText", "ShowEffect", "HideEffect", "Layout", "VerticalOffset", "VerticalHeight", "ChatAlign", "NewestOnTop", "ChatScale", "IdlePrompt", "IdleMinutes", "IdleSeconds", "IdleTexts"]], ["Текст и цвета", ["TextSize", "Font", "FontWeight", "LetterSpacing", "Color", "ColorUserName", "UseColorUserName", "AutoNameColor", "TextShadow", "TextShadowColor"]], ["Карточки", ["ShowServiceIcons", "ServiceIconStyle", "ShowAvatars", "AvatarSize", "AvatarShape", "ShowBadges", "ShowTimestamps", "BorderRadius", "BorderWidth", "BackgroundColor", "BackgroundOpacity", "AccentColor", "Padding", "MaxWidth", "AnimationSpeed"]], ["Донаты и события", ["ShowLive", "LiveTypeStyle", "LiveTypeColors", "DonationEffects", "DonationMinAmount", "ShowConfetti", "ShakeOnDonation", "GlitchDonations"]], ["Роли и фильтры", ["RoleBadges", "HighlightMentions", "MentionColor", "StreamerNames", "HideCommands", "HideBots", "BotNames"]], ["Особые сообщения", ["SpecialAnnouncements", "AnnouncementColor", "SpecialMe", "SpecialFirst", "SpecialHighlights"]], ["Смайлы", ["BigEmotes", "BigEmoteSize", "MaxEmotes", "HideStickers"]], ["Декор", ["ThemeDecor", "EnableSnow", "SnowAmount", "EnableStars", "StarAmount", "EnableMeteors", "EnablePetals", "PetalAmount", "EnableLeaves", "LeavesAmount", "EnableRainfall", "RainfallAmount", "EnableBats", "BatAmount", "EnableFireworks", "FireworkRate"]], ["Звук", ["EnableSound", "SoundVolume", "SoundScheme"]], ["Производительность", ["MaxFPS", "LightMode"]]];
   var GROUP_OF = {};
   PROP_GROUPS.forEach(function (g) { g[1].forEach(function (k) { GROUP_OF[k] = g[0]; }); });
 
@@ -991,6 +992,7 @@
   document.getElementById('donate').addEventListener('click', function () { postToFrame({ cmd: 'trigger', kind: 'donation' }); });
   document.getElementById('live').addEventListener('click', function () { postToFrame({ cmd: 'trigger', kind: 'live' }); });
   document.getElementById('command').addEventListener('click', function () { postToFrame({ cmd: 'trigger', kind: 'command' }); });
+  document.getElementById('special').addEventListener('click', function () { postToFrame({ cmd: 'trigger', kind: 'special' }); });
   document.getElementById('idle').addEventListener('click', function () {
     // новое сообщение сразу убирает подсказку — останавливаем демо-ленту
     if (!paused) pauseBtn.click();
