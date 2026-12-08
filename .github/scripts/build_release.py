@@ -63,6 +63,16 @@ def changelog_section(tag):
     return f'## ✨ Что нового\n\n{body}\n\n' if body else ''
 
 
+def theme_title(folder):
+    """Название темы из manifest.json (Name), запасной вариант — имя папки."""
+    try:
+        with open(os.path.join(ROOT, folder, 'manifest.json'), encoding='utf-8-sig') as f:
+            name = json.load(f).get('Name') or folder
+        return name if name == folder else f'{name} ({folder})'
+    except (OSError, ValueError):
+        return folder
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default='dist')
@@ -98,10 +108,13 @@ def main():
 
     tag = args.tag or os.environ.get('GITHUB_REF_NAME') or 'latest'
     base = f'https://github.com/{os.environ.get("GITHUB_REPOSITORY", "cherdakmd/minichat_THEMES")}/releases/download/{tag}'
-    rows = []
+    rows = [f'| **[`{os.path.basename(all_path)}`]({base}/{os.path.basename(all_path)})** | **все темы + README** |']
     for path in sorted(zips, key=os.path.basename):
+        if path == all_path:
+            continue
         name = os.path.basename(path)
-        rows.append(f'| [`{name}`]({base}/{name}) | {"все темы + README" if "all" in name else name.replace("Minichat-Theme-", "").replace(".zip", "")} |')
+        folder = name.replace('Minichat-Theme-', '').replace('.zip', '')
+        rows.append(f'| [`{name}`]({base}/{name}) | {theme_title(folder)} |')
     notes = changelog_section(tag) + (
         '## 📦 Скачать\n\n| Архив | Тема |\n|---|---|\n' + '\n'.join(rows) +
         '\n\nSHA-256 — в приложенном `SHA256SUMS.txt`.\n\n'
